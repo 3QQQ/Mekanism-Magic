@@ -66,7 +66,7 @@ Mek Energistics 与 AE2 集成类和 Mixin 配置；缺失时
 CurseForge 文件关系由同一工作流显式写入。Mekanism 为必需依赖。可选依赖包括 Occultism、
 Ars Nouveau、Nature's Aura、Forbidden & Arcanus、JEI、AE2、Mekanism Extras、Mekanism: More Machine、
 Mek Energistics、Ars Énergistique、ExtendedAE、Pipez 与 Jade。NeoForge 2.x 另列 Malum、Goety 和 Astral Sorcery。
-附件检查同时核对兼容接口清单、实际机器获取范围和双语说明，详见[发布检查](RELEASE_BUILD_2.0.md)。
+核验 1.0.7 之前的 NeoForge 历史附件时，按发布记录校验原始 JAR 的 SHA-256。1.0.7fix 另检查其接口验证器和清单。2.x 同时核对兼容接口清单、实际机器获取范围和双语说明，详见[发布检查](RELEASE_BUILD_2.0.md)。
 
 本项目固定 Minecraft `1.21.1`，以较低依赖版本作为编译基线：
 

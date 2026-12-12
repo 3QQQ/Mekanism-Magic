@@ -160,6 +160,23 @@ jobs:
             fi
           done
           if [[ "$TARGET_LOADER" == "neoforge" ]]; then
+            # Pre-1.0.7 releases did not include the later integration classes.
+            # Accept only the exact original GitHub release asset for those tags.
+            legacy_sha=""
+            case "$EXPECTED_MOD_VERSION" in
+              0.1.0) legacy_sha=f822408129617f7a441102aa8d36d981ad855a69ddd7ecf8d34adc5e0b7c2b54 ;;
+              1.0.2) legacy_sha=ebd4ea59ca2f36cef25515c531970a02fcc50cf27604fd85e2e22bb6ab0ab9f9 ;;
+              1.0.3) legacy_sha=85af218459a2e5fc00384ca07c1628d09e7491eff7e7993b800c921403943a93 ;;
+              1.0.4) legacy_sha=a17e8e8a567ee1fea2f56c9f80b9e73294bbab63d950f75ce96df060eac1e694 ;;
+              1.0.5) legacy_sha=82d9a1a288fcdda483434bccbad8711c19631d3c583d42e2dc0906ea25edc162 ;;
+              1.0.5fix) legacy_sha=01c57d3070a11638ebdff3d4335c6c099b807ca205c48fc9b8370e2eaf5ec324 ;;
+              1.0.6) legacy_sha=8cc891ddf375808f1b987a0a31eb00339230ee3d797ca2f4654d87e5a728c8ed ;;
+              1.0.6fix) legacy_sha=b03ef8e34cfe7d9b44fd842417ad971e1f790356dc1c3e43334cd249538c8aef ;;
+            esac
+            if [[ -n "$legacy_sha" ]]; then
+              printf '%s  %s\n' "$legacy_sha" "$jar" | sha256sum --check --strict -
+              exit 0
+            fi
             required=(
               "META-INF/mekanism_magic_features.properties"
               "com/example/mekanismmagic/integration/occultism/OccultismRitualMachineMode.class"
