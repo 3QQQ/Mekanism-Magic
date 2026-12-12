@@ -1,0 +1,5 @@
+# Keep the wrapper executable as a shell script on Unix.
+/gradlew text eol=lf
+/gradlew.bat text eol=crlf
+# Packaged assets have byte-level fingerprints, including the AE style definition.
+/src/**/resources/** -text whitespace=cr-at-eol
