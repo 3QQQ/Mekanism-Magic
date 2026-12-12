@@ -1,0 +1,36 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "graphite": "mekanism_magic:block/mohist/formed/graphite",
+    "black": "mekanism_magic:block/mohist/formed/black",
+    "steel": "mekanism_magic:block/mohist/formed/steel",
+    "bronze": "mekanism_magic:block/mohist/formed/bronze",
+    "brass": "mekanism_magic:block/mohist/formed/brass",
+    "copper": "mekanism_magic:block/mohist/formed/copper",
+    "ivory": "mekanism_magic:block/mohist/formed/ivory",
+    "jade": "mekanism_magic:block/mohist/formed/jade",
+    "lacquer": "mekanism_magic:block/mohist/formed/lacquer",
+    "ashlar": "mekanism_magic:block/mohist/formed/ashlar",
+    "signal": "mekanism_magic:block/mohist_workshop/contact_off",
+    "light": "mekanism_magic:block/mohist_workshop/crystal_rest",
+    "seal": "mekanism_magic:block/mohist_workshop/seal_rest",
+    "shutter": "mekanism_magic:block/mohist_workshop/louvres",
+    "enamel": "mekanism_magic:block/mohist_workshop/celadon",
+    "scale": "mekanism_magic:block/mohist_workshop/vernier",
+    "particle": "mekanism_magic:block/mohist/formed/graphite",
+    "vault_drawers": "mekanism_magic:block/mohist/pattern_vault",
+    "vault_lid": "mekanism_magic:block/mohist_workshop/vault_lid"
+  },
+  "elements": [
+    {"name": "样板匣底托", "from": [0.32, 0, 0.32], "to": [15.68, 1.58, 15.68], "faces": {"north": {"uv": [0, 0, 16, 2.844], "texture": "#graphite"}, "south": {"uv": [0, 0, 16, 2.844], "texture": "#graphite"}, "east": {"uv": [0, 0, 16, 2.844], "texture": "#graphite"}, "west": {"uv": [0, 0, 16, 2.844], "texture": "#graphite"}, "up": {"uv": [0, 0, 16, 16], "texture": "#graphite"}, "down": {"uv": [0, 0, 16, 16], "texture": "#graphite"}}},
+    {"name": "匣芯", "from": [0.75, 1.58, 0.75], "to": [15.25, 13.45, 15.25], "faces": {"north": {"uv": [0, 0, 16, 16], "texture": "#vault_drawers"}, "south": {"uv": [0, 0, 16, 16], "texture": "#vault_drawers"}, "east": {"uv": [0, 0, 16, 16], "texture": "#vault_drawers"}, "west": {"uv": [0, 0, 16, 16], "texture": "#vault_drawers"}, "up": {"uv": [0, 0, 16, 16], "texture": "#lacquer"}, "down": {"uv": [0, 0, 16, 16], "texture": "#lacquer"}}},
+    {"name": "竖向包角", "from": [0.45, 1.53, 0.45], "to": [1.55, 13.51, 1.55], "faces": {"north": {"uv": [0, 0, 1.98, 16], "texture": "#bronze"}, "south": {"uv": [0, 0, 1.98, 16], "texture": "#bronze"}, "east": {"uv": [0, 0, 1.98, 16], "texture": "#bronze"}, "west": {"uv": [0, 0, 1.98, 16], "texture": "#bronze"}, "up": {"uv": [0, 0, 1.98, 1.98], "texture": "#bronze"}, "down": {"uv": [0, 0, 1.98, 1.98], "texture": "#bronze"}}},
+    {"name": "竖向包角", "from": [0.45, 1.53, 14.45], "to": [1.55, 13.51, 15.549999999999999], "faces": {"north": {"uv": [0, 0, 1.98, 16], "texture": "#bronze"}, "south": {"uv": [0, 0, 1.98, 16], "texture": "#bronze"}, "east": {"uv": [0, 0, 1.98, 16], "texture": "#bronze"}, "west": {"uv": [0, 0, 1.98, 16], "texture": "#bronze"}, "up": {"uv": [0, 0, 1.98, 1.98], "texture": "#bronze"}, "down": {"uv": [0, 0, 1.98, 1.98], "texture": "#bronze"}}},
+    {"name": "竖向包角", "from": [14.45, 1.53, 0.45], "to": [15.549999999999999, 13.51, 1.55], "faces": {"north": {"uv": [0, 0, 1.98, 16], "texture": "#bronze"}, "south": {"uv": [0, 0, 1.98, 16], "texture": "#bronze"}, "east": {"uv": [0, 0, 1.98, 16], "texture": "#bronze"}, "west": {"uv": [0, 0, 1.98, 16], "texture": "#bronze"}, "up": {"uv": [0, 0, 1.98, 1.98], "texture": "#bronze"}, "down": {"uv": [0, 0, 1.98, 1.98], "texture": "#bronze"}}},
+    {"name": "竖向包角", "from": [14.45, 1.53, 14.45], "to": [15.549999999999999, 13.51, 15.549999999999999], "faces": {"north": {"uv": [0, 0, 1.98, 16], "texture": "#bronze"}, "south": {"uv": [0, 0, 1.98, 16], "texture": "#bronze"}, "east": {"uv": [0, 0, 1.98, 16], "texture": "#bronze"}, "west": {"uv": [0, 0, 1.98, 16], "texture": "#bronze"}, "up": {"uv": [0, 0, 1.98, 1.98], "texture": "#bronze"}, "down": {"uv": [0, 0, 1.98, 1.98], "texture": "#bronze"}}},
+    {"name": "盖沿", "from": [0.36, 13.45, 0.36], "to": [15.64, 14.18, 15.64], "faces": {"north": {"uv": [0, 0, 16, 1.314], "texture": "#bronze"}, "south": {"uv": [0, 0, 16, 1.314], "texture": "#bronze"}, "east": {"uv": [0, 0, 16, 1.314], "texture": "#bronze"}, "west": {"uv": [0, 0, 16, 1.314], "texture": "#bronze"}, "up": {"uv": [0, 0, 16, 16], "texture": "#bronze"}, "down": {"uv": [0, 0, 16, 16], "texture": "#bronze"}}},
+    {"name": "滑盖", "from": [0.58, 14.18, 0.58], "to": [15.42, 15.4, 15.42], "faces": {"north": {"uv": [0, 0, 16, 2.196], "texture": "#jade"}, "south": {"uv": [0, 0, 16, 2.196], "texture": "#jade"}, "east": {"uv": [0, 0, 16, 2.196], "texture": "#jade"}, "west": {"uv": [0, 0, 16, 2.196], "texture": "#jade"}, "up": {"uv": [0, 0, 16, 16], "texture": "#vault_lid"}, "down": {"uv": [0, 0, 16, 16], "texture": "#jade"}}},
+    {"name": "滑轨", "from": [1.95, 15.4, 2.17], "to": [3.05, 15.73, 13.83], "faces": {"north": {"uv": [0, 0, 1.98, 0.594], "texture": "#brass"}, "south": {"uv": [0, 0, 1.98, 0.594], "texture": "#brass"}, "east": {"uv": [0, 0, 16, 0.594], "texture": "#brass"}, "west": {"uv": [0, 0, 16, 0.594], "texture": "#brass"}, "up": {"uv": [0, 0, 1.98, 16], "texture": "#brass"}, "down": {"uv": [0, 0, 1.98, 16], "texture": "#brass"}}},
+    {"name": "滑轨", "from": [12.95, 15.4, 2.17], "to": [14.049999999999999, 15.73, 13.83], "faces": {"north": {"uv": [0, 0, 1.98, 0.594], "texture": "#brass"}, "south": {"uv": [0, 0, 1.98, 0.594], "texture": "#brass"}, "east": {"uv": [0, 0, 16, 0.594], "texture": "#brass"}, "west": {"uv": [0, 0, 16, 0.594], "texture": "#brass"}, "up": {"uv": [0, 0, 1.98, 16], "texture": "#brass"}, "down": {"uv": [0, 0, 1.98, 16], "texture": "#brass"}}}
+  ]
+}

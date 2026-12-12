@@ -7,6 +7,7 @@ import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.drawable.IDrawableStatic;
+import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotRichTooltipCallback;
 import mezz.jei.api.gui.ingredient.IRecipeSlotView;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -175,7 +176,10 @@ public final class ArsImbuementJeiContractSelfTest {
             switch (method.getName()) {
                 case "setPosition" -> { x = (int) args[0]; y = (int) args[1]; }
                 case "setSlotName" -> name = (String) args[0];
-                case "setBackground" -> require(args[0] instanceof IDrawableStatic, "Missing themed slot drawable");
+                case "setBackground" -> require(args[0] instanceof IDrawable background
+                                && background.getWidth() == 18 && background.getHeight() == 18
+                                && (int) args[1] == -1 && (int) args[2] == -1,
+                        "Missing 18px style-aware slot background or changed native border offset");
                 case "addIngredient" -> {
                     require(args[0] == VanillaTypes.ITEM_STACK, "Unexpected ingredient type");
                     items.add(((ItemStack) args[1]).copy());

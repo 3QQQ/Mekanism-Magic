@@ -10,7 +10,9 @@ sourceSets {
 def compatibilityAbiDirectory = layout.buildDirectory.dir('generated/compatibility-abi')
 def compatibilityAbiFile = compatibilityAbiDirectory.map { it.file('META-INF/mekanism_magic/compatibility-abi.json') }
 def compileBaselines = [forbidden_arcanus: forbidden_arcanus_version.toString(),
-                        valhelsia_core: valhelsia_core_version.toString()]
+                        valhelsia_core: valhelsia_core_version.toString(),
+                        malum: '1.8.2', lodestone: '1.8.2', curios: '9.5.1',
+                        goety: '3.2.1', astralsorcery: '2.0.2', observerlib: '1.10.3']
 
 def generateCompatibilityAbi = tasks.register('generateCompatibilityAbi', JavaExec) {
     group = 'build'
@@ -39,12 +41,3 @@ tasks.register('testCompatibilityAbiGenerator', JavaExec) {
     mainClass = 'com.example.mekanismmagic.build.CompatibilityAbiManifestGeneratorSelfTest'
 }
 tasks.named('check') { dependsOn tasks.named('testCompatibilityAbiGenerator') }
-
-// Runtime verifier fixtures do not load the optional dependency implementation.
-tasks.register('testIntegrationAbiVerifier', JavaExec) {
-    group = 'verification'
-    dependsOn tasks.named('testClasses')
-    classpath = sourceSets.test.runtimeClasspath
-    mainClass = 'com.example.mekanismmagic.integration.IntegrationAbiVerifierSelfTest'
-}
-tasks.named('check') { dependsOn tasks.named('testIntegrationAbiVerifier') }

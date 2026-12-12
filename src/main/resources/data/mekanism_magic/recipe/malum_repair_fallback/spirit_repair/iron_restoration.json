@@ -1,0 +1,42 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "malum"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "farmersdelight"
+      }
+    }
+  ],
+  "type": "malum:spirit_repair",
+  "regex": {
+    "itemIdRegex": "iron_.+"
+  },
+  "repairMaterial": {
+    "count": 2,
+    "tag": "c:ingots/iron"
+  },
+  "spirits": [
+    {
+      "type": "malum:earthen",
+      "count": 8
+    }
+  ],
+  "validItems": [
+    "malum:crude_scythe",
+    "minecraft:iron_sword",
+    "minecraft:iron_shovel",
+    "minecraft:iron_pickaxe",
+    "minecraft:iron_axe",
+    "minecraft:iron_hoe",
+    "minecraft:iron_helmet",
+    "minecraft:iron_chestplate",
+    "minecraft:iron_leggings",
+    "minecraft:iron_boots",
+    "malum:iron_impetus"
+  ]
+}

@@ -1,13 +1,12 @@
 # 附属模组兼容性记录
 
-## 本次正式发布范围
+**2.0 开发线**的设备和配方边界见[迁移台账](UNIVERSAL_MACHINE_MIGRATION.md)，构建与验收见[发布检查](RELEASE_BUILD_2.0.md)。旧版资料见 [1.0.7 正式更新日志](RELEASE_NOTES_1.0.7.md)和 [1.0.7fix 兼容修复](RELEASE_NOTES_1.0.7fix.md)。
 
-正式版 1.0.7 以 1.0.6.66 为基线，更新内容见 [发布日志](RELEASE_NOTES_1.0.7.md)。
-Malum、Goety 与 Astral Sorcery 的后续开发单独保留，不包含在本次发布的运行代码或资源中。
-长期候选见 [兼容规划](ASTRAL_GOETY_MALUM_COMPATIBILITY_PLAN.md)，不作为本版本功能声明。
+## Malum、Goety 与 Astral Sorcery
 
-锁定 Astral 内部版本 `2.0.2`（文件 2.0.2.51）、Goety `3.2.1`、Malum `1.8.2`。
-静态元数据预检的加载疑虑已由实验区标准 FML 加载验证更正；不修改第三方 JAR 或跳过版本检查。
+2.0 在通用机器中按已安装模组加载配方。三模组早期的独立机器保留旧档运行能力，参见[早期接入记录](EXTENDED_COMPATIBILITY.md)和[历史规划](ASTRAL_GOETY_MALUM_COMPATIBILITY_PLAN.md)。
+
+编译参考版本为 Astral Sorcery `2.0.2`（文件 2.0.2.51）、Goety `3.2.1` 和 Malum `1.8.2`。启动时按实际使用的类、方法和字段校验兼容性。升级后缺失必要接口仍可能导致启动失败，错误会指出对应的接口。
 
 ## 1.0.6.58 本地交付验证
 
@@ -64,10 +63,10 @@ Mek Energistics 与 AE2 集成类和 Mixin 配置；缺失时
 `v<版本>-forge-1.20.1` 或 `v<版本>-neoforge-1.21.1`，且 JAR 文件名、内部模组版本、
 加载器和 Minecraft 版本必须与 tag 一致。
 
-CurseForge 文件关系由同一工作流显式写入：Mekanism 为 required；Occultism、
-Ars Nouveau、Nature's Aura、JEI、AE2、Mekanism Extras、Mekanism: More Machine、
-Mek Energistics、Ars Énergistique、ExtendedAE、Pipez 与 Jade 为 optional。它们不会再只
-存在于 JAR 的 NeoForge 元数据中而缺失于 CurseForge“关系”页面。
+CurseForge 文件关系由同一工作流显式写入。Mekanism 为必需依赖。可选依赖包括 Occultism、
+Ars Nouveau、Nature's Aura、Forbidden & Arcanus、JEI、AE2、Mekanism Extras、Mekanism: More Machine、
+Mek Energistics、Ars Énergistique、ExtendedAE、Pipez 与 Jade。NeoForge 2.x 另列 Malum、Goety 和 Astral Sorcery。
+附件检查同时核对兼容接口清单、实际机器获取范围和双语说明，详见[发布检查](RELEASE_BUILD_2.0.md)。
 
 本项目固定 Minecraft `1.21.1`，以较低依赖版本作为编译基线：
 
@@ -82,15 +81,13 @@ Mek Energistics、Ars Énergistique、ExtendedAE、Pipez 与 Jade 为 optional�
 
 当前开发环境已加入：
 
-* Mekanism Extras `1.4.0` (`mekanism_extras`)
-* Mekanism: MoreMachine `1.3.3` (`mekmm`) 或更高版本
+* Mekanism Extras `1.4.1` (`mekanism_extras`)
+* Mekanism: MoreMachine 编译用 `1.3.3`，全模组开发客户端用 `1.4.0` (`mekmm`)
 * Ars Nouveau `5.13.0` (`ars_nouveau`，可选)
 * Ars Énergistique `2.1.1-beta` (`arseng`，可选)
 * Jade `15.10.6+neoforge` (`jade`，可选；公开 Maven 编译依赖，不打进本模组 JAR)
 
-对应 JAR 位于本地 `libs/`，并通过 `compileOnly` 或按需 `localRuntime`
-接入 Gradle。这些附属模组在 `neoforge.mods.toml` 中作为可选依赖，
-不安装它们时本模组仍可加载。
+Gradle 可以自动获取编译依赖。全模组开发客户端另读 `libs/` 和 `run/mods/`，使用上述已验证组合。玩家可按需安装这些附属模组。
 
 ### 原生 AE 资源补给与 Jade
 
@@ -136,7 +133,8 @@ FE 灵气转换器、灵气燃料发生器可选择当前世界、主世界、�
 
 安装 Jade 后显示机器加工状态/进度、工厂通道数、魔源/灵气与 AE 状态；FE 由 Jade
 通用能量能力显示，不重复添加。状态数据仅在服务端访问权限允许时提供，不同步
-库存或完整存档。Jade 缺席时不加载插件 API；本地验证可显式添加
+库存或完整存档。通用机额外显示通用魔力余额和有存量的流体罐。通用工厂默认显示运行工位数，
+按住 Shift 可展开各工位的状态和进度。Jade 缺席时不加载插件 API。本地验证可显式添加
 `-Pmekanism_magic.jade_runtime=true`。
 
 ### Mekanism Extras / MoreMachine 版本组合
@@ -646,7 +644,7 @@ AE 与 MekE 继续按完整物品组件匹配，不忽略耐久、附魔、容�
 `1.0.6.4` 未发布，`check` 与 47 项机器资源契约已通过。联合 GameTest 67/67 全部
 通过，包含本轮新增的 8 项回归，其中 3 项由真实 AE CPU 完成修复、复活与 Ars
 附魔剑订单。日志为
-[`combined-server.log`](../build/reports/dynamic-recipe-identity/combined-server.log)。完整变更及测试包信息见
+`build/reports/dynamic-recipe-identity/combined-server.log`。完整变更及测试包信息见
 [`RELEASE_NOTES_1.0.6.4.md`](RELEASE_NOTES_1.0.6.4.md)。
 
 ## Occultism 灵火与职业配方
@@ -730,8 +728,9 @@ Mekanism: MoreMachine：
    崩溃受阻、待用户实测。AE Aura Key 或存储单元仍
    留待单独评审。详细范围和验收条件见
    [`NATURES_AURA_ADAPTATION.md`](NATURES_AURA_ADAPTATION.md)。
-6. Forbidden & Arcanus `2.6.1` 已作为当前 Minecraft 1.21.1 分支的设计与 API
-   审计基线；桥接精确要求 Valhelsia Core `1.1.5`，不是开放的最低版本声明。
+6. Forbidden & Arcanus `2.6.1` 与 Valhelsia Core `1.1.5` 是当前 Minecraft 1.21.1
+   分支的编译与 API 回归基线，不再作为运行时精确版本白名单。已安装组合检查必要前置和
+   本附属实际引用的类、字段、方法签名；仅版本标签不同而所需接口兼容时继续加载。
    自 `1.0.6.49` 起，本附属取消秘法赋能台；原模组自身的物品修饰配方及工作台仍可使用。
    `1.0.6.23` 曾实现 Clibano 燃烧处理机、现已撤销的无序物品修饰处理机、18种原生捕捉器兼容和自动赫菲斯托斯锻炉的
    10条创建物品、8条护甲转化及4条升阶仪式。当前锻炉自身持有1—5级，
@@ -749,7 +748,8 @@ Mekanism: MoreMachine：
    只声明真实消耗物和确定性物品产物；本机升阶、常驻样本制备和概率残渣不作为
    普通 AE订单。PackagedFAA的打包锻炉转换不属于本机升级。原模组世界结构页不自动桥接。
    工厂仍未启用。完全未安装F&A仍可启动；
-   已安装但未经验证的F&A/Core组合在注册前明确报错，防止省略已存在机器ID。详细范围见
+   必要前置缺失或实际接口不兼容的 F&A/Core 组合在注册前明确报错，防止省略已存在机器 ID。
+   编译样本的版本及哈希保持固定，只用于构建复现，不限制玩家正常升级。详细范围见
    [`FORBIDDEN_ARCANUS_ADAPTATION.md`](FORBIDDEN_ARCANUS_ADAPTATION.md)。
 
 ## 工厂与升级语义
@@ -838,7 +838,7 @@ GUI 配方按钮也打开这些分类。数据包或魔灵配置更新后按职�
 
 `1.0.6.5` 未发布。本轮 `check`、47 项机器资源契约和联合服务端 GameTest 82/82
 全部通过，其中包含 15 项新增测试，一项遍历全部 18 种原生法阵的捕获、展开与回收。
-日志为 [combined-server.log](../build/reports/pentacle-capture/combined-server.log)。完整变更与测试包信息见
+本地日志为 `build/reports/pentacle-capture/combined-server.log`。完整变更与测试包信息见
 [`RELEASE_NOTES_1.0.6.5.md`](RELEASE_NOTES_1.0.6.5.md)。
 
 微缩仪式制作机另有 16 个颜色粉笔槽：黑、蓝、棕、青、灰、绿、淡蓝、淡灰、黄绿、

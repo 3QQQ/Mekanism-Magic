@@ -1,6 +1,106 @@
 {
   "values": [
-    {"id":"mekanism_magic:essence_condenser","required":false},
+    {"id":"mekanism_magic:mohist_core","required":false},
+    {"id":"mekanism_magic:mohist_pattern_vault","required":false},
+    {"id":"mekanism_magic:mohist_base","required":false},
+    {"id":"mekanism_magic:mohist_axis","required":false},
+    {"id":"mekanism_magic:mohist_arc","required":false},
+    {"id":"mekanism_magic:basic_universal_conversion_factory","required":false},
+    {"id":"mekanism_magic:advanced_universal_conversion_factory","required":false},
+    {"id":"mekanism_magic:elite_universal_conversion_factory","required":false},
+    {"id":"mekanism_magic:ultimate_universal_conversion_factory","required":false},
+    {"id":"mekanism_magic:absolute_universal_conversion_factory","required":false},
+    {"id":"mekanism_magic:supreme_universal_conversion_factory","required":false},
+    {"id":"mekanism_magic:cosmic_universal_conversion_factory","required":false},
+    {"id":"mekanism_magic:infinite_universal_conversion_factory","required":false},
+    {"id":"mekanism_magic:basic_universal_assembly_factory","required":false},
+    {"id":"mekanism_magic:advanced_universal_assembly_factory","required":false},
+    {"id":"mekanism_magic:elite_universal_assembly_factory","required":false},
+    {"id":"mekanism_magic:ultimate_universal_assembly_factory","required":false},
+    {"id":"mekanism_magic:absolute_universal_assembly_factory","required":false},
+    {"id":"mekanism_magic:supreme_universal_assembly_factory","required":false},
+    {"id":"mekanism_magic:cosmic_universal_assembly_factory","required":false},
+    {"id":"mekanism_magic:infinite_universal_assembly_factory","required":false},
+    {
+      "id": "mekanism_magic:universal_magic_resource",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:universal_magic_collector",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:universal_magic_machine",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:universal_magic_assembly",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:universal_magic_ritual",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:universal_magic_matrix",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:spirit_infusion_chamber",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:cursed_infusion_chamber",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:grim_infusion_chamber",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:witch_brewing_vat",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:spirit_focusing_crucible",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:starlight_immersion_vat",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:starlight_condenser",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:soul_absorption_chamber",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:starlight_infusion_chamber",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:runic_inscriber",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:spirit_repair_chamber",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:soul_mending_chamber",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:dual_fluid_reactor",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:essence_condenser",
+      "required": false
+    },
     {
       "id": "mekanism_magic:fe_aura_converter",
       "required": false
@@ -203,6 +303,94 @@
     },
     {
       "id": "mekanism_magic:hephaestus_forge_processor",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:soulbinding_furnace",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:unchained_transmuter",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:miniature_weeping_well",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:spirit_rite_engine",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:spirit_collector",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:necrotic_fabricator",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:pulverization_actuator",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:dark_ritual_matrix",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:illumination_altar_assembler",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:resonance_altar_assembler",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:luminance_altar_assembler",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:radiance_altar_assembler",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:focal_transmuter",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:focal_combiner",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:lumen_generator",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:lumen_alchemy_furnace",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:lumen_crystallization_chamber",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:celestial_crystal_cultivator",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:dynamism_gem_cultivator",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:item_attunement_station",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:starmetal_chiseling_workbench",
+      "required": false
+    },
+    {
+      "id": "mekanism_magic:tree_beacon_harvester",
       "required": false
     }
   ]

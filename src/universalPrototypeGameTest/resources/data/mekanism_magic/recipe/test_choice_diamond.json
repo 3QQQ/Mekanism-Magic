@@ -1,0 +1,7 @@
+{
+  "type": "ars_nouveau:imbuement",
+  "input": { "item": "minecraft:debug_stick" },
+  "output": { "count": 1, "id": "minecraft:diamond" },
+  "pedestalItems": [],
+  "source": 0
+}

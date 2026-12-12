@@ -1,8 +1,11 @@
 # Forbidden & Arcanus 适配
 
-当前实现面向 Minecraft 1.21.1 / NeoForge，精确验证组合为 Forbidden & Arcanus
-`2.6.1` 与 Valhelsia Core `1.1.5`。只在该组合加载时注册以下三台机器；
-完全未安装 F&A 时不加载其实现，已安装但不匹配的版本在注册前明确报错。
+当前实现面向 Minecraft 1.21.1 / NeoForge，编译与回归验证基线为 Forbidden & Arcanus
+`2.6.1` 与 Valhelsia Core `1.1.5`，不是运行时精确版本白名单。完全未安装 F&A 时
+不加载其实现；安装后，先检查必要前置和本附属实际引用的类、字段、方法与调用签名。
+版本号不同但所需接口兼容时继续注册以下三台机器，不再仅因升级而拒绝启动。
+缺少前置或实际接口不兼容时，在注册前明确报告缺失接口并停止启动，不能通过省略
+已存机器注册来冒险进入世界。接口检查不等同于保证任意未来版本的配方与执行语义都不变。
 
 | 机器 | 注册 ID | 当前职责 |
 | --- | --- | --- |
@@ -113,8 +116,9 @@
 - F&A硬链接集中在 `integration/forbiddenarcanus/`；运行时模块、JEI、AE和Jade
   各自遵守可选加载边界。开发依赖不得打包进本模组。
 
-依赖固定为 `maven.modrinth:forbidden-arcanus:fNjxgZPH` 与
+开发编译样本固定为 `maven.modrinth:forbidden-arcanus:fNjxgZPH` 与
 `curse.maven:valhelsia-core-416935:6296775`。审计SHA-256分别为
 `8D5EF1557FCDD0BA9FE98C38458751BCBECB118C30924DAA6FBDEA0A54BF5785`、
 `8364C248EA4B8975327BC6CC36478ECDC1567110A6C8A47CE6B43E648EDD1127`。
-构建验证精确依赖、机器契约、双语标题、退休实现缺席、第三方内容不入包及最终JAR完整性。
+构建验证编译样本、机器契约、双语标题、退休实现缺席、第三方内容不入包及最终JAR完整性。
+这些样本版本和哈希用于构建复现，不用作玩家安装新版时的运行时版本锁或文件哈希白名单。

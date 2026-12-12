@@ -64,6 +64,40 @@ Astral Sorcery 2.0.2.51 中英文语言及书籍，不覆盖原模组名称。
 | `starlight_infusion_chamber` | 星能注入舱 | Starlight Infusion Chamber |
 | `dual_fluid_reactor` | 双液反应釜 | Dual Fluid Reactor |
 
+## 后续三模组机器名称
+
+以下仍是本附属基于原语言/手册术语拟定的设备名，并非替换上游官方译名。
+本表只记录名称与稳定注册 ID，不表示对应实现已经通过全部运行验收。
+
+| 注册 ID | 中文名称 | 英文名称 |
+| --- | --- | --- |
+| `grim_infusion_chamber` | 阴咒注入舱 | Grim Infusion Chamber |
+| `spirit_focusing_crucible` | 精魂聚焦坩埚 | Spirit Focusing Crucible |
+| `starlight_immersion_vat` | 星能浸润槽 | Starlight Immersion Vat |
+| `witch_brewing_vat` | 女巫精酿釜 | Witch's Brewing Vat |
+| `soulbinding_furnace` | 魂缚祭炉 | Soulbinding Furnace |
+| `unchained_transmuter` | 释缚嬗变仪 | Unchained Transmuter |
+| `miniature_weeping_well` | 微缩哭泣之井 | Miniature Weeping Well |
+| `spirit_rite_engine` | 精魂仪式引擎 | Spirit Rite Engine |
+| `spirit_collector` | 精魂采集器 | Spirit Collector |
+| `necrotic_fabricator` | 亡灵合成炉 | Necrotic Fabricator |
+| `pulverization_actuator` | 瓦解执行器 | Pulverization Actuator |
+| `dark_ritual_matrix` | 黑暗仪式台 | Dark Ritual Matrix |
+| `illumination_altar_assembler` | 启明祭坛合成机 | Illumination Altar Assembler |
+| `resonance_altar_assembler` | 共振祭坛合成机 | Resonance Altar Assembler |
+| `luminance_altar_assembler` | 辉光祭坛合成机 | Luminance Altar Assembler |
+| `radiance_altar_assembler` | 虹彩祭坛合成机 | Radiance Altar Assembler |
+| `focal_transmuter` | 降星转化仪 | Focal Transmuter |
+| `focal_combiner` | 降星合成仪 | Focal Combiner |
+| `lumen_generator` | 流明发生器 | Lumen Generator |
+| `lumen_alchemy_furnace` | 流明炼金炉 | Lumen Alchemy Furnace |
+| `lumen_crystallization_chamber` | 流明结晶舱 | Lumen Crystallization Chamber |
+| `celestial_crystal_cultivator` | 天辉水晶培育器 | Celestial Crystal Cultivator |
+| `dynamism_gem_cultivator` | 曜变宝石培育器 | Dynamism Gem Cultivator |
+| `item_attunement_station` | 物品共鸣台 | Item Attunement Station |
+| `starmetal_chiseling_workbench` | 星辉凿刻工坊 | Starmetal Chiseling Workbench |
+| `tree_beacon_harvester` | 树木信标采集器 | Tree Beacon Harvester |
+
 ## 标题栏契约
 
 1. 每台机器必须同时提供两种语言中的 `block.mekanism_magic.<id>` 和

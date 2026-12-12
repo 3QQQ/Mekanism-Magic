@@ -97,6 +97,18 @@ public final class ArsApparatusRecipeViews {
         }
     }
 
+    /** Only audited Ars recipe types are projected into the standalone machines. */
+    public static boolean isSupportedUniversal(IEnchantingRecipe recipe) {
+        Class<?> type = recipe.getClass();
+        return type == EnchantingApparatusRecipe.class || type == EnchantmentRecipe.class
+                || type == ArmorUpgradeRecipe.class || type == ReactiveEnchantmentRecipe.class;
+    }
+
+    public static boolean isFixedUniversal(IEnchantingRecipe recipe) {
+        return recipe.getClass() == EnchantingApparatusRecipe.class
+                && !((EnchantingApparatusRecipe) recipe).keepNbtOfReagent();
+    }
+
     public static List<Ingredient> pedestalIngredients(IEnchantingRecipe recipe) {
         return recipe instanceof EnchantingApparatusRecipe apparatus
                 ? List.copyOf(apparatus.pedestalItems())

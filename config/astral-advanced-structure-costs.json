@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "nativeJarSha256": "2C13D63EF94FE1F5723588C7ADBFF5E6E3EB69A0013A8FE91B666476602BDB8A",
+  "source": "native PatternAltarT2/T2Expanded/T3/T4/PatternAttunementAltar coordinates; overwritten coordinates counted once; center native device paid in the 3x3 grid",
+  "patterns": {
+    "resonance": {
+      "sooty_marble_raw": 25,
+      "marble_runed": 20,
+      "focus_relay": 8
+    },
+    "luminance": {
+      "sooty_marble_raw": 57,
+      "marble_runed": 52,
+      "focus_relay": 24,
+      "marble_slab": 20,
+      "marble_chiseled": 12,
+      "marble_pillar": 32,
+      "marble_engraved": 8,
+      "marble_arch": 32
+    },
+    "radiance": {
+      "sooty_marble_raw": 105,
+      "marble_runed": 100,
+      "focus_relay": 24,
+      "marble_slab": 20,
+      "marble_chiseled": 24,
+      "marble_pillar": 40,
+      "marble_engraved": 8,
+      "marble_arch": 32
+    },
+    "attunement": {
+      "marble_arch": 80,
+      "sooty_marble_raw": 225,
+      "marble_pillar": 12,
+      "marble_chiseled": 4
+    }
+  },
+  "maxAdditionalGroupCount": 10,
+  "maxPhysicalGroupSize": 64
+}

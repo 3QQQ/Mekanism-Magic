@@ -2,6 +2,7 @@ package com.example.mekanismmagic.integration.arsnouveau;
 
 import com.example.mekanismmagic.integration.common.recipe.InputUse;
 import com.example.mekanismmagic.integration.common.recipe.MachineRecipeResult;
+import com.hollingsworth.arsnouveau.common.crafting.recipes.EnchantingApparatusRecipe;
 import com.hollingsworth.arsnouveau.common.crafting.recipes.ImbuementRecipe;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.component.DataComponents;
@@ -29,6 +30,20 @@ import java.util.WeakHashMap;
  */
 public final class ArsNouveauRecipeBridge {
     private static final int MAX_CATALYST_SAMPLES = 9;
+    private static final String RETAINED_IMBUEMENT_PATH = "universal_retained_identifier/identifier_imbuement/";
+
+    public static ResourceLocation retainedImbuementId(ResourceLocation nativeId) {
+        return ResourceLocation.fromNamespaceAndPath("mekanism_magic",
+                RETAINED_IMBUEMENT_PATH + nativeId.getNamespace() + "/" + nativeId.getPath());
+    }
+
+    public static ResourceLocation nativeRetainedImbuementId(ResourceLocation id) {
+        if (id == null || !id.getNamespace().equals("mekanism_magic") || !id.getPath().startsWith(RETAINED_IMBUEMENT_PATH)) return null;
+        String path = id.getPath().substring(RETAINED_IMBUEMENT_PATH.length());
+        int separator = path.indexOf('/');
+        if (separator <= 0 || separator == path.length() - 1) return null;
+        return ResourceLocation.tryBuild(path.substring(0, separator), path.substring(separator + 1));
+    }
     private static final Map<RecipeManager, JeiCatalog> JEI_CATALOGS =
             new WeakHashMap<>();
 
@@ -653,6 +668,36 @@ public final class ArsNouveauRecipeBridge {
         return Optional.empty();
     }
 
+    /** Reuses a physical identifier, with no fallback to a different native recipe. */
+    public static Optional<MachineRecipeResult> findImbuementWithRetainedIdentifier(
+            Level level, ItemStackHandler inventory, int inputSlot, ItemStack identifier) {
+        return findImbuementWithRetainedIdentifier(level, inventory, inputSlot, identifier, null);
+    }
+
+    public static Optional<MachineRecipeResult> findImbuementWithRetainedIdentifier(
+            Level level, ItemStackHandler inventory, int inputSlot, ItemStack identifier, ResourceLocation selected) {
+        if (level == null || !identifier.is(ArsNouveauRegistries.CATALYST_IDENTIFIER_ITEM.get())) {
+            return Optional.empty();
+        }
+        ItemStack marked = inventory.getStackInSlot(inputSlot);
+        if (!hasPatternRecipeMarker(marked) && selected == null) {
+            return findImbuementByIdentifier(level, inventory, inputSlot, identifier)
+                    .filter(result -> requiresCatalystIdentifier(level, result.id()));
+        }
+        ResourceLocation id = hasPatternRecipeMarker(marked) ? patternRecipe(marked) : selected;
+        if (selected != null && !selected.equals(id)) return Optional.empty();
+        if (id == null || !identifierMatchesRecipe(level, identifier, id)) return Optional.empty();
+        RecipeManager manager = level.getRecipeManager();
+        if (hasPatternRecipeSignature(marked)
+                && !ArsNouveauRecipeScanner.semanticSignature(manager, id).equals(patternRecipeSignature(marked))) {
+            return Optional.empty();
+        }
+        RecipeHolder<ImbuementRecipe> holder = ArsNouveauRecipeScanner.find(manager, id);
+        if (holder == null || holder.value().getPedestalItems().isEmpty()
+                || !holder.value().getInput().test(recipeInputView(marked))) return Optional.empty();
+        return createImbuementResult(level, inputSlot, holder);
+    }
+
     /** Exact no-catalyst receipt. The caller retains markers on any unconsumed input remainder. */
     public static Optional<MachineRecipeResult> findCatalystFreeImbuementByRecipe(
             Level level, ItemStackHandler inventory, int inputSlot, ResourceLocation recipeId) {
@@ -665,6 +710,56 @@ public final class ArsNouveauRecipeBridge {
                 .equals(patternRecipeSignature(marked))) return Optional.empty();
         ItemStack input = recipeInputView(marked);
         if (input.isEmpty() || !holder.value().getInput().test(input)) return Optional.empty();
+        return createImbuementResult(level, inputSlot, holder);
+    }
+
+    /** Physical pedestals in an imbuement chamber qualify the recipe and survive it. */
+    public static Optional<MachineRecipeResult> findImbuementWithRetainedPedestals(
+            Level level, ItemStackHandler inventory, int inputSlot, int pedestalStart, int pedestalCount) {
+        if (level == null) return Optional.empty();
+        ItemStack marked = inventory.getStackInSlot(inputSlot);
+        ItemStack reagent = recipeInputView(marked);
+        if (reagent.isEmpty()) return Optional.empty();
+
+        List<ItemStack> pedestals = new ArrayList<>();
+        for (int slot = pedestalStart; slot < pedestalStart + pedestalCount; slot++) {
+            ItemStack stack = inventory.getStackInSlot(slot);
+            if (hasPatternRecipeMarker(stack)) return Optional.empty();
+            if (!stack.isEmpty()) pedestals.add(stack.copyWithCount(1));
+        }
+        if (pedestals.isEmpty()) return Optional.empty();
+
+        RecipeManager manager = level.getRecipeManager();
+        if (hasPatternRecipeMarker(marked)) {
+            ResourceLocation recipeId = patternRecipe(marked);
+            if (recipeId == null || hasPatternRecipeSignature(marked)
+                    && !ArsNouveauRecipeScanner.semanticSignature(manager, recipeId)
+                    .equals(patternRecipeSignature(marked))) {
+                return Optional.empty();
+            }
+            RecipeHolder<ImbuementRecipe> holder = ArsNouveauRecipeScanner.find(manager, recipeId);
+            return holder == null
+                    ? Optional.empty()
+                    : matchRetainedPedestals(level, inputSlot, reagent, pedestals, holder);
+        }
+
+        for (RecipeHolder<ImbuementRecipe> holder : ArsNouveauRecipeScanner.scan(manager)) {
+            Optional<MachineRecipeResult> found = matchRetainedPedestals(
+                    level, inputSlot, reagent, pedestals, holder);
+            if (found.isPresent()) return found;
+        }
+        return Optional.empty();
+    }
+
+    public static Optional<MachineRecipeResult> matchRetainedPedestals(
+            Level level, int inputSlot, ItemStack reagent, List<ItemStack> pedestals,
+            RecipeHolder<ImbuementRecipe> holder) {
+        ImbuementRecipe recipe = holder.value();
+        if (recipe.getPedestalItems().size() != pedestals.size()
+                || !recipe.getInput().test(reagent)
+                || !EnchantingApparatusRecipe.doItemsMatch(pedestals, recipe.getPedestalItems())) {
+            return Optional.empty();
+        }
         return createImbuementResult(level, inputSlot, holder);
     }
 
@@ -728,6 +823,15 @@ public final class ArsNouveauRecipeBridge {
             Level level, ItemStackHandler inventory, int inputStart,
             int inputCount) {
         return ArsApparatusMatcher.find(level, inventory, inputStart, inputCount);
+    }
+
+    public static List<MachineRecipeResult> apparatusChoices(Level level, ItemStackHandler inventory, int start, int count) {
+        return ArsApparatusMatcher.choices(level, inventory, start, count);
+    }
+
+    public static List<MachineRecipeResult> universalDynamicApparatus(Level level, ItemStackHandler inventory,
+                                                                      ResourceLocation recipeId) {
+        return ArsApparatusMatcher.choices(level, inventory, 0, 9, recipeId, true);
     }
 
     private static Optional<List<InputUse>> matchIngredients(

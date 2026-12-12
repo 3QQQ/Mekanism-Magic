@@ -34,6 +34,7 @@ public final class MagicSourceNetwork extends DynamicBufferedNetwork<
     public final PipeSourceStorage sourceStorage;
     private final NetworkSourceStorage networkSourceStorage;
     private final MagicPipeResourceHooks.NetworkExtension extension;
+    private boolean sourceSharesDirty = true;
     public int lastTransferAmount;
     public int lastSource;
 
@@ -44,7 +45,7 @@ public final class MagicSourceNetwork extends DynamicBufferedNetwork<
         // the local pipe tier's pull limit.
         networkSourceStorage = new NetworkSourceStorage(
                 () -> Math.max(1L, MagicSourceNetwork.this.getCapacity()),
-                MagicSourceNetwork.this::markDirty);
+                this::sourceContentsChanged);
         sourceStorage = networkSourceStorage;
         extension = MagicPipeResourceHooks.createNetwork(this);
     }
@@ -75,25 +76,15 @@ public final class MagicSourceNetwork extends DynamicBufferedNetwork<
 
     @Override
     public void absorbBuffer(MagicSourceTransmitter transmitter) {
-        PipeSourceStorage share = transmitter.releaseShare();
-        int amount = share.getSource();
-        if (amount > 0) {
-            long accepted = networkSourceStorage.receiveSource(
-                    amount, false);
-            int rejected = amount - (int) accepted;
-            if (rejected > 0) {
-                // A malformed/over-capacity orphan must keep its remainder in
-                // the physical pipe. Never silently delete Source while a
-                // network is being rebuilt.
-                int restored = transmitter.getShare().receiveSource(
-                        rejected, false);
-                if (restored != rejected) {
-                    throw new IllegalStateException(
-                            "Unable to restore rejected Source pipe share");
-                }
-            }
-        }
+        absorbSourceShare(transmitter);
         extension.absorbBuffer(transmitter);
+    }
+
+    void absorbSourceShare(MagicSourceTransmitter transmitter) {
+        var share = transmitter.getShare();
+        int amount = share.getSource();
+        int accepted = networkSourceStorage.receiveSource(amount, false);
+        if (accepted > 0) share.setSource(amount - accepted);
     }
 
     @Override
@@ -106,6 +97,7 @@ public final class MagicSourceNetwork extends DynamicBufferedNetwork<
     protected synchronized void updateCapacity(
             MagicSourceTransmitter transmitter) {
         super.updateCapacity(transmitter);
+        sourceSharesDirty = true;
         networkSourceStorage.clampToCapacity();
         extension.updateCapacity();
     }
@@ -113,6 +105,7 @@ public final class MagicSourceNetwork extends DynamicBufferedNetwork<
     @Override
     public synchronized void updateCapacity() {
         super.updateCapacity();
+        sourceSharesDirty = true;
         networkSourceStorage.clampToCapacity();
         extension.updateCapacity();
     }
@@ -211,9 +204,32 @@ public final class MagicSourceNetwork extends DynamicBufferedNetwork<
         return result;
     }
 
+    private void sourceContentsChanged() {
+        sourceSharesDirty = true;
+        markDirty();
+    }
+
+    void refreshSourceSaveShares() {
+        // Mekanism caches validation per tick. A transfer may change Source
+        // after that validation and before a second save or a chunk unload.
+        if (sourceSharesDirty) updateSourceSaveShares();
+    }
+
+    int takeAssignedSourceShare(int assigned) {
+        int taken = networkSourceStorage.extractSource(assigned, false);
+        // The remaining assignments are still valid after an exact withdrawal.
+        if (taken == assigned) sourceSharesDirty = false;
+        return taken;
+    }
+
     @Override
     protected void updateSaveShares(
             MagicSourceTransmitter triggerTransmitter) {
+        updateSourceSaveShares();
+        extension.updateSaveShares();
+    }
+
+    private void updateSourceSaveShares() {
         long remaining = networkSourceStorage.getStoredSource();
         for (MagicSourceTransmitter transmitter
                 : getTransmitters()) {
@@ -227,7 +243,7 @@ public final class MagicSourceNetwork extends DynamicBufferedNetwork<
             transmitter.setSaveShare(share);
             remaining -= share;
         }
-        extension.updateSaveShares();
+        sourceSharesDirty = false;
     }
 
     @Override

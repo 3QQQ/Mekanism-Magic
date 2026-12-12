@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mekanism_magic:integration_enabled",
+      "mod_id": "goety"
+    }
+  ],
+  "type": "mekanism_magic:universal_process",
+  "profile": "ritual",
+  "items": [
+    {
+      "ingredient": {
+        "item": "mekanism_magic:ritual_substrate"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:cod"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:salmon"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "minecraft:cat_spawn_egg",
+    "count": 1
+  },
+  "ticks": 80,
+  "magic": 150
+}

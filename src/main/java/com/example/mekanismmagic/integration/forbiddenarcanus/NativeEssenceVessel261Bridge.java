@@ -9,14 +9,31 @@ import com.stal111.forbidden_arcanus.core.init.ModDataComponents;
 import com.stal111.forbidden_arcanus.core.init.ModItems;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 /** Native 2.6.1 vessels only; never grants essence to an arbitrary component-tagged item. */
 public final class NativeEssenceVessel261Bridge {
     private NativeEssenceVessel261Bridge() { }
 
+    public static List<ItemStack> vesselExamples(int channel, boolean full) {
+        var vessels = new ArrayList<ItemStack>();
+        vessels.add(new ItemStack(ModItems.UTREM_JAR.get()));
+        if (channel == EssenceCondenserBlockEntity.AUREAL) vessels.add(new ItemStack(ModItems.AUREAL_TANK.get()));
+        if (channel == EssenceCondenserBlockEntity.BLOOD) vessels.add(new ItemStack(ModItems.TEST_TUBE.get()));
+        if (!full) return List.copyOf(vessels);
+        return vessels.stream().flatMap(item -> previewFill(item, channel, Integer.MAX_VALUE).stream())
+                .map(FillPlan::result).toList();
+    }
+
     public static boolean accepts(ItemStack stack, int channel) {
         return inspect(stack, channel).isPresent();
+    }
+
+    /** The number of points required to finish one accepted vessel. */
+    public static int pointsToFill(ItemStack stack, int channel) {
+        return inspect(stack, channel).map(vessel -> vessel.storage().limit() - vessel.storage().value().amount()).orElse(0);
     }
 
     /** Automation may take only an actual, correctly typed, completely filled native vessel. */

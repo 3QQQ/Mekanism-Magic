@@ -124,7 +124,7 @@ public final class Ae2MachineResourceProvider
         return configured;
     }
 
-    private TileEntityMekanism tile() {
+    TileEntityMekanism tile() {
         return tileReference.get();
     }
 

@@ -10,7 +10,8 @@ out/
 
 ### Gradle ###
 .gradle/
-build/
+# Root Gradle output only. The ABI generator has a Java package named build.
+/build/
 run/
 run-gametest/
 run-nature-gametest/
@@ -20,6 +21,7 @@ run-machine-item-gametest/
 run-entity-container-gametest/
 run-machine-network-gametest/
 run-native-ae-absent-gametest/
+/run-full-client-smoke/
 run-external-provider-gametest/
 run-energy-gametest/
 run-magic-storage-gametest/
@@ -60,6 +62,8 @@ bin/
 /output/
 /tmp/
 /userHome/
+/hs_err_pid*.log
+/.codex_tools/
 **/__pycache__/
 *.py[cod]
 

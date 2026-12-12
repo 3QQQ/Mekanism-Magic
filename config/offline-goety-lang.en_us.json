@@ -1,0 +1,8 @@
+{
+  "gui.mekanism_magic.pulverization.toggle_details": "Toggle operation. Internal processing uses the native spell's default soul cost, cast time and cooldown without an online or same-dimension owner, player equipment or attributes. World mode still requires a real online, authorized operator in this dimension.",
+  "gui.mekanism_magic.pulverization.mode_details": "Switch only while idle. Internal mode consumes real ordinary block items with independent machine parameters. World mode acts on the block in front and retains player permissions. Existing machines retain world mode.",
+  "gui.mekanism_magic.pulverization.internal_input": "Consumes one ordinary block per internal cast using native spell defaults. A real soul totem works offline; a bound transfer item still needs its source owner online in this dimension.",
+  "gui.mekanism_magic.witch_vat.take_with": "Each serving consumes a real take-with item. Automatic serving consumes one water level without player bonuses or bottling skill gains. Manual serving retains the real player's native bonuses; its product also enters the machine output.",
+  "gui.mekanism_magic.witch_vat.soul_source": "The internal soul candlestick/cursed cage uses one real soul totem for offline processing. A bound transfer item still needs its real owner online in this dimension and retains native soul-loss events.",
+  "gui.mekanism_magic.witch_vat.stir_details": "Complete crafting recipes stir automatically without an online owner. Use this button to explicitly finish an ordinary brew's ingredient sequence and start it. No ladle is consumed; the machine does not guess whether ingredients or sacrifices are complete."
+}

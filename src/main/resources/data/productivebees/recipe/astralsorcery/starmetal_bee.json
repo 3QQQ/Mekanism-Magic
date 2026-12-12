@@ -1,0 +1,46 @@
+{
+  "type": "astralsorcery:infusion",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "productivebees"
+    },
+    {
+      "type": "mekanism_magic:integration_enabled",
+      "mod_id": "astralsorcery"
+    },
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "productivebees:iron"
+    },
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "productivebees:starmetal"
+    }
+  ],
+  "fluid_input": "astralsorcery:liquid_starlight",
+  "item_input": {
+    "type": "neoforge:components",
+    "items": "productivebees:spawn_egg_configurable_bee",
+    "components": {
+      "minecraft:entity_data": {
+        "id": "productivebees:configurable_bee",
+        "type": "productivebees:iron"
+      }
+    }
+  },
+  "output": {
+    "id": "productivebees:spawn_egg_configurable_bee",
+    "count": 1,
+    "components": {
+      "minecraft:entity_data": {
+        "id": "productivebees:configurable_bee",
+        "type": "productivebees:starmetal"
+      }
+    }
+  },
+  "fluid_consumption_chance": 0.1,
+  "duration": 100,
+  "consume_multiple_fluids": false,
+  "accept_chalice_input": true
+}

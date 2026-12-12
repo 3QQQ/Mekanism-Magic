@@ -1,0 +1,23 @@
+AE Terminal 1.8 GUI subset / user-supplied artwork provenance
+
+Imported from the user-provided Mekanism-AE-Terminal-1.8.zip, SHA-256:
+062163c700ab9ffbb582097e8146b5af507e60b14b0c4550ddcca89b74f0effe
+
+Only the assets/mekanism_magic GUI subset is embedded. The original light and
+dark textures and GUI palette are copied byte-for-byte into this addon's
+isolated gui_style/ae paths. No Minecraft, AE2, Mekanism, Generators, MoreMachine
+or Mek Energistics global resources, fonts or color maps are imported.
+
+The supplied README.txt and FUSION.json are retained alongside this notice.
+They identify the earlier fusion reference as MEK-AE Ui.zip / MEKs Imitatr AE UI,
+SHA-256 598fd8dd32cf2ffea5cde0edbd2e2a6e2862423e5cb5adb7915d0415edc458c3.
+
+The supplied readme states that the reference archive did not include an
+author/license notice. This import does not assert ownership, invent an author,
+grant a new license, or establish redistribution permission for that reference.
+The source mod's MIT license must not be interpreted as relicensing third-party
+artwork. Retain attribution and resolve those rights before public distribution.
+
+Mekanism GUI-derived parts retain Mekanism attribution. No textures were copied
+directly from an AE2 JAR. All import paths, dimensions and source/output hashes
+are recorded in assets/mekanism_magic/gui_style/ae/provenance.json.

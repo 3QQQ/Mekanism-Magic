@@ -1,0 +1,17 @@
+{
+  "type": "mekanism_magic:universal_process",
+  "profile": "conversion",
+  "items": [
+    {
+      "ingredient": {
+        "item": "minecraft:jigsaw"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "minecraft:gold_ingot"
+  },
+  "ticks": 20,
+  "magic": 37
+}

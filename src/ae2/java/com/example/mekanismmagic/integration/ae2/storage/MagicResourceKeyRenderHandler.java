@@ -2,6 +2,7 @@ package com.example.mekanismmagic.integration.ae2.storage;
 
 import appeng.api.client.AEKeyRenderHandler;
 import appeng.api.client.AEKeyRendering;
+import com.example.mekanismmagic.integration.universal.UniversalMagicResources;
 import appeng.api.stacks.AEItemKey;
 import appeng.client.gui.style.Blitter;
 import com.example.mekanismmagic.integration.ModCompatibility;
@@ -26,6 +27,8 @@ final class MagicResourceKeyRenderHandler implements AEKeyRenderHandler<MagicRes
     // Same atlas sprite and 16x16 GUI presentation as Ars Energistique 2.1.1-beta SourceRenderer.
     // Referencing Ars' resource ID needs neither an ArsEng class nor its storage-key registration.
     static final Visual SOURCE = new Visual(ResourceLocation.parse("ars_nouveau:block/mana_still"), true, false, -1);
+    private static final Visual COMMON = new Visual(
+            UniversalMagicResources.COMMON_ICON, false, true, -1);
     static final ResourceLocation AURA_TEXTURE = ResourceLocation.parse("naturesaura:textures/particles/magic_round.png");
 
     record Visual(ResourceLocation texture, boolean atlas, boolean blending, int color) { }
@@ -35,6 +38,7 @@ final class MagicResourceKeyRenderHandler implements AEKeyRenderHandler<MagicRes
     }
 
     private static @Nullable Visual visual(MagicResourceKey key) {
+        if (UniversalMagicResources.COMMON.equals(key.resource())) return COMMON;
         if (MagicResourceKeys.SOURCE_ID.equals(key.resource())) return SOURCE;
         if (ModCompatibility.naturesAuraLoaded()) {
             Integer color = MagicAuraResources.color(key.resource());

@@ -5,6 +5,7 @@ import com.example.mekanismmagic.integration.common.recipe.InputUse;
 import com.example.mekanismmagic.integration.common.recipe.MachineRecipeResult;
 import com.hollingsworth.arsnouveau.api.ArsNouveauAPI;
 import com.hollingsworth.arsnouveau.common.crafting.recipes.IEnchantingRecipe;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -26,47 +27,52 @@ final class ArsApparatusMatcher {
 
     static Optional<MachineRecipeResult> find(Level level, ItemStackHandler inventory,
                                                int start, int count) {
+        var matches = choices(level, inventory, start, count);
+        return matches.size() == 1 ? Optional.of(matches.getFirst()) : Optional.empty();
+    }
+
+    static List<MachineRecipeResult> choices(Level level, ItemStackHandler inventory, int start, int count) {
+        return choices(level, inventory, start, count, null, false);
+    }
+
+    static List<MachineRecipeResult> choices(Level level, ItemStackHandler inventory, int start, int count,
+                                             ResourceLocation target, boolean universal) {
         if (level == null || start < 0 || count <= 0 || count > 9
                 || start + count > inventory.getSlots()) {
-            return Optional.empty();
+            return List.of();
         }
         List<Group> groups = groups(inventory, start, count);
-        if (groups.isEmpty()) return Optional.empty();
+        if (groups.isEmpty()) return List.of();
         List<RecipeHolder<? extends IEnchantingRecipe>> recipes = new ArrayList<>();
         ArsNouveauAPI.getInstance().getEnchantingApparatusRecipes(level).forEach(recipes::add);
-        recipes.removeIf(holder -> ArsApparatusRecipeViews.pedestalIngredients(holder.value()).size() > 8);
+        recipes.removeIf(holder -> ArsApparatusRecipeViews.pedestalIngredients(holder.value()).size() > 8
+                || target != null && !target.equals(holder.id())
+                || universal && (!ArsApparatusRecipeViews.isSupportedUniversal(holder.value())
+                        || ArsApparatusRecipeViews.isFixedUniversal(holder.value())));
         recipes.sort(Comparator.<RecipeHolder<? extends IEnchantingRecipe>>comparingInt(
                 holder -> ArsApparatusRecipeViews.pedestalIngredients(holder.value()).size()).reversed()
                 .thenComparing(holder -> holder.id().toString()));
-        MachineRecipeResult selected = null;
+        List<MachineRecipeResult> matches = new ArrayList<>();
         int selectedUnits = -1;
-        boolean ambiguous = false;
         for (var holder : recipes) {
             List<Ingredient> ingredients = ArsApparatusRecipeViews.pedestalIngredients(holder.value());
             int units = ingredients.size() + 1;
-            if (selected != null && units < selectedUnits) break;
+            if (!matches.isEmpty() && units < selectedUnits) break;
             if (groups.size() > units) continue;
             Search search;
             try {
                 search = new Search(level, inventory, holder, ingredients, groups);
                 search.run();
             } catch (RuntimeException unsupportedContext) {
-                return Optional.empty();
+                return List.of();
             }
             // An incomplete search cannot prove a unique result.
-            if (search.exhausted) return Optional.empty();
+            if (search.exhausted || search.ambiguous) return List.of();
             if (search.selected == null) continue;
-            if (selected == null) {
-                selected = search.selected;
-                selectedUnits = units;
-                ambiguous = search.ambiguous;
-            } else {
-                // Different equally-specific recipes are not interchangeable,
-                // even if one happens to have the same displayed result.
-                ambiguous = true;
-            }
+            matches.add(search.selected);
+            selectedUnits = units;
         }
-        return selected == null || ambiguous ? Optional.empty() : Optional.of(selected);
+        return matches;
     }
 
     private static List<Group> groups(ItemStackHandler inventory, int start, int count) {

@@ -10,6 +10,7 @@ import appeng.api.networking.IInWorldGridNodeHost;
 import appeng.api.networking.energy.IEnergyService;
 import appeng.api.networking.security.IActionHost;
 import appeng.api.networking.security.IActionSource;
+import appeng.api.stacks.AEFluidKey;
 import appeng.api.stacks.AEKey;
 import appeng.api.storage.MEStorage;
 import com.example.mekanismmagic.MekanismMagic;
@@ -33,6 +34,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.material.Fluids;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -71,8 +73,9 @@ public final class Ae2MachineResourceAccess
 
     static int resourceMask(BlockEntity tile) {
         // Keep the legacy status/Jade resource field at its original seven
-        // resource bits. Item/fluid direction controls have separate trackers.
-        return featureMask(tile) & MachineAeResourceHooks.ALL_INPUT_MASK;
+        // resource bits. New direction controls use separate trackers.
+        return featureMask(tile) & (MachineAeResourceHooks.ALL_INPUT_MASK
+                & ~(MachineAeResourceHooks.LUMEN | MachineAeResourceHooks.INPUT_FLUIDS | MachineAeResourceHooks.COMMON_MAGIC));
     }
 
     static int featureMask(BlockEntity tile) {
@@ -318,16 +321,17 @@ public final class Ae2MachineResourceAccess
         return state != null && !state.isEmpty();
     }
 
-    /** Return magic units without a second powered transaction; queue any shortfall. */
+    /** Return magic units or canonical environment water/lava without a second powered transaction. */
     public static void refundOrQueue(BlockEntity tile, IGrid grid,
                                      IActionSource actor, AEKey key,
                                      long amount) {
         if (amount <= 0 || tile == null || grid == null || key == null)
             return;
         ResourceLocation id = MagicResourceKeys.resourceId(key);
-        if (id == null) {
+        ResourceLocation environmentFluid = environmentFluidId(key);
+        if (id == null && environmentFluid == null) {
             throw new IllegalArgumentException(
-                    "Cannot persist noncanonical AE magic refund key " + key);
+                    "Cannot persist noncanonical AE resource refund key " + key);
         }
         long restored = grid.getStorageService().getInventory().insert(
                 key, amount, Actionable.MODULATE,
@@ -335,10 +339,22 @@ public final class Ae2MachineResourceAccess
         long remainder = amount - Math.max(0L,
                 Math.min(amount, restored));
         if (remainder > 0L) {
-            pending(tile).magic.merge(id, remainder,
+            (id == null ? pending(tile).environmentFluids : pending(tile).magic).merge(id == null ? environmentFluid : id, remainder,
                     Math::addExact);
             tile.setChanged();
         }
+    }
+
+    private static ResourceLocation environmentFluidId(AEKey key) {
+        if (AEFluidKey.of(Fluids.WATER).equals(key)) return ResourceLocation.withDefaultNamespace("water");
+        if (AEFluidKey.of(Fluids.LAVA).equals(key)) return ResourceLocation.withDefaultNamespace("lava");
+        return null;
+    }
+
+    private static AEFluidKey environmentFluidKey(ResourceLocation id) {
+        if (ResourceLocation.withDefaultNamespace("water").equals(id)) return AEFluidKey.of(Fluids.WATER);
+        if (ResourceLocation.withDefaultNamespace("lava").equals(id)) return AEFluidKey.of(Fluids.LAVA);
+        return null;
     }
 
     /** Replays debts before any new withdrawal, including while supply is off. */
@@ -357,6 +373,15 @@ public final class Ae2MachineResourceAccess
                     Math.min(requested, restored));
             if (remaining == 0L) refunds.magic.remove(entry.getKey());
             else refunds.magic.put(entry.getKey(), remaining);
+        }
+        for (var entry : List.copyOf(refunds.environmentFluids.entrySet())) {
+            AEKey key = environmentFluidKey(entry.getKey());
+            if (key == null) continue;
+            long requested = entry.getValue();
+            long restored = storage.insert(key, requested, Actionable.MODULATE, actor);
+            long remaining = requested - Math.max(0L, Math.min(requested, restored));
+            if (remaining == 0L) refunds.environmentFluids.remove(entry.getKey());
+            else refunds.environmentFluids.put(entry.getKey(), remaining);
         }
         if (refunds.ae > 0.0) {
             refunds.ae = Math.max(0.0,
@@ -488,6 +513,14 @@ public final class Ae2MachineResourceAccess
                 entries.add(entry);
             });
             saved.put("magic", entries);
+            ListTag environmentEntries = new ListTag();
+            refunds.environmentFluids.forEach((id, amount) -> {
+                CompoundTag entry = new CompoundTag();
+                entry.putString("id", id.toString());
+                entry.putLong("amount", amount);
+                environmentEntries.add(entry);
+            });
+            if (!environmentEntries.isEmpty()) saved.put("environment_fluids", environmentEntries);
             tag.put(PENDING_TAG, saved);
         }
     }
@@ -523,6 +556,14 @@ public final class Ae2MachineResourceAccess
                                             : oldAmount + nextAmount);
                 }
             }
+            for (Tag element : saved.getList("environment_fluids", Tag.TAG_COMPOUND)) {
+                CompoundTag entry = (CompoundTag) element;
+                ResourceLocation id = ResourceLocation.tryParse(entry.getString("id"));
+                long amount = Math.max(0L, entry.getLong("amount"));
+                if (id != null && amount > 0L) refunds.environmentFluids.merge(id, amount,
+                        (oldAmount, nextAmount) -> oldAmount > Long.MAX_VALUE - nextAmount
+                                ? Long.MAX_VALUE : oldAmount + nextAmount);
+            }
             if (!refunds.isEmpty()) PENDING.put(tile, refunds);
         }
     }
@@ -532,16 +573,18 @@ public final class Ae2MachineResourceAccess
     private static final class PendingRefunds {
         private final Map<ResourceLocation, Long> magic =
                 new LinkedHashMap<>();
+        private final Map<ResourceLocation, Long> environmentFluids =
+                new LinkedHashMap<>();
         private double ae;
         private long fe;
 
         private boolean isEmpty() {
-            return magic.isEmpty() && ae <= 0.000001 && fe <= 0L;
+            return magic.isEmpty() && environmentFluids.isEmpty() && ae <= 0.000001 && fe <= 0L;
         }
 
         @Override
         public String toString() {
-            return "magic=" + magic + ",ae=" + ae + ",fe=" + fe;
+            return "magic=" + magic + ",environmentFluids=" + environmentFluids + ",ae=" + ae + ",fe=" + fe;
         }
     }
 

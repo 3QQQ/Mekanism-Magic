@@ -75,8 +75,8 @@ public final class MachineAeFunctionControlsGameTests {
     private static final BlockPos ENERGY_POS = new BlockPos(2, 1, 2);
     private static final BlockPos DRIVE = new BlockPos(2, 2, 2);
     private static final BlockPos RESTORED = new BlockPos(4, 1, 2);
-    private static final int INPUT_ALL = ENERGY | SOURCE | AURA | ESSENCE_MASK;
-    private static final int OUTPUT_ALL = SOURCE | AURA | ESSENCE_MASK | OUTPUT_ITEMS | OUTPUT_FLUIDS;
+    private static final int INPUT_ALL = ENERGY | SOURCE | AURA | ESSENCE_MASK | LUMEN | INPUT_FLUIDS | COMMON_MAGIC;
+    private static final int OUTPUT_ALL = SOURCE | AURA | ESSENCE_MASK | OUTPUT_ITEMS | OUTPUT_FLUIDS | LUMEN | COMMON_MAGIC;
 
     private MachineAeFunctionControlsGameTests() { }
 
@@ -90,6 +90,9 @@ public final class MachineAeFunctionControlsGameTests {
                         && defaults.inputAvailableMask() == (ENERGY | SOURCE)
                         && defaults.outputAvailableMask() == OUTPUT_ITEMS,
                 "New machine controls did not default all configured functions on with direction-specific availability");
+        helper.assertTrue((defaults.inputAvailableMask() & INPUT_FLUIDS) == 0
+                        && !MachineAeResourceHooks.toggleFunction(machine, buttonIdForInput(INPUT_FLUIDS)),
+                "The new environment-fluid setting leaked into an unrelated existing machine");
         CompoundTag legacy = new CompoundTag();
         legacy.putBoolean("magic_native_ae_supply_enabled", false);
         MachineAeResourceHooks.load(machine, legacy, helper.getLevel().registryAccess());

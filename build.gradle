@@ -1,3 +1,5 @@
+import java.security.MessageDigest
+
 plugins {
     id 'java-library'
     id 'maven-publish'
@@ -32,6 +34,10 @@ repositories {
             includeModule('maven.modrinth', 'SRTE8mLr')
             includeModule('maven.modrinth', 'ordsPcFz')
             includeModule('maven.modrinth', 'ugIdhQx4')
+            includeModule('maven.modrinth', 'HUZkxNTQ')
+            includeModule('maven.modrinth', 'XxWD5pD3')
+            includeModule('maven.modrinth', 'qDJXZJTz')
+            includeModule('maven.modrinth', 'vvuO3ImH')
         }
     }
     maven { name = 'LocalMirror'; url = uri("${projectDir}/.local-repo") }
@@ -103,48 +109,54 @@ sourceSets.main.resources {
 // No common registration or client class links to the optional API.
 sourceSets.main.java.srcDir('src/jade/java')
 
-// Mekanism Extras is an optional binary-only integration. Keep its source out
-// of release builds unless the supplied development jar is present, so a clean
-// CI runner can build the core Mekanism-only artifact from public Maven repos.
-def mekanismExtrasJar = file(
-        "libs/mekanism_extras-1.21.1-${mekanism_extras_version}.jar")
+// A full build can resolve the same pinned APIs without installing any client mods.
+def requireFullIntegrations = providers.gradleProperty('mekanism_magic.require_full_integrations')
+        .map { it.toBoolean() }.orElse(false)
+def fullBuild = requireFullIntegrations.get()
+def mekanismExtrasJar = file("libs/mekanism_extras-1.21.1-${mekanism_extras_version}.jar")
 def mekenergisticsJar = file('libs/mekenergistics-3.0.6.jar')
 def mekmmJar = file("libs/mekmm-1.21.1-${mekmm_runtime_version}.jar")
 def ae2Jar = file('run/mods/appliedenergistics2-19.2.17.jar')
 def arsEnergistiqueJar = file(project.findProperty(
         'mekanism_magic.arseng_jar')
         ?: "libs/arseng-${ars_energistique_version}.jar")
-def compileAe2Property = project.findProperty(
-        'mekanism_magic.compile_ae2')
-def compileAe2 = compileAe2Property == null
-        ? ae2Jar.exists()
-        : compileAe2Property.toString().toBoolean()
-def compileMekEnergisticsProperty = project.findProperty(
-        'mekanism_magic.compile_mekenergistics')
-def compileMekEnergistics = compileMekEnergisticsProperty == null
-        ? mekenergisticsJar.exists() && ae2Jar.exists()
-        : compileMekEnergisticsProperty.toString().toBoolean()
-def compileMekanismExtrasProperty = project.findProperty(
-        'mekanism_magic.compile_mekextras')
-def compileMekanismExtras = compileMekanismExtrasProperty == null
-        ? mekanismExtrasJar.exists()
-        : compileMekanismExtrasProperty.toString().toBoolean()
-if (compileAe2 && !ae2Jar.isFile()) {
-    throw new GradleException('AE2 integration was explicitly enabled, but '
-            + "the compile jar is missing: ${ae2Jar}")
+// The output of a normal build must not depend on which client happens to be installed.
+def compileIntegration = { String name, boolean defaultEnabled ->
+    providers.gradleProperty("mekanism_magic.compile_${name}").map { it.toBoolean() }.getOrElse(defaultEnabled)
 }
-if (compileMekEnergistics && !mekenergisticsJar.isFile()) {
-    throw new GradleException('Mek Energistics integration was explicitly '
-            + "enabled, but the compile jar is missing: ${mekenergisticsJar}")
-}
+def compileAe2 = compileIntegration('ae2', true)
+def compileMekEnergistics = compileIntegration('mekenergistics', compileAe2)
+def compileMekanismExtras = compileIntegration('mekextras', true)
 if (compileMekEnergistics && !compileAe2) {
-    throw new GradleException('Mek Energistics integration requires the AE2 '
-            + 'compile integration and its local API jar.')
+    throw new GradleException('Mek Energistics integration requires the AE2 compile integration.')
 }
-if (compileMekanismExtras && !mekanismExtrasJar.isFile()) {
-    throw new GradleException('Mekanism Extras integration was explicitly '
-            + "enabled, but the compile jar is missing: ${mekanismExtrasJar}")
+
+// Keep downloaded dependencies in Gradle's cache, off the game's classpath and out of the distributable.
+def compileApi = { File local, String coordinate, String expected ->
+    def remote = configurations.detachedConfiguration(dependencies.create(coordinate))
+    remote.transitive = false
+    files(providers.provider {
+        File artifact = local.isFile() ? local : remote.singleFile
+        if (fullBuild || artifact != local) {
+            def digest = MessageDigest.getInstance('SHA-256')
+            artifact.eachByte(65536) { byte[] bytes, int length -> digest.update(bytes, 0, length) }
+            if (digest.digest().encodeHex().toString() != expected) {
+                throw new GradleException("Unexpected compile API for ${coordinate}: ${artifact} (expected SHA-256 ${expected})")
+            }
+        }
+        artifact
+    })
 }
+def ae2CompileApi = compileAe2 ? compileApi(ae2Jar, 'maven.modrinth:XxWD5pD3:kfyIqgJ6',
+        '460d779a0609b81409907d9956de8f6f70a1b0912257e3e5c3c7e75ac9630e95') : files()
+def extrasCompileApi = compileMekanismExtras ? compileApi(mekanismExtrasJar, 'maven.modrinth:HUZkxNTQ:fqPYikeY',
+        '7138aa6530cc184ef6838b02ec7138491907c045e870507bf11ae58cc4c70541') : files()
+def meCompileApi = compileMekEnergistics ? compileApi(mekenergisticsJar, 'curse.maven:mek-energistics-1564287:8698196',
+        'bb333bc094d35aaa3b5853248eb9ec579f66aa3b8688855c2eb68b77a1f73059') : files()
+def moreMachineCompileApi = compileMekEnergistics ? compileApi(mekmmJar, 'maven.modrinth:qDJXZJTz:3EMTKSFL',
+        'aebd1136a2e328a23d1801c768b387cf336bc1ebdab40770274d068bdaac9a12') : files()
+def curiosCompileApi = compileApi(file('run/mods/curios-neoforge-9.5.1+1.21.1.jar'), 'maven.modrinth:vvuO3ImH:yohfFbgD',
+        'a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde')
 if (!compileMekanismExtras) {
     sourceSets.main.java.exclude('com/example/mekanismmagic/integration/mekextras/**')
 }
@@ -202,12 +214,7 @@ dependencies {
     compileOnly(valhelsiaCoordinate) { transitive = false }
     forbiddenReference(forbiddenCoordinate) { transitive = false }
     forbiddenReference(valhelsiaCoordinate) { transitive = false }
-    compileOnly files(
-            mekanismExtrasJar,
-            mekenergisticsJar,
-            ae2Jar,
-            mekmmJar
-    )
+    compileOnly files(extrasCompileApi, meCompileApi, ae2CompileApi, moreMachineCompileApi, curiosCompileApi)
     // Recipe and mob-jar bridges use registry lookups/reflection so optional
     // implementation classes are not hard-linked into the addon.
     localRuntime files(
@@ -302,7 +309,7 @@ sourceSets {
         }
     }
 }
-// Isolated upgrade verification; the compiler and normal client dependencies stay pinned.
+// Verification-only override: never changes the pinned compiler/reference ABI or normal client mods.
 def forbiddenTestJar = project.findProperty('mekanism_magic.forbidden_test_jar')
 if (forbiddenTestJar != null && !file(forbiddenTestJar).isFile()) {
     throw new GradleException("Missing Forbidden runtime verification JAR: ${forbiddenTestJar}")
@@ -479,7 +486,7 @@ if (compileMekEnergistics && compileAe2) {
         }
         magicStorageGameTest {
             java.srcDir('src/gameTest/java')
-            java.include '**/MagicStorageCellGameTests.java', '**/MagicStorageInterfaceNetworkGameTests.java',
+            java.include '**/MagicStorageCellGameTests.java', '**/LumenStorageCellGameTests.java', '**/MagicStorageInterfaceNetworkGameTests.java',
                     '**/Ae2EssenceIntegrationGameTests.java', '**/MachineAeDirectExportGameTests.java',
                     '**/MachineAeOutputTransactionGameTests.java', '**/MachineAeFunctionControlsGameTests.java'
             compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
@@ -825,7 +832,7 @@ tasks.register('testMagicResourceRendering', JavaExec) {
     description = 'Checks native magic resource visuals and real monitor vertex emission without a GL window.'
     dependsOn tasks.named('testClasses')
     onlyIf { compileAe2 }
-    classpath = sourceSets.test.runtimeClasspath + files(ae2Jar)
+    classpath = sourceSets.test.runtimeClasspath + ae2CompileApi
     mainClass = 'com.example.mekanismmagic.integration.ae2.storage.MagicResourceRenderingSelfTest'
 }
 
@@ -853,6 +860,24 @@ tasks.register('testGuiResourcePack', JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     workingDir = projectDir
     mainClass = 'com.example.mekanismmagic.client.gui.GuiResourcePackSelfTest'
+}
+
+tasks.register('testBuiltinGuiStyles', JavaExec) {
+    group = 'verification'
+    description = 'Checks native, magic and AE GUI isolation, native text roles and exact embedded assets.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    workingDir = projectDir
+    mainClass = 'com.example.mekanismmagic.client.gui.BuiltinGuiStylesSelfTest'
+}
+
+tasks.register('testGuiStyleConfig', JavaExec) {
+    group = 'verification'
+    description = 'Checks three-style preferences, legacy brightness and resource-pack linkage configuration.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    workingDir = projectDir
+    mainClass = 'com.example.mekanismmagic.config.GuiStyleConfigSelfTest'
 }
 
 tasks.register('testRetainedModules', JavaExec) {
@@ -1065,8 +1090,6 @@ idea {
 // until its block entity, renderer, resources, loot and one-block geometry
 // satisfy the shared machine contract.
 apply from: 'gradle/machine-contracts.gradle'
-apply from: 'gradle/compatibility-abi.gradle'
-apply from: 'gradle/release-compat-client.gradle'
 
 tasks.named('check') {
     dependsOn tasks.named('validateMachineContracts'),
@@ -1082,6 +1105,8 @@ tasks.named('check') {
             tasks.named('testNatureInternalJei'),
             tasks.named('testMachineTitles'),
             tasks.named('testGuiResourcePack'),
+            tasks.named('testBuiltinGuiStyles'),
+            tasks.named('testGuiStyleConfig'),
             tasks.named('testRetainedModules'),
             tasks.named('testRitualSpawnEggIdentity'),
             tasks.named('testMachinePanels'),
@@ -1114,10 +1139,18 @@ tasks.named('jar') {
     dependsOn tasks.named('validateMachineContracts')
 }
 
-def requireFullIntegrations = providers.gradleProperty(
-        'mekanism_magic.require_full_integrations')
-        .map { it.toBoolean() }
-        .orElse(false)
+// Keep release bytecode independent of whatever javac saw in a previous incremental build.
+// In particular, synthetic constructor parameter names differ when the parent class is on disk.
+if (requireFullIntegrations.get()) {
+    tasks.named('compileJava', JavaCompile) {
+        options.incremental = false
+    }
+    tasks.named('jar', Jar) {
+        includeEmptyDirs = false
+        preserveFileTimestamps = false
+        reproducibleFileOrder = true
+    }
+}
 
 tasks.register('validatePackagedIntegrations') {
     group = 'verification'
@@ -1215,7 +1248,7 @@ tasks.register('validatePackagedIntegrations') {
                 'assets/mekanism_magic/blockstates/hephaestus_forge_processor.json',
                 'assets/mekanism_magic/models/block/hephaestus_forge_processor.json',
                 'assets/mekanism_magic/models/item/hephaestus_forge_processor.json',
-                'data/mekanism_magic/recipe/hephaestus_forge_processor.json',
+                'data/mekanism_magic/loot_table/blocks/hephaestus_forge_processor.json',
                 'com/example/mekanismmagic/integration/forbiddenarcanus/client/ClibanoProcessorScreen.class',
                 'com/example/mekanismmagic/integration/forbiddenarcanus/client/ForbiddenArcanusClient.class',
                 'com/example/mekanismmagic/integration/forbiddenarcanus/ForbiddenRecipeDisplayCatalog.class',
@@ -1241,7 +1274,7 @@ tasks.register('validatePackagedIntegrations') {
                 'assets/mekanism_magic/blockstates/essence_condenser.json',
                 'assets/mekanism_magic/models/block/essence_condenser.json',
                 'assets/mekanism_magic/models/item/essence_condenser.json',
-                'data/mekanism_magic/recipe/essence_condenser.json',
+                'data/mekanism_magic/loot_table/blocks/essence_condenser.json',
                 'data/mekanism_magic/recipe/magic_source_pipe_from_essence.json',
                 'com/example/mekanismmagic/integration/forbiddenarcanus/client/ClibanoJeiCategory.class',
                 'com/example/mekanismmagic/integration/forbiddenarcanus/client/HephaestusForgeJeiCategory.class',
@@ -1251,7 +1284,17 @@ tasks.register('validatePackagedIntegrations') {
                 'assets/mekanism_magic/blockstates/clibano_processor.json',
                 'assets/mekanism_magic/models/block/clibano_processor.json',
                 'assets/mekanism_magic/models/item/clibano_processor.json',
-                'data/mekanism_magic/recipe/clibano_processor.json',
+                'data/mekanism_magic/loot_table/blocks/clibano_processor.json',
+                'com/example/mekanismmagic/integration/universal/UniversalRecipeCatalog.class',
+                'com/example/mekanismmagic/integration/universal/UniversalRepair.class',
+                'com/example/mekanismmagic/integration/universal/UniversalFactoryRegistries.class',
+                'com/example/mekanismmagic/integration/universal/client/UniversalWorkbenchScreen.class',
+                'com/example/mekanismmagic/integration/universal/client/jei/UniversalMagicJeiPlugin.class',
+                'data/mekanism_magic/recipe/universal_magic_machine.json',
+                'data/mekanism_magic/recipe/universal_magic_assembly.json',
+                'data/mekanism_magic/recipe/universal_magic_ritual.json',
+                'data/mekanism_magic/recipe/universal_magic_collector.json',
+                'data/mekanism_magic/recipe/universal_magic_resource.json',
                 'com/example/mekanismmagic/integration/forbiddenarcanus/ForbiddenArcanus261Bridge.class',
                 'com/example/mekanismmagic/integration/forbiddenarcanus/ForbiddenArcanusRecipeCatalog.class',
                 'com/example/mekanismmagic/integration/forbiddenarcanus/ForbiddenArcanusEntityContainerAdapter.class',
@@ -1410,8 +1453,14 @@ tasks.register('validatePackagedIntegrations') {
                 'com/example/mekanismmagic/integration/naturesaura/client/'
                         + 'NaturesAuraClient.class'
         ]
+        ['basic', 'advanced', 'elite', 'ultimate', 'absolute', 'supreme', 'cosmic', 'infinite'].each { tier ->
+            ['conversion', 'assembly'].each { family ->
+                requiredEntries.add("data/mekanism_magic/recipe/${tier}_universal_${family}_factory.json".toString())
+            }
+        }
         if (compileMekanismExtras || requireFull) {
             requiredEntries.addAll([
+                    'com/example/mekanismmagic/integration/mekextras/MekanismExtrasUniversalFactories.class',
                     'com/example/mekanismmagic/integration/mekextras/'
                             + 'MekanismExtrasSpiritFactories.class',
                     'com/example/mekanismmagic/integration/mekextras/'
@@ -1468,6 +1517,15 @@ tasks.register('validatePackagedIntegrations') {
         }
         if (compileAe2 || requireFull) {
             requiredEntries.addAll([
+                    'com/example/mekanismmagic/integration/ae2/Ae2UniversalJeiTransfer.class',
+                    'com/example/mekanismmagic/integration/ae2/Ae2UniversalPatternRequest.class',
+                    'com/example/mekanismmagic/integration/ae2/mohist/MohistCoreBlockEntity.class',
+                    'com/example/mekanismmagic/integration/ae2/mohist/MohistCrafting.class',
+                    'data/mekanism_magic/recipe/mohist_core.json',
+                    'data/mekanism_magic/recipe/mohist_pattern_vault.json',
+                    'data/mekanism_magic/recipe/mohist_axis.json',
+                    'data/mekanism_magic/recipe/mohist_base.json',
+                    'data/mekanism_magic/recipe/mohist_arc.json',
                     'com/example/mekanismmagic/integration/ae2/Ae2AddonMachineJeiTransfer.class',
                     'com/example/mekanismmagic/integration/ae2/Ae2AuraBottlingService.class',
                     'com/example/mekanismmagic/integration/ae2/Ae2AuraBottlingProvider.class',
@@ -1556,6 +1614,11 @@ tasks.register('validatePackagedIntegrations') {
         List<String> missing = requiredEntries.findAll {
             !packagedEntries.contains(it)
         }
+        ['hephaestus_forge_processor', 'essence_condenser', 'clibano_processor', 'universal_magic_matrix'].each { id ->
+            if (packagedEntries.contains("data/mekanism_magic/recipe/${id}.json".toString())) {
+                throw new GradleException("Retired machine crafting recipe must not be packaged: ${id}")
+            }
+        }
         if (packagedEntries.any { it.startsWith('com/stal111/') || it.startsWith('net/valhelsia/')
                 || it.startsWith('data/forbidden_arcanus/') || it.startsWith('assets/forbidden_arcanus/')
                 || it.startsWith('assets/valhelsia_core/') || it.startsWith('data/valhelsia_core/')
@@ -1612,3 +1675,21 @@ if (requireFullIntegrations.get()) {
 tasks.named('check') {
     dependsOn tasks.named('validatePackagedIntegrations')
 }
+
+// Independently gated Malum, Goety and Astral bridges and their isolated acceptance runs.
+apply from: 'gradle/extended-integrations.gradle'
+apply from: 'gradle/compatibility-abi.gradle'
+
+tasks.register('testIntegrationAbiVerifier', JavaExec) {
+    group = 'verification'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.example.mekanismmagic.integration.IntegrationAbiVerifierSelfTest'
+}
+tasks.named('check') { dependsOn tasks.named('testIntegrationAbiVerifier') }
+
+// Complete interactive development runtime, isolated from main/test and JAR dependencies.
+apply from: 'gradle/development-client.gradle'
+apply from: 'gradle/development-client-smoke.gradle'
+apply from: 'gradle/extended-ae-verification.gradle'
+apply from: 'gradle/universal-prototype-tests.gradle'

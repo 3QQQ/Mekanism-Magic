@@ -10,11 +10,52 @@ import java.util.Properties;
 /**
  * Single source of truth for optional integration gates.
  *
- * The addon intentionally has no registered content when its primary
- * integration target is absent. Future integrations should add their mod id
- * here instead of scattering ModList checks through registration code.
+ * Common Magic and its pipes are available with Mekanism. Native resource
+ * adapters and recipes are enabled only when their source mod is present.
  */
 public final class ModCompatibility {
+    public static final String ASTRAL_SORCERY = "astralsorcery";
+    public static final String GOETY = "goety";
+    public static final String MALUM = "malum";
+
+    public static boolean astralSorceryIntegrationEnabled() {
+        return verifiedIntegrationEnabled(ASTRAL_SORCERY);
+    }
+
+    public static boolean goetyIntegrationEnabled() {
+        return verifiedIntegrationEnabled(GOETY);
+    }
+
+    public static boolean malumIntegrationEnabled() {
+        return verifiedIntegrationEnabled(MALUM);
+    }
+
+    /** Check actual symbols before linking optional classes; version labels are diagnostic only. */
+    public static boolean verifiedIntegrationEnabled(String modId) {
+        String required = verifiedBaselineVersion(modId);
+        String actual = installedVersion(modId).orElse(null);
+        requireVerifiedContentVersion(modId, required, actual);
+        if (actual == null) return false;
+        requireCompatibleAbi(modId);
+        return true;
+    }
+
+    public static String verifiedBaselineVersion(String modId) {
+        return switch (modId) {
+            case ASTRAL_SORCERY -> "2.0.2";
+            case GOETY -> "3.2.1";
+            case MALUM -> "1.8.2";
+            default -> throw new IllegalArgumentException("Unknown verified integration: " + modId);
+        };
+    }
+
+    public static void requireVerifiedContentVersion(String modId, String required, String actual) {
+        if (actual != null && actual.isBlank()) {
+            throw new IllegalStateException("Invalid version metadata for " + modId
+                    + "; compile/test baseline is " + required + ". Actual API compatibility is checked separately.");
+        }
+    }
+
     public static final String OCCULTISM = "occultism";
     public static final String ARS_NOUVEAU = "ars_nouveau";
     public static final String ARS_ENERGISTIQUE = "arseng";
@@ -57,16 +98,11 @@ public final class ModCompatibility {
         String core = installedVersion(VALHELSIA_CORE).orElse(null);
         requireForbiddenContentVersions(forbidden, core);
         if (forbidden == null) return false;
-        try {
-            IntegrationAbiVerifier.requireCompatible(FORBIDDEN_ARCANUS);
-        } catch (IllegalStateException incompatible) {
-            throw new IllegalStateException("Mekanism Magic could not link Forbidden & Arcanus " + forbidden
-                    + " + Valhelsia Core " + core + ": " + incompatible.getMessage(), incompatible);
-        }
+        requireCompatibleAbi(FORBIDDEN_ARCANUS);
         return true;
     }
 
-    /** Dependency metadata only; actual class/member compatibility is verified separately. */
+    /** Metadata-presence check only; this is not a substitute for runtime symbol verification. */
     public static boolean forbiddenArcanusVersionsSupported(String forbidden, String core) {
         return forbidden != null && !forbidden.isBlank() && core != null && !core.isBlank();
     }
@@ -80,6 +116,15 @@ public final class ModCompatibility {
                 + ". Startup was stopped rather than dropping saved Clibano machine registrations.");
     }
 
+    private static void requireCompatibleAbi(String modId) {
+        try {
+            IntegrationAbiVerifier.requireCompatible(modId);
+        } catch (IllegalStateException incompatible) {
+            throw new IllegalStateException("Mekanism Magic could not link " + modId + " "
+                    + installedVersion(modId).orElse("absent") + ": " + incompatible.getMessage(), incompatible);
+        }
+    }
+
     public static Optional<String> installedVersion(String modId) {
         return ModList.get().getModContainerById(modId)
                 .map(container -> container.getModInfo().getVersion().toString());
@@ -87,8 +132,7 @@ public final class ModCompatibility {
 
     /** One shared transport family for any installed resource integration. */
     public static boolean magicPipesEnabled() {
-        return arsNouveauMachineContentEnabled() || naturesAuraLoaded()
-                || forbiddenArcanusIntegrationEnabled();
+        return true;
     }
 
     /**

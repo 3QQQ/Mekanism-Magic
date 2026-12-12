@@ -50,6 +50,9 @@ public final class NativeAeOptionalAbsenceGameTests {
             helper.assertTrue(!ModList.get().isLoaded(mod),
                     "AE-absent regression unexpectedly loaded " + mod);
         }
+        helper.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(
+                        net.minecraft.resources.ResourceLocation.parse("mekanism_magic:mohist_core")),
+                "The AE-only Mohist Core registered without AE2");
         helper.assertTrue(ModList.get().isLoaded("ars_nouveau"),
                 "AE-absent fixture needs its real Ars machine");
 

@@ -1,0 +1,8 @@
+{
+  "gui.mekanism_magic.malum_controls.transmuter_mode": "Switch inventory / world processing",
+  "gui.mekanism_magic.malum_controls.transmuter_mode_details": "New machines default to inventory processing: consume one real ordinary block per native block conversion. Existing saves retain their front-world target. Special components, non-ordinary blocks and block entities are excluded from inventory processing. Switching resets unpaid progress, not inventory or paid products.",
+  "gui.mekanism_magic.unchained.mode.internal": "Items",
+  "gui.mekanism_magic.unchained.mode.world": "World",
+  "gui.mekanism_magic.unchained.mode_progress": "%s %s/100",
+  "gui.mekanism_magic.unchained.internal_limits": "Inventory processing requires ordinary solid blocks without block entities or special components. Each real input is paid; the catalyst is retained. Use world mode for special blocks."
+}

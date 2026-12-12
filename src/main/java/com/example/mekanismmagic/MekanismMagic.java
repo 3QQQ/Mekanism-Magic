@@ -38,6 +38,7 @@ public final class MekanismMagic {
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
+    public static final DeferredRegister.Items RITUAL_ITEMS = DeferredRegister.createItems(MOD_ID);
     public static final DeferredRegister.Items PLUGIN_ITEMS =
             DeferredRegister.createItems(MOD_ID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
@@ -49,15 +50,27 @@ public final class MekanismMagic {
     public static final DeferredRegister<com.mojang.serialization.MapCodec<? extends net.neoforged.neoforge.common.conditions.ICondition>> CONDITION_SERIALIZERS =
             DeferredRegister.create(NeoForgeRegistries.CONDITION_SERIALIZERS, MOD_ID);
     public static final DeferredHolder<com.mojang.serialization.MapCodec<? extends net.neoforged.neoforge.common.conditions.ICondition>,
+            com.mojang.serialization.MapCodec<com.example.mekanismmagic.integration.IntegrationEnabledCondition>> INTEGRATION_ENABLED_CONDITION =
+            CONDITION_SERIALIZERS.register("integration_enabled",
+                    () -> com.example.mekanismmagic.integration.IntegrationEnabledCondition.CODEC);
+    public static final DeferredHolder<com.mojang.serialization.MapCodec<? extends net.neoforged.neoforge.common.conditions.ICondition>,
             com.mojang.serialization.MapCodec<com.example.mekanismmagic.integration.forbiddenarcanus.ForbiddenArcanusEnabledCondition>> FORBIDDEN_ENABLED_CONDITION =
             CONDITION_SERIALIZERS.register("forbidden_arcanus_enabled",
                     () -> com.example.mekanismmagic.integration.forbiddenarcanus.ForbiddenArcanusEnabledCondition.CODEC);
+    public static final DeferredHolder<com.mojang.serialization.MapCodec<? extends net.neoforged.neoforge.common.conditions.ICondition>,
+            com.mojang.serialization.MapCodec<com.example.mekanismmagic.integration.universal.UniversalMachineEnabledCondition>> UNIVERSAL_ENABLED_CONDITION =
+            CONDITION_SERIALIZERS.register("universal_magic_enabled",
+                    () -> com.example.mekanismmagic.integration.universal.UniversalMachineEnabledCondition.CODEC);
+    public static final DeferredHolder<com.mojang.serialization.MapCodec<? extends net.neoforged.neoforge.common.conditions.ICondition>,
+            com.mojang.serialization.MapCodec<com.example.mekanismmagic.integration.universal.UniversalProductionEnabledCondition>> UNIVERSAL_PRODUCTION_ENABLED_CONDITION =
+            CONDITION_SERIALIZERS.register("universal_production_enabled",
+                    () -> com.example.mekanismmagic.integration.universal.UniversalProductionEnabledCondition.CODEC);
 
     public static final DeferredHolder<Item, MiniRitualItem> MINI_RITUAL =
             ITEMS.register("mini_ritual",
                     () -> new MiniRitualItem(new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, RitualSpawnEggItem> RITUAL_SPAWN_EGG =
-            ITEMS.register("ritual_spawn_egg",
+            RITUAL_ITEMS.register("ritual_spawn_egg",
                     () -> new RitualSpawnEggItem(new Item.Properties().stacksTo(64)));
     public static final DeferredHolder<Item, UltimateMiniRitualItem> ULTIMATE_MINI_RITUAL =
             ITEMS.register("ultimate_mini_ritual",
@@ -72,6 +85,11 @@ public final class MekanismMagic {
             UltimateMiniRitualRecipe>> ULTIMATE_MINI_RITUAL_RECIPE =
             RECIPE_SERIALIZERS.register("ultimate_mini_ritual",
                     () -> UltimateMiniRitualRecipe.SERIALIZER);
+    public static final DeferredHolder<Item, Item> RITUAL_SUBSTRATE =
+            PLUGIN_ITEMS.register("ritual_substrate", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, mekanism.common.item.ItemUpgrade> ENVIRONMENT_UPGRADE =
+            PLUGIN_ITEMS.register("environment_upgrade", () -> new mekanism.common.item.ItemUpgrade(
+                    com.example.mekanismmagic.upgrade.MagicUpgrades.environment(), new Item.Properties()));
     public static final DeferredHolder<IngredientType<?>,
             IngredientType<SpecificPentacleIngredient>> SPECIFIC_PENTACLE_INGREDIENT =
             INGREDIENT_TYPES.register("specific_pentacle",
@@ -84,75 +102,16 @@ public final class MekanismMagic {
                     .title(Component.translatable("itemGroup.mekanism_magic"))
                     .icon(MekanismMagic::creativeIcon)
                     .displayItems((parameters, output) -> {
-                        acceptOptional(output, "source_generator");
-                        acceptOptional(output, "source_converter");
-                        acceptOptional(output, "catalyst_identifier_assembler");
-                        acceptOptional(output, "basic_imbuement_factory");
-                        acceptOptional(output, "advanced_imbuement_factory");
-                        acceptOptional(output, "elite_imbuement_factory");
-                        acceptOptional(output, "ultimate_imbuement_factory");
-                        acceptOptional(output, "absolute_imbuement_factory");
-                        acceptOptional(output, "supreme_imbuement_factory");
-                        acceptOptional(output, "cosmic_imbuement_factory");
-                        acceptOptional(output, "infinite_imbuement_factory");
-                        acceptOptional(output, "imbuement_processor");
-                        acceptOptional(output, "enchanting_apparatus_processor");
-                        acceptOptional(output, "drygmy_simulator");
-                        acceptOptional(output, "magic_source_pipe");
-                        acceptOptional(output, "advanced_magic_source_pipe");
-                        acceptOptional(output, "elite_magic_source_pipe");
-                        acceptOptional(output, "ultimate_magic_source_pipe");
-                        acceptOptional(output, "absolute_magic_source_pipe");
-                        acceptOptional(output, "supreme_magic_source_pipe");
-                        acceptOptional(output, "cosmic_magic_source_pipe");
-                        acceptOptional(output, "infinite_magic_source_pipe");
-                        acceptOptional(output, "source_link_tool");
-                        acceptOptional(output, "creative_source_upgrade");
-                        for (int size : new int[]{1, 4, 16, 64, 256}) {
-                            acceptOptional(output, "magic_storage_cell_" + size + "k");
+                        for (String id : com.example.mekanismmagic.item.MagicCreativeTabOrder
+                                .visiblePaths(ModCompatibility.occultismLoaded())) {
+                            acceptOptional(output, id);
                         }
-                        acceptOptional(output, "magic_resource_marker");
-                        acceptOptional(output, "aura_field_interface");
-                        acceptOptional(output, "fe_aura_converter");
-                        acceptOptional(output, "aura_fuel_generator");
-                        acceptOptional(output, "nature_altar_processor");
-                        acceptOptional(output, "basic_nature_altar_factory");
-                        acceptOptional(output,
-                                "advanced_nature_altar_factory");
-                        acceptOptional(output, "elite_nature_altar_factory");
-                        acceptOptional(output,
-                                "ultimate_nature_altar_factory");
-                        acceptOptional(output, "absolute_nature_altar_factory");
-                        acceptOptional(output, "supreme_nature_altar_factory");
-                        acceptOptional(output, "cosmic_nature_altar_factory");
-                        acceptOptional(output, "infinite_nature_altar_factory");
-                        acceptOptional(output, "offering_processor");
-                        acceptOptional(output, "tree_ritual_processor");
-                        acceptOptional(output, "animal_spawner_processor");
-                        acceptOptional(output, "clibano_processor");
-                        acceptOptional(output, "hephaestus_forge_processor");
-                        acceptOptional(output, "essence_condenser");
-                        acceptOptional(output, "spirit_processor");
-                        acceptOptional(output, "dimension_miner");
-                        acceptOptional(output, "basic_spirit_factory");
-                        acceptOptional(output, "advanced_spirit_factory");
-                        acceptOptional(output, "elite_spirit_factory");
-                        acceptOptional(output, "ultimate_spirit_factory");
-                        acceptOptional(output, "absolute_spirit_factory");
-                        acceptOptional(output, "supreme_spirit_factory");
-                        acceptOptional(output, "cosmic_spirit_factory");
-                        acceptOptional(output, "infinite_spirit_factory");
-                        acceptOptional(output, "ritual_engine");
-                        acceptOptional(output, "mini_ritual_assembler");
-                        if (ModCompatibility.occultismLoaded()) {
-                            acceptOptional(output, "mini_ritual");
-                        }
-                        acceptOptional(output, "ultimate_mini_ritual");
-                        acceptOptional(output, "ritual_spawn_egg");
                     }).build());
 
     public MekanismMagic(IEventBus modBus, ModContainer modContainer) {
         CONDITION_SERIALIZERS.register(modBus);
+        com.example.mekanismmagic.integration.universal.UniversalProcessRecipe.register(modBus);
+        modBus.addListener(com.example.mekanismmagic.integration.universal.UniversalRecipeLockPacket::register);
         modContainer.registerConfig(ModConfig.Type.CLIENT,
                 MagicClientConfig.SPEC);
         if (FMLEnvironment.dist == Dist.CLIENT) {

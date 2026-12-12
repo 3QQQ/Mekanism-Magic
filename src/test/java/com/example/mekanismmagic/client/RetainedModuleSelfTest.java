@@ -1,6 +1,7 @@
 package com.example.mekanismmagic.client;
 
 import com.example.mekanismmagic.container.RetainedModuleLayout;
+import com.example.mekanismmagic.container.RetainedSlotProfiles;
 import com.example.mekanismmagic.container.DockedPanelLayout;
 import com.example.mekanismmagic.container.MachineFrameLayout;
 import com.example.mekanismmagic.integration.arsnouveau.CatalystLibraryLayout;
@@ -89,8 +90,65 @@ public final class RetainedModuleSelfTest {
             try { RetainedModuleLayout.of(176, invalid, false); } catch (IllegalArgumentException expected) { rejected = true; }
             require(rejected, "Invalid retained slot count was accepted");
         }
+        focusingRetainedProfile();
+        universalWorkDocks();
         clientWiring();
         System.out.println("RetainedModuleSelfTest: 6,944 centered grids, equal 2px rims, chalk/dictionary margins, 55,552 library border hit-tests and all sidebar GUI routes passed");
+    }
+
+    private static void universalWorkDocks() {
+        for (int width : new int[]{176, 210}) {
+            for (int viewport : new int[]{320, 480, 640}) {
+                int rightSpace = (viewport - width + 1) / 2;
+                for (int count : new int[]{1, 2}) {
+                    var layout = RetainedModuleLayout.labeled(width, count, rightSpace);
+                    require(layout.panelX() > width && layout.panelX() + layout.width() <= width + rightSpace,
+                            "Work configuration escaped the visible right margin");
+                    require(layout.panelX() >= width + 28 || layout.panelY() >= 90,
+                            "Work configuration covers a native tab");
+                    for (int slot = 0; slot < count; slot++) {
+                        require(layout.panel().body().x() <= layout.slotX(slot) - 1
+                                        && layout.panel().body().bottom() >= layout.slotY(slot) + 17,
+                                "Work configuration slot border escaped the dock body");
+                    }
+                    require(count == 1 || layout.slotY(1) - layout.slotY(0) >= 20,
+                            "Work configuration rows need a gap");
+                }
+            }
+        }
+    }
+
+    private static void focusingRetainedProfile() throws IOException {
+        var profile = RetainedSlotProfiles.specs("spirit_focusing_crucible");
+        require(profile.stream().map(RetainedSlotProfiles.Spec::logicalSlot).toList().equals(
+                        List.of(10, 11, 12, 13, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27)),
+                "Focusing sidebar lost a physical augmentation role or captured a work/output slot");
+        require(profile.stream().map(RetainedSlotProfiles.Spec::tooltipKey).toList().equals(List.of(
+                        "gui.mekanism_magic.focusing.augment", "gui.mekanism_magic.focusing.augment",
+                        "gui.mekanism_magic.focusing.augment", "gui.mekanism_magic.focusing.augment",
+                        "gui.mekanism_magic.focusing.core", "gui.mekanism_magic.focusing.catalyzer",
+                        "gui.mekanism_magic.focusing.catalyzer_augment", "gui.mekanism_magic.focusing.catalyzer_augment",
+                        "gui.mekanism_magic.focusing.catalyzer_augment", "gui.mekanism_magic.focusing.catalyzer_augment",
+                        "gui.mekanism_magic.focusing.catalyzer_augment", "gui.mekanism_magic.focusing.catalyzer_augment",
+                        "gui.mekanism_magic.focusing.catalyzer_augment", "gui.mekanism_magic.focusing.catalyzer_augment")),
+                "Focusing sidebar no longer distinguishes ordinary/core/catalyzer augmentation roles");
+        var layout = RetainedModuleLayout.of(194, profile.size(), false);
+        require(layout.slots() == 14 && layout.columns() == 4, "Focusing module lost its compact fourteen-slot grid");
+        centeredGrid(layout.panel(), profile.size());
+        for (int invalid : new int[]{-1, profile.size()}) {
+            boolean rejectedX = false, rejectedY = false;
+            try { layout.slotX(invalid); } catch (IndexOutOfBoundsException expected) { rejectedX = true; }
+            try { layout.slotY(invalid); } catch (IndexOutOfBoundsException expected) { rejectedY = true; }
+            require(rejectedX && rejectedY, "Focusing module accepted a slot outside its fourteen physical roles");
+        }
+        require(RetainedSlotProfiles.specs("starlight_immersion_vat").isEmpty()
+                        && RetainedSlotProfiles.specs("witch_brewing_vat").isEmpty(),
+                "Immersion/brewing main-deck slots were incorrectly moved into a retained sidebar");
+        var screen = new ClassReader(Files.readAllBytes(CLASSES.resolve(ROOT
+                + "integration/malum/client/SpiritFocusingCrucibleScreen.class")));
+        require(screen.getSuperName().equals(ROOT + "client/screen/NativeMagicMachineScreen")
+                        && !calls(CLASSES.resolve(screen.getClassName() + ".class")).containsKey("usesRetainedModule"),
+                "Focusing screen opted out of the shared retained-module implementation");
     }
 
     private static void uniformFrame(DockedPanelLayout panel) {

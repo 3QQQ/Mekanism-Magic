@@ -1,0 +1,6 @@
+{
+  "type": "naturesaura:offering",
+  "input": {"item": "minecraft:chain_command_block"},
+  "start_item": {"item": "minecraft:chain_command_block"},
+  "output": {"id": "minecraft:experience_bottle", "count": 2}
+}

@@ -1,0 +1,46 @@
+// Real AE grids for the three new integrations, isolated from no-AE matrices.
+sourceSets {
+    extendedCompatAeGameTest {
+        java.srcDir('src/extendedCompatAeGameTest/java')
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath = output + sourceSets.main.runtimeClasspath + configurations.extendedCompatAeGameTestRuntimeClasspath
+    }
+}
+tasks.named('compileExtendedCompatAeGameTestJava', JavaCompile).configure {
+    source(file('src/gameTest/java/com/example/mekanismmagic/integration/ae2/storage/LumenStorageCellGameTests.java'))
+}
+configurations.extendedCompatAeGameTestRuntimeOnly.extendsFrom(configurations.fullDevelopmentRuntime)
+
+neoForge {
+    mods {
+        "${mod_id}_extended_ae_test" {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.extendedCompatAeGameTest)
+        }
+    }
+    runs {
+        extendedCompatAeGameTestServer {
+            type = 'gameTestServer'
+            logLevel = org.slf4j.event.Level.INFO
+            sourceSet = sourceSets.extendedCompatAeGameTest
+            loadedMods = [mods."${mod_id}_extended_ae_test"]
+            gameDirectory = file('build/extended-ae-gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'minecraft,mekanism_magic'
+            jvmArgument "-Xmx${project.findProperty('mekanism_magic.development_heap') ?: '6G'}"
+        }
+    }
+}
+
+tasks.named('runExtendedCompatAeGameTestServer').configure {
+    dependsOn tasks.named('verifyDevelopmentClientRuntime')
+    timeout = java.time.Duration.ofMinutes(8)
+    long startedAt
+    doFirst { startedAt = System.currentTimeMillis() }
+    doLast {
+        File result = file('build/extended-ae-gametest/logs/latest.log')
+        if (!result.isFile() || result.lastModified() < startedAt
+                || !(result.getText('UTF-8') =~ /All [1-9][0-9]* required tests passed/).find()) {
+            throw new GradleException('Extended AE integration run did not produce a fresh positive GameTest result')
+        }
+    }
+}

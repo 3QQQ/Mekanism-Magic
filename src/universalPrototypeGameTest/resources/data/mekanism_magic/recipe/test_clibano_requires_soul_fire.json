@@ -1,0 +1,11 @@
+{
+  "neoforge:conditions": [{"type":"neoforge:mod_loaded","modid":"forbidden_arcanus"}],
+  "type": "forbidden_arcanus:clibano_combustion",
+  "category": "misc",
+  "cooking_time": 100,
+  "experience": 0.0,
+  "fire_type": "soul_fire",
+  "ingredients": {"item": "minecraft:heart_of_the_sea"},
+  "residue": {"type": "forbidden_arcanus:iron", "chance": 1.0},
+  "result": {"count": 1, "id": "minecraft:prismarine_crystals"}
+}

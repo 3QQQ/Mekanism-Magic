@@ -85,17 +85,33 @@ public final class MachineSidebarSelfTest {
                     });
             var left = new GuiMachineSettingsTab(gui, null, new Box(-26, 104, 26, 26));
             var right = new GuiRedstoneControlTab(gui, null);
+            var energy = MagicLeftControlLayout.alignEnergyTab(gui, new GuiEnergyTab(gui, () -> List.of()));
             var internal = new GuiSlot(SlotType.NORMAL, gui, 7, 24);
-            var elements = List.of(left, right, internal);
-            for (int repeat = 0; repeat < 3; repeat++) {
+            var unrelatedExternal = new GuiSlot(SlotType.NORMAL, gui, -26, 24);
+            var elements = List.of(left, right, energy, internal, unrelatedExternal);
+            for (int repeat = 0; repeat < 4; repeat++) {
+                if (repeat == 2) {
+                    // Native init/resize can restore its logical anchor while
+                    // retaining this object; alignment must not double-shift.
+                    energy.move(-26 - energy.getRelativeX(), 0);
+                }
                 MagicMachineFrame.alignSideTabs(gui, elements);
                 require(left.getRelativeX() == -26 - MachineFrameLayout.CASE_PADDING
                                 && right.getRelativeX() == width + MachineFrameLayout.CASE_PADDING
-                                && internal.getRelativeX() == 7 && internal.getRelativeY() == 24,
+                                && energy.getRelativeX() == left.getRelativeX()
+                                && energy.getRelativeY() == MagicLeftControlLayout.energyY(gui)
+                                && internal.getRelativeX() == 7 && internal.getRelativeY() == 24
+                                && unrelatedExternal.getRelativeX() == -26 && unrelatedExternal.getRelativeY() == 24,
                         "Frame tab alignment drifted, resized a slot, or lost the physical case edge");
                 require(left.getX() == 41 + left.getRelativeX() && right.getX() == 41 + right.getRelativeX()
+                                && energy.getX() == left.getX() && energy.getWidth() == 26 && energy.getHeight() == 26
+                                && energy.getRelativeRight() == -MachineFrameLayout.CASE_PADDING
                                 && left.isMouseOver(left.getX() + 13, left.getY() + 13)
-                                && right.isMouseOver(right.getX() + 13, right.getY() + 13),
+                                && right.isMouseOver(right.getX() + 13, right.getY() + 13)
+                                && energy.isMouseOver(energy.getX() + .1, energy.getY() + .1)
+                                && energy.isMouseOver(energy.getX() + 25.9, energy.getY() + 25.9)
+                                && !energy.isMouseOver(energy.getX() - .1, energy.getY() + 13)
+                                && !energy.isMouseOver(energy.getX() + 26, energy.getY() + 13),
                         "Padded native tab painting and its actual mouse target differ");
             }
         }
@@ -127,13 +143,22 @@ public final class MachineSidebarSelfTest {
         for (boolean themed : new boolean[]{false, true}) {
             WrapperScreen screen = themed ? new ThemedScreen() : new WrapperScreen();
             var redstone = new GuiRedstoneControlTab(screen, null);
+            var energy = new GuiEnergyTab(screen, () -> List.of());
+            var internal = new GuiSlot(SlotType.NORMAL, screen, 7, 24);
             screen.addTab(redstone);
+            screen.addTab(energy);
+            screen.addTab(internal);
             var event = new net.neoforged.neoforge.client.event.ScreenEvent.Init.Post(
                     screen, new java.util.ArrayList<>(screen.children()), ignored -> { }, ignored -> { });
-            MachineSidebarEvents.onScreenInit(event);
-            require(redstone.getRelativeY() == (themed ? 179 : 137), "Post-init event changed another mod's screen or skipped ours");
-            require(redstone.getRelativeX() == 210 + (themed ? MachineFrameLayout.CASE_PADDING : 0),
-                    "Physical frame alignment changed another mod's tab or skipped our native tab");
+            for (int repeat = 0; repeat < 3; repeat++) {
+                MachineSidebarEvents.onScreenInit(event);
+                require(redstone.getRelativeY() == (themed ? 179 : 137), "Post-init event changed another mod's screen or skipped ours");
+                require(redstone.getRelativeX() == 210 + (themed ? MachineFrameLayout.CASE_PADDING : 0)
+                                && energy.getRelativeX() == -26 - (themed ? MachineFrameLayout.CASE_PADDING : 0)
+                                && energy.getRelativeY() == 137 && internal.getRelativeX() == 7 && internal.getRelativeY() == 24
+                                && energy.getWidth() == 26 && energy.isMouseOver(energy.getX() + 13, energy.getY() + 13),
+                        "Physical frame alignment changed another mod's energy tab/internal slot or skipped our native tab");
+            }
         }
     }
 
@@ -446,8 +471,8 @@ public final class MachineSidebarSelfTest {
     }
 
     private static void aeButtonContract() {
-        int[] inputs = {1, 2, 4, 8, 16, 32, 64};
-        int[] outputs = {2, 4, 8, 16, 32, 64, 128, 256};
+        int[] inputs = {1, 2, 4, 8, 16, 32, 64, 512, 1024, MachineAeResourceHooks.COMMON_MAGIC};
+        int[] outputs = {2, 4, 8, 16, 32, 64, 128, 256, 512, MachineAeResourceHooks.COMMON_MAGIC};
         java.util.Set<Integer> buttons = new java.util.HashSet<>(List.of(9351, 9353));
         for (int index = 0; index < inputs.length; index++) {
             int id = MachineAeResourceHooks.buttonIdForInput(inputs[index]);
@@ -459,18 +484,25 @@ public final class MachineSidebarSelfTest {
         }
         for (int id = 9300; id <= 9400; id++) require(MachineAeResourceHooks.isConfigurationButton(id) == buttons.contains(id),
                 "AE UI/server button whitelist accepted an unrelated ID: " + id);
-        for (int invalid : new int[]{-1, 0, 3, 5, 127, 510, 512, Integer.MIN_VALUE, Integer.MAX_VALUE}) {
+        for (int invalid : new int[]{-1, 0, 3, 5, 127, 510, 1025, 4096, Integer.MIN_VALUE, Integer.MAX_VALUE}) {
             require(MachineAeResourceHooks.buttonIdForInput(invalid) == -1
                             && MachineAeResourceHooks.buttonIdForOutput(invalid) == -1,
                     "AE function mapping accepted an unsupported/composite resource bit");
         }
         require(MachineAeResourceHooks.buttonIdForOutput(MachineAeResourceHooks.ENERGY) == -1
                         && MachineAeResourceHooks.buttonIdForInput(MachineAeResourceHooks.OUTPUT_ITEMS) == -1
-                        && MachineAeResourceHooks.buttonIdForInput(MachineAeResourceHooks.OUTPUT_FLUIDS) == -1,
+                        && MachineAeResourceHooks.buttonIdForInput(MachineAeResourceHooks.OUTPUT_FLUIDS) == -1
+                        && MachineAeResourceHooks.buttonIdForOutput(MachineAeResourceHooks.INPUT_FLUIDS) == -1,
                 "AE configuration offered an unsupported resource direction");
         var controls = new MachineAeResourceHooks.ControlSnapshot(true, false, true, 127, 510, 127, 510);
         require(controls.enabledInputMask() == 0 && controls.enabledOutputMask() == 510,
                 "Input master OFF also disabled output-only functions");
+        var lumen = new MachineAeResourceHooks.ControlSnapshot(true, true, true, 512, 512, 512, 512);
+        require(lumen.enabledInputMask() == 512 && lumen.enabledOutputMask() == 512,
+                "Separate high-bit lumen controls were truncated to the seven legacy resource bits");
+        var environment = new MachineAeResourceHooks.ControlSnapshot(true, true, true, 1024, 0, 1024, 0);
+        require(environment.enabledInputMask() == 1024 && environment.enabledOutputMask() == 0,
+                "Environment fluid controls were truncated or advertised as production output");
         require(!MachineAeResourceHooks.controls(null).supported()
                         && MachineAeResourceHooks.controls(null).inputAvailableMask() == 0
                         && MachineAeResourceHooks.controls(null).outputAvailableMask() == 0,
@@ -488,6 +520,7 @@ public final class MachineSidebarSelfTest {
                     return new MethodVisitor(Opcodes.ASM9) {
                         @Override public void visitTypeInsn(int opcode, String owner) { facts.add("type:" + opcode + ":" + owner); }
                         @Override public void visitLdcInsn(Object value) { facts.add("ldc:" + value); }
+                        @Override public void visitIntInsn(int opcode, int operand) { facts.add("int:" + operand); }
                         @Override public void visitMethodInsn(int opcode, String owner, String name, String descriptor, boolean itf) {
                             facts.add("call:" + owner + "." + name);
                             facts.add("descriptor:" + descriptor);
@@ -511,19 +544,21 @@ public final class MachineSidebarSelfTest {
         var tab = bytecode(root + "client/gui/GuiMachineSettingsTab");
         var window = bytecode(root + "client/gui/GuiMachineSettingsWindow");
         var sections = bytecode(root + "client/gui/MachineSettingsSections");
+        var appearance = bytecode(root + "client/gui/MachineSettingsSections$ThemeSection");
         var theme = bytecode(root + "client/gui/MachineSettingsSections$ThemeToggle");
+        var style = bytecode(root + "client/gui/MachineSettingsSections$StyleToggle");
+        var automatic = bytecode(root + "client/gui/MachineSettingsSections$AutoAeStyleToggle");
         var ae = bytecode(root + "client/gui/MachineAeSettingsSection");
         var status = bytecode(root + "client/gui/MachineAeSettingsSection$NetworkStatus");
         require(tab.contains("call:" + root + "client/gui/GuiMachineSettingsWindow.open")
-                        && tab.contains("ldc:mekanism") && tab.contains("ldc:gui/configuration.png")
+                        && tab.contains("ldc:mekanism_magic") && tab.contains("ldc:gui_style/icons/settings/mekanism.png")
+                        && !tab.contains("ldc:gui/configuration.png")
                         && !tab.contains("ldc:AE")
                         && tab.stream().noneMatch(fact -> fact.endsWith(".controls") || fact.endsWith(".isEnabled")
                         || fact.endsWith(".toggleTheme") || fact.endsWith(".toggleFunction")
                         || fact.endsWith(".handleInventoryButtonClick")),
                 "Settings entry depends on AE state or adjusts a function instead of opening the shared module");
-        try (var icon = MachineSidebarSelfTest.class.getResourceAsStream("/assets/mekanism/gui/configuration.png")) {
-            require(icon != null && icon.read() >= 0, "Unified settings references a missing native configuration glyph");
-        }
+        settingsGearContract();
         require(window.contains("type:193:" + root + "client/gui/GuiMachineSettingsWindow")
                         && window.contains("call:mekanism/common/lib/collection/LRU.moveUp")
                         && window.contains("call:" + root + "client/gui/GuiMachineSettingsWindow.selectSection")
@@ -538,6 +573,23 @@ public final class MachineSidebarSelfTest {
                         && ae.contains("call:net/minecraft/client/multiplayer/MultiPlayerGameMode.handleInventoryButtonClick")
                         && ae.stream().noneMatch(fact -> fact.endsWith(".toggleFunction") || fact.endsWith(".toggleSupply")),
                 "Theme is no longer client-only or AE lost the authenticated server menu route");
+        require(appearance.contains("type:187:" + root + "client/gui/MachineSettingsSections$StyleToggle")
+                        && appearance.contains("type:187:" + root + "client/gui/MachineSettingsSections$AutoAeStyleToggle")
+                        && appearance.contains("type:187:" + root + "client/gui/MachineSettingsSections$ThemeToggle")
+                        && appearance.contains("call:" + root + "client/gui/MagicGuiStyle.effectiveStyle")
+                        && appearance.contains("field:" + Opcodes.GETSTATIC + ":" + root + "config/MagicClientConfig$GuiStyle.MEKANISM")
+                        && appearance.contains("int:38") && appearance.contains("int:56"),
+                "Appearance page lost its two compact native-Mek rows or conditional third theme row");
+        require(style.contains("call:" + root + "config/MagicClientConfig.cycleStyle")
+                        && style.contains("call:" + root + "client/gui/MagicGuiStyle.effectiveStyle")
+                        && style.contains("call:" + root + "client/gui/MagicGuiStyle.isAutoAeStyleActive")
+                        && automatic.contains("call:" + root + "config/MagicClientConfig.toggleAutoAeStyle")
+                        && automatic.contains("call:" + root + "client/gui/MagicGuiStyle.isAePackLoaded")
+                        && style.contains("int:14") && automatic.contains("int:14") && automatic.contains("int:20")
+                        && theme.contains("int:14") && theme.contains("int:38")
+                        && java.util.stream.Stream.of(style, automatic, theme).flatMap(java.util.Set::stream)
+                        .noneMatch(fact -> fact.endsWith(".handleInventoryButtonClick")),
+                "Style/pack-following controls stopped being compact client-only actions or lost effective pack feedback");
         require(status.contains("call:" + root + "client/gui/MachineAeTooltips.tooltip")
                         && status.contains("call:" + root + "integration/common/network/MachineAeResourceHooks.snapshot"),
                 "Unified AE page lost its actual network/resource transfer tooltip");
@@ -546,7 +598,8 @@ public final class MachineSidebarSelfTest {
                 "client/gui/GuiMachineSettingsWindow$NavButton", "client/gui/MachineSettingsSections",
                 "client/gui/MachineSettingsSections$Section", "client/gui/MachineSettingsSections$Context",
                 "client/gui/MachineSettingsSections$ThemeSection",
-                "client/gui/MachineSettingsSections$ThemeToggle", "client/gui/MachineAeSettingsSection$NetworkStatus",
+                "client/gui/MachineSettingsSections$ThemeToggle", "client/gui/MachineSettingsSections$StyleToggle",
+                "client/gui/MachineSettingsSections$AutoAeStyleToggle", "client/gui/MachineAeSettingsSection$NetworkStatus",
                 "client/gui/MachineAeSettingsSection", "client/gui/MachineAeSettingsSection$Toggle",
                 "mixin/client/GuiMachineSettingsMixin")) {
             require(bytecode(root + type).stream().noneMatch(fact -> fact.contains("appeng/")
@@ -576,8 +629,9 @@ public final class MachineSidebarSelfTest {
         try { defaults.clear(); } catch (UnsupportedOperationException expected) { immutable = true; }
         require(immutable, "Registered sections expose mutable shared registry state");
         require(GuiMachineSettingsWindow.WIDTH == 176 && GuiMachineSettingsWindow.BODY_Y == 42
-                        && GuiMachineSettingsWindow.INSET == 7 && defaults.getFirst().preferredHeight(null) == 22,
-                "Shared settings regressed to an oversized window or appearance page");
+                        && GuiMachineSettingsWindow.INSET == 7 && defaults.getFirst().preferredHeight(null) == 38,
+                "Shared settings regressed to an oversized window or lost its two compact native-style controls");
+        appearanceLabelContract();
         AtomicInteger preferred = new AtomicInteger(22);
         var extension = settingsFixture("qa-layout", preferred);
         MachineSettingsSections.register(extension);
@@ -663,6 +717,79 @@ public final class MachineSidebarSelfTest {
                                 "A clipped AE page overlaps its pagination footer or escapes the shared window");
                     }
                 }
+            }
+        }
+    }
+
+    /** A dedicated gear changes only the settings entry, never native side-configuration glyphs. */
+    private static void settingsGearContract() throws Exception {
+        int[] sharedAlpha = null;
+        for (String variant : List.of("mekanism", "magic_dark", "magic_light", "ae_dark", "ae_light")) {
+            String path = "/assets/mekanism_magic/gui_style/icons/settings/" + variant + ".png";
+            try (var input = MachineSidebarSelfTest.class.getResourceAsStream(path)) {
+                require(input != null, "Missing style-specific settings gear: " + path);
+                var icon = javax.imageio.ImageIO.read(input);
+                require(icon != null && icon.getWidth() == 18 && icon.getHeight() == 18 && icon.getColorModel().hasAlpha(),
+                        "Settings gear is not the original native-size RGBA overlay: " + path);
+                int[] alpha = new int[18 * 18];
+                int foreground = 0;
+                for (int y = 0; y < 18; y++) {
+                    for (int x = 0; x < 18; x++) {
+                        int opacity = icon.getRGB(x, y) >>> 24;
+                        alpha[y * 18 + x] = opacity;
+                        require(opacity == 0 || opacity == 255, "Pixel settings gear contains blurred/partial-opacity edges");
+                        if (x == 0 || x == 17 || y == 0 || y == 17 || (x >= 7 && x <= 10 && y >= 7 && y <= 10)) {
+                            require(opacity == 0, "Settings gear covers its center hole or native button feedback at the edge");
+                        }
+                        if (opacity > 0) foreground++;
+                    }
+                }
+                require(foreground >= 100 && foreground <= 240, "Settings icon lost the visible toothed-ring silhouette");
+                if (sharedAlpha == null) sharedAlpha = alpha;
+                else require(java.util.Arrays.equals(sharedAlpha, alpha), "Changing style changes the settings gear silhouette");
+            }
+        }
+        try (var nativeInput = MachineSidebarSelfTest.class.getResourceAsStream("/assets/mekanism/gui/configuration.png");
+             var isolatedInput = MachineSidebarSelfTest.class.getResourceAsStream("/assets/mekanism_magic/gui_style/mekanism/configuration.png")) {
+            require(nativeInput != null && isolatedInput != null, "Native side-configuration image was removed when adding the settings gear");
+            var nativeIcon = javax.imageio.ImageIO.read(nativeInput);
+            var isolatedIcon = javax.imageio.ImageIO.read(isolatedInput);
+            require(nativeIcon != null && isolatedIcon != null && nativeIcon.getWidth() == 18 && nativeIcon.getHeight() == 18
+                            && isolatedIcon.getWidth() == 18 && isolatedIcon.getHeight() == 18,
+                    "Native side-configuration glyph changed its actual dimensions");
+            int[] nativePixels = nativeIcon.getRGB(0, 0, 18, 18, null, 0, 18);
+            require(java.util.Arrays.equals(nativePixels, isolatedIcon.getRGB(0, 0, 18, 18, null, 0, 18)),
+                    "Adding a gear modified the native Mek side-configuration texture");
+            int[] nativeAlpha = java.util.Arrays.stream(nativePixels).map(pixel -> pixel >>> 24).toArray();
+            require(!java.util.Arrays.equals(sharedAlpha, nativeAlpha), "Settings gear is still the old native nine-grid configuration glyph");
+        }
+    }
+
+    /** Every new style label must fit the unchanged 162px page body without smaller text. */
+    private static void appearanceLabelContract() throws Exception {
+        int width = GuiMachineSettingsWindow.WIDTH - 2 * GuiMachineSettingsWindow.INSET;
+        for (String locale : List.of("en_us", "zh_cn")) {
+            var language = com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(java.nio.file.Path.of(
+                    "src/main/resources/assets/mekanism_magic/lang/" + locale + ".json"))).getAsJsonObject();
+            var labels = new java.util.ArrayList<String>();
+            for (String key : List.of("mekanism", "magic", "ae")) {
+                String name = language.get("gui.mekanism_magic.style." + key).getAsString();
+                labels.add(language.get("gui.mekanism_magic.settings.style.value").getAsString().formatted(name));
+            }
+            labels.add(language.get("gui.mekanism_magic.settings.style.automatic").getAsString()
+                    .formatted(language.get("gui.mekanism_magic.style.ae").getAsString()));
+            for (String key : List.of("on", "off")) {
+                labels.add(language.get("gui.mekanism_magic.settings.style.auto_ae").getAsString()
+                        .formatted(language.get("gui.mekanism_magic.settings." + key).getAsString()));
+            }
+            for (String key : List.of("dark", "light")) {
+                labels.add(language.get("gui.mekanism_magic.settings.theme.value").getAsString()
+                        .formatted(language.get("gui.mekanism_magic.theme." + key).getAsString()));
+            }
+            for (String label : labels) {
+                int measured = label.codePoints().map(character -> character == ' ' ? 4 : character > 255 ? 9 : 6).sum();
+                require(!label.contains("gui.mekanism_magic.") && measured <= width - 8,
+                        "Unscaled " + locale + " appearance label escapes its compact button: " + label);
             }
         }
     }

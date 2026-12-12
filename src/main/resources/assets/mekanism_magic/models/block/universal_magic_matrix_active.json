@@ -1,0 +1,6 @@
+{
+  "parent": "mekanism_magic:block/universal_magic_matrix",
+  "textures": {
+    "violet": "mekanism:block/energy_cube_particle"
+  }
+}

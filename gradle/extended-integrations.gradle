@@ -1,0 +1,262 @@
+// These public, pinned APIs are compile-only: no third-party classes are redistributed.
+repositories {
+    maven {
+        name = 'HellfirePvP'
+        url = uri('https://maven.hellfiredev.net/')
+        content { includeGroupByRegex('hellfirepvp\\..*') }
+    }
+}
+
+def extendedCoordinates = [
+        astral: ['hellfirepvp.astralsorcery:AstralSorcery:2.0.2.51',
+                 'hellfirepvp.observerlib:ObserverLib:1.10.3.31'],
+        malum: ['maven.modrinth:jgzwYsAN:BIbVs1fo', 'maven.modrinth:bN3xUWdo:CohX6yP1'],
+        goety: ['curse.maven:goety-586095:9207885']]
+def allRuntime = (project.findProperty('mekanism_magic.extended_runtime') ?: 'false').toString().toBoolean()
+def runtimeTargets = extendedCoordinates.keySet().findAll { target ->
+    def override = project.findProperty("mekanism_magic.${target}_runtime")
+    override == null ? allRuntime : override.toString().toBoolean()
+}
+def curiosJar = file('run/mods/curios-neoforge-9.5.1+1.21.1.jar')
+configurations { extendedCompatSupportRuntime }
+dependencies {
+    extendedCoordinates.values().flatten().each { coordinate ->
+        compileOnly(coordinate) { transitive = false }
+    }
+    runtimeTargets.each { target ->
+        extendedCoordinates[target].each { coordinate ->
+            localRuntime(coordinate) { transitive = false }
+        }
+    }
+    if (!runtimeTargets.isEmpty()) localRuntime files(curiosJar)
+    // Support for old optional mods is acceptance-only; do not change their normal launches.
+    if ((project.findProperty('mekanism_magic.occultism_runtime') ?: 'true').toString().toBoolean()) {
+        extendedCompatSupportRuntime files(curiosJar,
+                'run/mods/modonomicon-1.21.1-neoforge-1.120.4.jar',
+                'run/mods/SmartBrainLib-neoforge-1.21.1-1.16.11.jar')
+    }
+    if ((project.findProperty('mekanism_magic.occultism_runtime') ?: 'true').toString().toBoolean()
+            || (project.findProperty('mekanism_magic.ars_runtime') ?: 'false').toString().toBoolean()) {
+        extendedCompatSupportRuntime files('run/mods/geckolib-neoforge-1.21.1-4.9.2.jar')
+    }
+    if ((project.findProperty('mekanism_magic.ae2_runtime') ?: 'false').toString().toBoolean()) {
+        extendedCompatSupportRuntime files('run/mods/guideme-21.1.17.jar')
+    }
+    if ((project.findProperty('mekanism_magic.mekenergistics_runtime') ?: 'false').toString().toBoolean()) {
+        extendedCompatSupportRuntime files('run/mods/Applied-Mekanistics-1.6.3.jar')
+    }
+}
+
+sourceSets {
+    extendedCompatGameTest {
+        java.srcDirs('src/extendedCompatGameTest/java', 'src/malumGameTest/java',
+                'src/goetyGameTest/java', 'src/astralGameTest/java')
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath = output + sourceSets.main.runtimeClasspath
+    }
+    extendedCompatAbsentGameTest {
+        java.srcDir('src/extendedCompatAbsentGameTest/java')
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath = output + sourceSets.main.runtimeClasspath
+    }
+    extendedCompatPairGameTest {
+        java.srcDir('src/extendedCompatStandaloneGameTest/java')
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath = output + sourceSets.main.runtimeClasspath
+    }
+    extendedCompatUiSmoke {
+        java.srcDir('src/extendedCompatUiSmoke/java')
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath = output + sourceSets.main.runtimeClasspath + configurations.extendedCompatUiSmokeRuntimeClasspath
+    }
+}
+dependencies {
+    if ((project.findProperty('mekanism_magic.extended_jei') ?: 'true').toString().toBoolean()) {
+        extendedCompatUiSmokeRuntimeOnly files('run/mods/jei-1.21.1-neoforge-19.39.0.369.jar')
+    }
+}
+
+def uiDirectory = file(project.findProperty('mekanism_magic.extended_ui_run_directory') ?: 'build/extended-ui')
+neoForge {
+    mods {
+        "${mod_id}_extended_test" {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.extendedCompatGameTest)
+        }
+        "${mod_id}_extended_absent_test" {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.extendedCompatAbsentGameTest)
+        }
+        "${mod_id}_extended_pair_test" {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.extendedCompatPairGameTest)
+        }
+        "${mod_id}_extended_ui" {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.extendedCompatUiSmoke)
+        }
+    }
+    runs {
+        extendedCompatGameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.extendedCompatGameTest
+            loadedMods = [mods."${mod_id}_extended_test"]
+            gameDirectory = file('build/extended-gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'minecraft,mekanism_magic'
+        }
+        extendedCompatAbsentGameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.extendedCompatAbsentGameTest
+            loadedMods = [mods."${mod_id}_extended_absent_test"]
+            gameDirectory = file('build/extended-absent-gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'minecraft,mekanism_magic'
+        }
+        extendedCompatPairGameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.extendedCompatPairGameTest
+            loadedMods = [mods."${mod_id}_extended_pair_test"]
+            gameDirectory = file('build/extended-pair-gametest')
+            systemProperty 'mekanism_magic.expected_extended_mod_count', '2'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'minecraft,mekanism_magic'
+        }
+        extendedCompatUiClient {
+            client()
+            sourceSet = sourceSets.extendedCompatUiSmoke
+            loadedMods = [mods."${mod_id}_extended_ui"]
+            gameDirectory = uiDirectory
+            systemProperty 'mekanism_magic.extended_compat_ui', 'true'
+            systemProperty 'mekanism_magic.extended_ui_isolated_root', file('build').absolutePath
+            systemProperty 'mekanism_magic.extended_ui_language',
+                    (project.findProperty('mekanism_magic.extended_ui_language') ?: 'zh_cn').toString()
+            programArguments.addAll '--width', '1280', '--height', '900'
+            jvmArgument '-Xmx4G'
+        }
+    }
+}
+
+['malum', 'goety', 'astral'].each { target ->
+    sourceSets.create("${target}CompatGameTest") {
+        java.srcDirs("src/${target}GameTest/java", 'src/extendedCompatStandaloneGameTest/java')
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath = output + sourceSets.main.runtimeClasspath
+    }
+    neoForge.mods.create("${mod_id}_${target}_compat_test") {
+        sourceSet(sourceSets.main)
+        sourceSet(sourceSets["${target}CompatGameTest"])
+    }
+    neoForge.runs.create("${target}CompatGameTestServer") {
+        type = 'gameTestServer'
+        sourceSet = sourceSets["${target}CompatGameTest"]
+        loadedMods = [neoForge.mods["${mod_id}_${target}_compat_test"]]
+        gameDirectory = file("build/extended-${target}-gametest")
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'minecraft,mekanism_magic'
+    }
+}
+
+sourceSets.matching { it.name.startsWith('extendedCompat') || it.name.endsWith('CompatGameTest') }.configureEach {
+    runtimeClasspath += configurations.extendedCompatSupportRuntime
+}
+
+def selfTests = [testMalumInputAllocator: 'malum.MalumInputAllocatorSelfTest',
+                 testMalumMachineLayout: 'malum.MalumMachineLayoutSelfTest',
+                 testMalumRuntimeCompatibility: 'malum.MalumRuntimeCompatibilitySelfTest',
+                 testMagicCreativeTabOrder: 'item.MagicCreativeTabOrderSelfTest',
+                 testGrimInfusionLayout: 'goety.GrimInfusionLayoutSelfTest',
+                 testGoetyCompactLayout: 'goety.GoetyCompactLayoutSelfTest',
+                 testWitchBrewingVatLayout: 'goety.WitchBrewingVatLayoutSelfTest',
+                 testStarlightCondensationMath: 'astralsorcery.StarlightCondensationMathSelfTest',
+                 testStarlightInfusionMath: 'astralsorcery.StarlightInfusionMathSelfTest',
+                 testDualFluidReactionMath: 'astralsorcery.DualFluidReactionMathSelfTest',
+                 testAstralModuleLayout: 'astralsorcery.client.AstralModuleLayoutSelfTest',
+                 testAstralWorkAreaLayout: 'astralsorcery.client.AstralWorkAreaLayoutSelfTest',
+                 testExtendedCompatibility: 'ExtendedCompatibilitySelfTest']
+selfTests.each { taskName, entry ->
+    tasks.register(taskName, JavaExec) {
+        group = 'verification'
+        dependsOn tasks.named('testClasses')
+        classpath = sourceSets.test.runtimeClasspath
+        mainClass = entry.startsWith('item.') ? "com.example.mekanismmagic.${entry}" : "com.example.mekanismmagic.integration.${entry}"
+    }
+}
+tasks.named('check') { dependsOn selfTests.keySet().collect { tasks.named(it) } }
+
+tasks.named('validatePackagedIntegrations').configure {
+    doLast {
+        def archive = new java.util.zip.ZipFile(tasks.named('jar').get().archiveFile.get().asFile)
+        try {
+            def names = archive.entries().collect { it.name }.toSet()
+            ['malum/MalumContentModule', 'goety/GoetyContentModule',
+             'astralsorcery/AstralSorceryContentModule'].each { entry ->
+                if (!names.contains("com/example/mekanismmagic/integration/${entry}.class".toString())) {
+                    throw new GradleException("Missing packaged optional bridge: ${entry}")
+                }
+            }
+            ['spirit_infusion_chamber', 'runic_inscriber', 'spirit_repair_chamber',
+             'cursed_infusion_chamber', 'grim_infusion_chamber', 'soul_absorption_chamber', 'soul_mending_chamber',
+             'spirit_focusing_crucible', 'starlight_immersion_vat', 'witch_brewing_vat',
+             'starlight_condenser', 'starlight_infusion_chamber', 'dual_fluid_reactor',
+             'soulbinding_furnace', 'unchained_transmuter', 'miniature_weeping_well',
+             'spirit_rite_engine', 'spirit_collector', 'necrotic_fabricator',
+             'pulverization_actuator', 'dark_ritual_matrix',
+             'illumination_altar_assembler', 'resonance_altar_assembler',
+             'luminance_altar_assembler', 'radiance_altar_assembler',
+             'focal_transmuter', 'focal_combiner', 'lumen_generator', 'lumen_alchemy_furnace',
+             'lumen_crystallization_chamber', 'celestial_crystal_cultivator',
+             'dynamism_gem_cultivator', 'item_attunement_station',
+             'starmetal_chiseling_workbench', 'tree_beacon_harvester'].each { id ->
+                if (!names.contains("data/mekanism_magic/loot_table/blocks/${id}.json".toString())) {
+                    throw new GradleException("Missing packaged block drops for legacy machine: ${id}")
+                }
+                if (names.contains("data/mekanism_magic/recipe/${id}.json".toString())) {
+                    throw new GradleException("Retired machine crafting recipe must not be packaged: ${id}")
+                }
+            }
+            if (names.any { name -> name.startsWith('com/sammy/') || name.startsWith('com/Polarice3/')
+                    || name.startsWith('team/lodestar/') || name.startsWith('hellfirepvp/')
+                    || name.startsWith('com/example/mekanismmagic/integration/extended/')
+                    || name.contains('GameTests.class') || name.contains('ExtendedCompatibilityUiSmoke')
+                    || name.startsWith('data/malum/') || name.startsWith('assets/malum/')
+                    || name.startsWith('data/goety/') || name.startsWith('assets/goety/')
+                    || name.startsWith('data/astralsorcery/') || name.startsWith('assets/astralsorcery/') }) {
+                throw new GradleException('Third-party mod content or compatibility test code must not enter the production JAR')
+            }
+        } finally { archive.close() }
+    }
+}
+
+['runExtendedCompatGameTestServer': 'build/extended-gametest',
+ 'runExtendedCompatAbsentGameTestServer': 'build/extended-absent-gametest',
+ 'runExtendedCompatPairGameTestServer': 'build/extended-pair-gametest',
+ 'runMalumCompatGameTestServer': 'build/extended-malum-gametest',
+ 'runGoetyCompatGameTestServer': 'build/extended-goety-gametest',
+ 'runAstralCompatGameTestServer': 'build/extended-astral-gametest'].each { taskName, directory ->
+    tasks.named(taskName).configure {
+        long startedAt
+        doFirst { startedAt = System.currentTimeMillis() }
+        doLast {
+            File result = file("${directory}/logs/latest.log")
+            if (!result.isFile() || result.lastModified() < startedAt
+                    || !(result.getText('UTF-8') =~ /All [1-9][0-9]* required tests passed/).find()) {
+                throw new GradleException("${taskName} did not produce a fresh positive GameTest result")
+            }
+        }
+    }
+}
+tasks.named('runExtendedCompatUiClient').configure {
+    long startedAt
+    doFirst { startedAt = System.currentTimeMillis() }
+    doLast {
+        File result = new File(uiDirectory, 'extended-compat-ui.json')
+        if (!result.isFile() || result.lastModified() < startedAt) {
+            throw new GradleException('Client did not produce a fresh extended compatibility UI report')
+        }
+        def report = new groovy.json.JsonSlurper().parse(result)
+        def catalog = new groovy.json.JsonSlurper().parse(file('config/machine-contracts.json'))
+        int expected = 2 * catalog.entries.count { entry ->
+            entry.requiredMods.any { it in ['malum', 'goety', 'astralsorcery'] }
+        }
+        if (report.status != 'PASS' || report.screens.size() != expected) {
+            throw new GradleException("Client did not validate all new machine screens at two scales; expected ${expected}: ${report.failure}")
+        }
+    }
+}

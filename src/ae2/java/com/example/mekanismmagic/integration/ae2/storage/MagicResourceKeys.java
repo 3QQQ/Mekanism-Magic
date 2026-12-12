@@ -4,6 +4,8 @@ import appeng.api.stacks.AEKey;
 import appeng.api.stacks.AEKeyType;
 import com.example.mekanismmagic.integration.ModCompatibility;
 import com.example.mekanismmagic.integration.common.resource.EssenceResources;
+import com.example.mekanismmagic.integration.common.resource.LumenResources;
+import com.example.mekanismmagic.integration.universal.UniversalMagicResources;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -35,6 +37,9 @@ public final class MagicResourceKeys {
     private static final AEKey OWN_SOURCE = new MagicResourceKey(SOURCE_ID);
 
     static {
+        register(UniversalMagicResources.COMMON,
+                Component.translatable("mekanism_magic.storage.common_magic"),
+                ResourceLocation.parse("minecraft:amethyst_shard"));
         String[] names = {"aureal", "souls", "blood", "experience"};
         String[] icons = {"aureal_bottle", "soul", "blood_test_tube",
                 "xpetrified_orb"};
@@ -45,6 +50,11 @@ public final class MagicResourceKeys {
                                     + names[channel]),
                     ResourceLocation.fromNamespaceAndPath(
                             "forbidden_arcanus", icons[channel]));
+        }
+        for (int channel = 0; channel < LumenResources.CHANNELS; channel++) {
+            register(LumenResources.IDS.get(channel),
+                    Component.translatable("mekanism_magic.storage.lumen." + LumenResources.NAMES.get(channel)),
+                    ResourceLocation.parse("astralsorcery:lumen_crystal"));
         }
     }
 
@@ -111,6 +121,10 @@ public final class MagicResourceKeys {
         return Set.copyOf(types);
     }
 
+    public static Set<ResourceLocation> auraIds() {
+        return ModCompatibility.naturesAuraLoaded() ? MagicAuraResources.ids() : Set.of();
+    }
+
     public static List<ResourceLocation> resources() {
         Set<ResourceLocation> values = new HashSet<>(EXTENSIONS.keySet());
         // This is a selector list, not the decoder's allowlist. Existing
@@ -118,8 +132,9 @@ public final class MagicResourceKeys {
         if (!ModCompatibility.forbiddenArcanusLoaded()) {
             values.removeAll(EssenceResources.IDS);
         }
+        if (!ModCompatibility.loaded(ModCompatibility.ASTRAL_SORCERY)) values.removeAll(LumenResources.IDS);
         if (ModCompatibility.arsNouveauLoaded()) values.add(SOURCE_ID);
-        if (ModCompatibility.naturesAuraLoaded()) values.addAll(MagicAuraResources.ids());
+        values.addAll(auraIds());
         return values.stream().sorted().toList();
     }
 

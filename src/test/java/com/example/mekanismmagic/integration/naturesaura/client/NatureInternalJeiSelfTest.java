@@ -1,11 +1,13 @@
 package com.example.mekanismmagic.integration.naturesaura.client;
 
+import com.example.mekanismmagic.integration.jei.MagicJeiCategory;
 import com.example.mekanismmagic.integration.naturesaura.AnimalSpawnerRecipeBridge.AnimalSpawnerRecipeView;
 import com.example.mekanismmagic.integration.naturesaura.OfferingRecipeBridge.OfferingRecipeView;
 import com.example.mekanismmagic.integration.naturesaura.TreeRitualRecipeBridge.TreeRitualRecipeView;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.drawable.IDrawableStatic;
 import mezz.jei.api.gui.ingredient.IRecipeSlotRichTooltipCallback;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -170,7 +172,7 @@ public final class NatureInternalJeiSelfTest {
             switch (method.getName()) {
                 case "setPosition" -> { x = (int) args[0]; y = (int) args[1]; }
                 case "setSlotName" -> name = (String) args[0];
-                case "setBackground" -> require(args[0] instanceof IDrawableStatic, "Missing themed slot drawable");
+                case "setBackground" -> checkSlotBackground(args);
                 case "addIngredient" -> {
                     require(args[0] == VanillaTypes.ITEM_STACK, "Unexpected ingredient type");
                     items.add(((ItemStack) args[1]).copy());
@@ -193,13 +195,51 @@ public final class NatureInternalJeiSelfTest {
         }
     }
 
+    private static void checkSlotBackground(Object[] args) {
+        require(args[0] instanceof IDrawable background
+                        && background.getWidth() == 18 && background.getHeight() == 18
+                        && (int) args[1] == -1 && (int) args[2] == -1,
+                "Missing 18px style-aware slot background or changed native border offset");
+        // Production deliberately supplies a lazy IDrawable, not a static texture:
+        // cached JEI layouts must follow style changes. Verify the real adapter and
+        // resolver boundary without drawing, booting Minecraft, or replacing it with a mock.
+        Class<?> adapter = args[0].getClass();
+        require(adapter.getEnclosingClass() == MagicJeiCategory.class,
+                "The fixture did not receive the real style-aware JEI background adapter");
+        boolean[] usesStyleResolver = {false};
+        String resource = "/" + adapter.getName().replace('.', '/') + ".class";
+        try (var input = adapter.getResourceAsStream(resource)) {
+            require(input != null, "Missing actual JEI background adapter bytecode");
+            new ClassReader(input).accept(new ClassVisitor(Opcodes.ASM9) {
+                @Override public MethodVisitor visitMethod(int access, String name, String descriptor, String signature, String[] exceptions) {
+                    if (!name.equals("draw")) return null;
+                    return new MethodVisitor(Opcodes.ASM9) {
+                        @Override public void visitMethodInsn(int opcode, String owner, String method, String descriptor, boolean isInterface) {
+                            if (owner.equals("com/example/mekanismmagic/client/gui/MagicGuiTextures")
+                                    && method.equals("forOwnGui")) usesStyleResolver[0] = true;
+                        }
+                    };
+                }
+            }, ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+        } catch (IOException failure) {
+            throw new AssertionError("Could not inspect the actual style-aware background adapter", failure);
+        }
+        require(usesStyleResolver[0], "Lazy JEI background no longer selects the actual current GUI style");
+    }
+
     private static IGuiHelper gui() {
-        IDrawableStatic drawable = proxy(IDrawableStatic.class, (object, method, args) -> {
-            if (method.getName().equals("getWidth") || method.getName().equals("getHeight")) return 18;
-            throw unexpected(method);
-        });
         return proxy(IGuiHelper.class, (object, method, args) -> switch (method.getName()) {
-            case "createDrawable", "createDrawableItemLike", "createBlankDrawable" -> drawable;
+            case "createDrawable" -> drawable((int) args[3], (int) args[4]);
+            case "createBlankDrawable" -> drawable((int) args[0], (int) args[1]);
+            case "createDrawableItemLike" -> drawable(16, 16);
+            default -> throw unexpected(method);
+        });
+    }
+
+    private static IDrawableStatic drawable(int width, int height) {
+        return proxy(IDrawableStatic.class, (object, method, args) -> switch (method.getName()) {
+            case "getWidth" -> width;
+            case "getHeight" -> height;
             default -> throw unexpected(method);
         });
     }

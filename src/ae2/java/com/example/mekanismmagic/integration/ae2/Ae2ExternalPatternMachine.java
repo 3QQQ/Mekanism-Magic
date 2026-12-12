@@ -5,9 +5,15 @@ import appeng.api.crafting.IPatternDetails;
 import appeng.api.implementations.blockentities.ICraftingMachine;
 import appeng.api.implementations.blockentities.PatternContainerGroup;
 import appeng.api.stacks.AEItemKey;
+import appeng.api.stacks.AEFluidKey;
+import appeng.api.stacks.AEKey;
+import com.example.mekanismmagic.integration.universal.UniversalMagicResourceBlockEntity;
+import com.example.mekanismmagic.integration.universal.UniversalOrderHost;
+import com.example.mekanismmagic.integration.universal.UniversalProcessRecipe;
 import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
 import com.example.mekanismmagic.MekanismMagic;
+import com.example.mekanismmagic.blockentity.NativeMagicMachineBlockEntity;
 import com.example.mekanismmagic.api.IMekanismMagicAutomation;
 import com.example.mekanismmagic.api.IMekanismMagicAutomation.PatternStack;
 import com.example.mekanismmagic.integration.arsnouveau.CatalystIdentifierSelectionHost;
@@ -17,10 +23,12 @@ import mekanism.api.inventory.IInventorySlot;
 import mekanism.common.tile.base.TileEntityMekanism;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
@@ -88,6 +96,19 @@ public final class Ae2ExternalPatternMachine implements ICraftingMachine {
             if (owned == null || !pattern.supportsPushInputsToExternalInventory()) return false;
             List<IInventorySlot> exposed = tile.getInventorySlots(face);
             if (exposed.isEmpty()) return false;
+            if (tile instanceof UniversalMagicResourceBlockEntity resource) {
+                var products = outputs(pattern);
+                if (products.size() != 1 || pattern.getOutputs().size() != 1) return false;
+                var actual = collectInputs(pattern, owned, inputAmounts(owned));
+                return actual != null && resource.admitContainerOrder(actual.items(), actual.fluids(), products.getFirst(), face);
+            }
+            if (tile instanceof UniversalOrderHost universal
+                    && universal.orderProfile() != com.example.mekanismmagic.integration.universal.UniversalMachineProfile.MATRIX) {
+                var admitted = admitUniversal(universal, pattern, owned);
+                if (admitted != null) return admitted;
+                owned = validateAndCopy(pattern, supplied);
+                if (owned == null) return false;
+            }
             List<PatternStack> outputs = outputs(pattern);
             if (outputs.isEmpty()) return false;
 
@@ -146,6 +167,128 @@ public final class Ae2ExternalPatternMachine implements ICraftingMachine {
         }
     }
 
+    private Boolean admitUniversal(UniversalOrderHost host, IPatternDetails pattern, KeyCounter[] offered) {
+        var original = inputAmounts(offered);
+        if (pattern instanceof Ae2IdentifierImbuementPattern imbuement) {
+            // Ars encodes receipt metadata on dispatch, while the CPU supplies real inventory keys.
+            // The universal order already pins the validated recipe ID, so it receives the clean item.
+            var id = imbuement.requiresCatalystIdentifier()
+                    ? com.example.mekanismmagic.integration.arsnouveau.ArsNouveauRecipeBridge.retainedImbuementId(imbuement.recipeId())
+                    : imbuement.recipeId();
+            var branch = UniversalProcessRecipe.DEFAULT_BRANCH;
+            if (!host.orderSelection().accepts(id, branch)) {
+                host.rejectOrder(id, "");
+                return false;
+            }
+            if (!imbuement.matchesCurrentRecipe(tile.getLevel()) || original.size() != 1 || !(original.keySet().iterator().next() instanceof AEItemKey item)
+                    || original.get(item) != 1) return false;
+            return host.admitOrder(id, branch, List.of(item.toStack(1)), List.of(), face);
+        }
+        if (pattern instanceof Ae2NatureAltarPattern altar) {
+            var id = altar.recipeId();
+            var branch = UniversalProcessRecipe.DEFAULT_BRANCH;
+            if (!host.orderSelection().accepts(id, branch)) {
+                host.rejectOrder(id, "");
+                return false;
+            }
+            var reagent = altar.collectInput(offered, tile.getLevel());
+            return !reagent.isEmpty() && host.admitOrder(id, branch, List.of(reagent), List.of(), face);
+        }
+        var actual = collectInputs(pattern, offered, original);
+        if (actual == null || !(tile.getLevel() instanceof ServerLevel server)) return false;
+        var items = actual.items();
+        var fluids = actual.fluids();
+        var declared = new LinkedHashMap<AEKey, Long>();
+        for (var output : pattern.getOutputs()) declared.merge(output.what(), output.amount(), Math::addExact);
+        // A fitted spirit qualifies its native job even when a different mod
+        // advertises the same item recipe with a different required setup.
+        var selection = host.orderSelection();
+        if (fluids.isEmpty() && declared.size() == 1) {
+            var branch = UniversalProcessRecipe.DEFAULT_BRANCH;
+            var spirit = com.example.mekanismmagic.integration.universal.UniversalRecipeCatalog
+                    .exactSpiritOrder(server, host, items)
+                    .filter(match -> declared.getOrDefault(AEItemKey.of(match.output()), 0L) == match.output().getCount())
+                    .filter(match -> selection.accepts(match.id(), branch));
+            if (spirit.isPresent()) return host.admitOrder(spirit.get().id(), branch, items, fluids, face);
+        }
+        var candidates = UniversalProcessRecipe.all(server).stream()
+                .filter(entry -> entry.value().profile() == host.orderProfile())
+                .filter(entry -> {
+                    var recipe = entry.value();
+                    if (recipe.patternRequiresRecipeLock() && (!selection.locked() || !selection.accepts(entry.id(), recipe.branch()))) return false;
+                    var result = recipe.result();
+                    if (!result.isEmpty() && !recipe.supportsComponentPattern() && !declared.containsKey(AEItemKey.of(result))) return false;
+                    if (recipe.supportsComponentPattern() && !recipe.patternUsesInstalledMedia() && declared.keySet().stream()
+                            .noneMatch(key -> key instanceof AEItemKey item && item.getItem() == result.getItem())) return false;
+                    var produced = recipe.exactPatternItems(server, items, fluids,
+                            tile instanceof NativeMagicMachineBlockEntity machine ? machine : null).orElse(null);
+                    if (produced == null) return false;
+                    var products = new LinkedHashMap<AEKey, Long>();
+                    for (var item : produced) products.merge(AEItemKey.of(item), (long) item.getCount(), Math::addExact);
+                    if (!recipe.fluidResult().isEmpty()) products.put(AEFluidKey.of(recipe.fluidResult()), (long) recipe.fluidResult().getAmount());
+                    return products.equals(declared);
+                }).toList();
+        // Two native definitions can intentionally share the same exact items and output.
+        if (fluids.isEmpty() && tile instanceof com.example.mekanismmagic.integration.universal.UniversalMagicMachineBlockEntity machine
+                && candidates.stream().noneMatch(entry -> selection.accepts(entry.id(), entry.value().branch()))) {
+            var admitted = machine.admitExactOccultismOrder(items, outputs(pattern), face);
+            if (admitted != null) return admitted;
+        }
+        var selected = candidates.size() == 1 ? candidates.getFirst() : selection.locked()
+                ? candidates.stream().filter(entry -> selection.accepts(entry.id(), entry.value().branch())).findFirst().orElse(null)
+                : null;
+        if (selected != null) {
+            if (!host.orderSelection().accepts(selected.id(), selected.value().branch())) {
+                host.rejectOrder(selected.id(), "");
+                return false;
+            }
+            return host.admitOrder(selected.id(), selected.value().branch(), items, fluids, face);
+        }
+        if (fluids.isEmpty() && declared.size() == 1) {
+            var branch = UniversalProcessRecipe.DEFAULT_BRANCH;
+            var dynamic = com.example.mekanismmagic.integration.universal.UniversalRecipeCatalog
+                    .exactDynamicOrders(server, host, items, null).stream()
+                    .filter(match -> declared.getOrDefault(AEItemKey.of(match.output()), 0L) == match.output().getCount())
+                    .filter(match -> selection.accepts(match.id(), branch)).toList();
+            if (dynamic.size() == 1) return host.admitOrder(dynamic.getFirst().id(), branch, items, fluids, face);
+            if (!dynamic.isEmpty()) return false;
+        }
+        if (fluids.isEmpty() && declared.keySet().stream().anyMatch(key -> key instanceof AEItemKey item
+                && com.example.mekanismmagic.integration.universal.UniversalRecipeCatalog
+                        .matchesContextOrderShape(server, host, items, item.toStack(1)))) return false;
+        if (host.orderSelection().locked()) {
+            host.rejectOrder(null, pattern.getPrimaryOutput().what().getDisplayName().getString());
+            return false;
+        }
+        if (com.example.mekanismmagic.integration.universal.UniversalRecipeCatalog.matchesDynamicInputs(
+                tile.getLevel(), host.orderProfile(), items)) return false;
+        return candidates.isEmpty() && fluids.isEmpty() ? null : false;
+    }
+
+    private record OrderInputs(List<ItemStack> items, List<FluidStack> fluids) { }
+
+    private static Map<AEKey, Long> inputAmounts(KeyCounter[] offered) {
+        var amounts = new LinkedHashMap<AEKey, Long>();
+        for (var counter : offered) for (var entry : counter) amounts.merge(entry.getKey(), entry.getLongValue(), Math::addExact);
+        return amounts;
+    }
+
+    private static OrderInputs collectInputs(IPatternDetails pattern, KeyCounter[] offered, Map<AEKey, Long> original) {
+        var supplied = new LinkedHashMap<AEKey, Long>();
+        pattern.pushInputsToExternalInventory(offered, (key, amount) -> supplied.merge(key, amount, Math::addExact));
+        if (!supplied.equals(original)) return null;
+        var items = new ArrayList<ItemStack>();
+        var fluids = new ArrayList<FluidStack>();
+        for (var entry : supplied.entrySet()) {
+            if (entry.getValue() <= 0 || entry.getValue() > Integer.MAX_VALUE) return null;
+            int count = entry.getValue().intValue();
+            if (entry.getKey() instanceof AEItemKey item) items.add(item.toStack(count));
+            else if (entry.getKey() instanceof AEFluidKey fluid) fluids.add(fluid.toStack(count));
+            else return null;
+        }
+        return new OrderInputs(items, fluids);
+    }
+
     private KeyCounter[] validateAndCopy(IPatternDetails pattern, KeyCounter[] supplied) {
         IPatternDetails.IInput[] declared = pattern.getInputs();
         if (declared == null || declared.length == 0 || declared.length != supplied.length) return null;
@@ -154,7 +297,10 @@ public final class Ae2ExternalPatternMachine implements ICraftingMachine {
             KeyCounter counter = supplied[index];
             if (counter == null || counter.size() != 1 || declared[index] == null) return null;
             var entry = counter.iterator().next();
-            if (!(entry.getKey() instanceof AEItemKey item) || entry.getLongValue() <= 0
+            AEKey item = entry.getKey();
+            boolean acceptsFluids = tile instanceof UniversalOrderHost || tile instanceof UniversalMagicResourceBlockEntity;
+            if (!(item instanceof AEItemKey) && (!acceptsFluids || !(item instanceof AEFluidKey))
+                    || entry.getLongValue() <= 0
                     || entry.getLongValue() > Integer.MAX_VALUE
                     || !declared[index].isValid(item, tile.getLevel())) return null;
             boolean exact = false;

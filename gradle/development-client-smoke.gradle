@@ -1,0 +1,116 @@
+import java.time.Duration
+import java.util.HexFormat
+import java.security.MessageDigest
+
+def smokeDirectory = file(project.findProperty('mekanism_magic.development_smoke_directory') ?: 'build/development-client-smoke')
+def modelAcceptance = (project.findProperty('mekanism_magic.development_model_acceptance') ?: 'false').toString().toBoolean()
+def heldDirectory = file('build/development-held-machine-smoke')
+
+// Opt-in hidden title-screen startup proof. Normal client runs never load this source set.
+sourceSets {
+    developmentClientSmoke {
+        java.srcDir 'src/developmentClientSmoke/java'
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath = output + sourceSets.main.runtimeClasspath + configurations.developmentClientSmokeRuntimeClasspath
+    }
+}
+
+// Third-party mod JARs must be on the source set's actual runtime classpath.
+// RunModel.additionalRuntimeClasspath treats them as legacy libraries, which
+// are not discovered as mods by this NeoForge development launch.
+configurations.developmentClientSmokeRuntimeOnly.extendsFrom(configurations.fullDevelopmentRuntime)
+
+neoForge {
+    mods {
+        "${mod_id}_development_startup_smoke" {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.developmentClientSmoke)
+        }
+    }
+    runs {
+        developmentClientSmokeClient {
+            client()
+            logLevel = org.slf4j.event.Level.INFO
+            sourceSet = sourceSets.developmentClientSmoke
+            loadedMods = [mods."${mod_id}_development_startup_smoke"]
+            gameDirectory = smokeDirectory
+            systemProperty 'mekanism_magic.development_startup', 'true'
+            systemProperty 'mekanism_magic.development_startup_manifest', file('build/development-client-runtime.json').absolutePath
+            systemProperty 'mekanism_magic.development_startup_version', mod_version.toString()
+            if (modelAcceptance) {
+                systemProperty 'mekanism_magic.development_model_acceptance', 'true'
+                systemProperty 'mekanism_magic.development_model_manifest',
+                        file(project.findProperty('mekanism_magic.development_model_manifest')
+                                ?: 'build/extended-installed-models/validation.json').absolutePath
+            }
+            jvmArgument "-Xmx${project.findProperty('mekanism_magic.development_heap') ?: '6G'}"
+            programArguments.addAll '--width', '1280', '--height', '900'
+        }
+        developmentHeldMachineClient {
+            client()
+            logLevel = org.slf4j.event.Level.INFO
+            sourceSet = sourceSets.developmentClientSmoke
+            loadedMods = [mods."${mod_id}_development_startup_smoke"]
+            gameDirectory = heldDirectory
+            systemProperty 'mekanism_magic.development_held_machine', 'true'
+            systemProperty 'mekanism_magic.development_held_machine_project', projectDir.absolutePath
+            systemProperty 'mekanism_magic.development_held_machine_directory', heldDirectory.absolutePath
+            systemProperty 'mekanism_magic.development_startup_manifest', file('build/development-client-runtime.json').absolutePath
+            jvmArgument "-Xmx${project.findProperty('mekanism_magic.development_heap') ?: '6G'}"
+            programArguments.addAll '--width', '1280', '--height', '900'
+        }
+    }
+}
+
+tasks.named('runDevelopmentHeldMachineClient').configure {
+    dependsOn tasks.named('verifyDevelopmentClientRuntime')
+    timeout = Duration.ofMinutes(11)
+    long startedAt
+    doFirst { startedAt = System.currentTimeMillis() }
+    doLast {
+        File result = new File(heldDirectory, 'development-held-machine.json')
+        if (!result.isFile() || result.lastModified() < startedAt) throw new GradleException('Missing fresh held-machine world receipt')
+        def report = new groovy.json.JsonSlurper().parse(result)
+        if (report.status != 'PASS' || report.machineCount != 35 || report.heldMachines?.size() != 35
+                || report.altarCases?.size() != 4 || !report.worldOpened || !report.realLocalPlayer
+                || !report.allManifestModsLoaded || !report.autoStop
+                || report.usesFakePlayer || report.usesGuiItemRendering
+                || report.creativeTab?.status != 'PASS' || !report.creativeTab?.rebuilt
+                || report.creativeTab?.count != report.creativeTab?.expectedIds?.size()
+                || report.creativeTab?.actualIds != report.creativeTab?.expectedIds
+                || report.creativeTab?.groupOrder != report.creativeTab?.expectedGroupOrder
+                || report.altarCases.any { it.status != 'PASS' }) {
+            throw new GradleException("Held-machine world regression failed: ${report.failure}")
+        }
+        String digest = HexFormat.of().formatHex(MessageDigest.getInstance('SHA-256').digest(file('build/development-client-runtime.json').bytes))
+        if (report.manifestSha256 != digest) throw new GradleException('Held regression used a different full-runtime manifest')
+    }
+}
+
+tasks.named('runDevelopmentClientSmokeClient').configure {
+    dependsOn tasks.named('verifyDevelopmentClientRuntime')
+    timeout = Duration.ofMinutes(8)
+    long startedAt
+    doFirst { startedAt = System.currentTimeMillis() }
+    doLast {
+        File reportFile = new File(smokeDirectory, 'development-startup.json')
+        if (!reportFile.isFile() || reportFile.lastModified() < startedAt) {
+            throw new GradleException('Development client did not produce a fresh startup receipt')
+        }
+        def report = new groovy.json.JsonSlurper().parse(reportFile)
+        if (report.status != 'PASS' || !report.mainMenuReached || !report.allPrimaryModsLoaded
+                || !report.allCompatibilityMachinesRegistered || report.compatibilityMachineCount != 35
+                || report.worldOpened || !report.autoStop
+                || !['malum', 'goety', 'astralsorcery'].every { report.newCompatibilityModsLoaded[it] == true }) {
+            throw new GradleException("Full development client did not reach the title screen with every target mod: ${report.failure}")
+        }
+        byte[] manifest = file('build/development-client-runtime.json').bytes
+        String digest = HexFormat.of().formatHex(MessageDigest.getInstance('SHA-256').digest(manifest))
+        if (report.manifestSha256 != digest) {
+            throw new GradleException('Startup receipt does not match the currently verified full-runtime manifest')
+        }
+        if (modelAcceptance && report.modelAcceptance?.status != 'PASS') {
+            throw new GradleException('Client did not validate the installed native machine models')
+        }
+    }
+}

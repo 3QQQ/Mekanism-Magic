@@ -17,6 +17,15 @@ public final class NaturesAuraRecipeViewerTypes {
             Component.translatable("jei.mekanism_magic.aura_fuel"), NaturesAuraRegistries.AURA_FUEL_GENERATOR_BLOCK,
             com.example.mekanismmagic.integration.naturesaura.NatureAuraFuelCatalog.Fuel.class,
             false, 166, 82, NaturesAuraRegistries.AURA_FUEL_GENERATOR_BLOCK);
+    // JEI can build its category keys before Mekanism's block-backed viewer types are initialized.
+    static final String UNIVERSAL_AURA_FUEL_PATH = "universal_aura_fuel";
+    public static final ResourceLocation UNIVERSAL_AURA_FUEL_ID = ResourceLocation.fromNamespaceAndPath(MekanismMagic.MOD_ID, UNIVERSAL_AURA_FUEL_PATH);
+    public static final IRecipeViewerRecipeType<com.example.mekanismmagic.integration.naturesaura.NatureAuraFuelCatalog.Fuel>
+            UNIVERSAL_AURA_FUEL = new MagicRecipeViewerType<>(UNIVERSAL_AURA_FUEL_ID,
+            Component.translatable("jei.mekanism_magic.universal_aura_fuel"),
+            com.example.mekanismmagic.integration.universal.UniversalProductionRegistries.RESOURCE_BLOCK,
+            com.example.mekanismmagic.integration.naturesaura.NatureAuraFuelCatalog.Fuel.class,
+            false, 166, 82, com.example.mekanismmagic.integration.universal.UniversalProductionRegistries.RESOURCE_BLOCK);
     public static final IRecipeViewerRecipeType<com.example.mekanismmagic.integration.naturesaura.TreeRitualRecipeBridge.TreeRitualRecipeView>
             TREE_RITUAL = new MagicRecipeViewerType<>(ResourceLocation.fromNamespaceAndPath(MekanismMagic.MOD_ID, "tree_ritual"),
             Component.translatable("jei.mekanism_magic.tree_ritual"), NaturesAuraRegistries.TREE_RITUAL_PROCESSOR_BLOCK,

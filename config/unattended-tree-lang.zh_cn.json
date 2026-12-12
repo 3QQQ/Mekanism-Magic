@@ -1,0 +1,11 @@
+{
+  "gui.mekanism_magic.astral_advanced.stop": "停止后续批次",
+  "gui.mekanism_magic.astral_advanced.stop_description": "停止新批次；已支付的当前操作和结算仍可完成。",
+  "gui.mekanism_magic.astral_advanced.mode": "切换加工方式",
+  "gui.mekanism_magic.astral_advanced.mode_description": "空闲时切换机内加工和世界处理；培育中的树苗和已付结算必须先完成。",
+  "gui.mekanism_magic.astral_advanced.mode.internal": "机内",
+  "gui.mekanism_magic.astral_advanced.mode.world": "世界",
+  "gui.mekanism_magic.astral_advanced.nursery_seed": "机内培育：实际消耗普通树苗，暗色橡树消耗四株。采用树苗对应的原版树干与树叶生成；特殊树种请使用世界模式。",
+  "gui.mekanism_magic.astral_advanced.nursery_fertilizer": "可选骨粉：生长阶段每秒消耗一份，保留原版成功概率以加速培育。无骨粉也能用电力慢速培育。",
+  "gui.mekanism_magic.astral_advanced.internal_block_input": "机内加工每批消耗一个真实普通方块；特殊组件、方块实体或无法等价表达的世界谓词不在机内处理。"
+}

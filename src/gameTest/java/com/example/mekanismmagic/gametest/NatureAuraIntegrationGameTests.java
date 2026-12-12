@@ -10,6 +10,9 @@ import com.beipuo.mekenergistics.config.MekEnergisticsConfig;
 import com.beipuo.mekenergistics.upgrade.MeUpgradeRecipeMachineAdapter;
 import com.example.mekanismmagic.MekanismMagic;
 import com.example.mekanismmagic.api.IMekanismMagicAutomation;
+import com.example.mekanismmagic.container.MachineFrameLayout;
+import com.example.mekanismmagic.container.MachinePanelLayout;
+import com.example.mekanismmagic.container.RetainedSlotProfiles;
 import com.example.mekanismmagic.integration.ae2.Ae2NatureAltarPattern;
 import com.example.mekanismmagic.integration.arsnouveau.CatalystLibraryLayout;
 import com.example.mekanismmagic.integration.arsnouveau.CatalystLibraryWindowSlot;
@@ -40,6 +43,7 @@ import mekanism.common.tile.base.TileEntityMekanism;
 import mekanism.common.recipe.lookup.monitor.RecipeCacheLookupMonitor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -80,11 +84,7 @@ public final class NatureAuraIntegrationGameTests {
         var processor = require(helper, PROCESSOR_POS,
                 NatureAltarProcessorBlockEntity.class);
         verifyCompactMenuLayout(helper, new NatureAltarProcessorContainer(83,
-                        player.getInventory(), processor), player, 176,
-                NatureAuraScreenLayout.COMPACT_HEIGHT, 8,
-                NatureAuraScreenLayout.COMPACT_INVENTORY_Y,
-                NatureAuraScreenLayout.COMPACT_LABEL_Y,
-                NatureAuraScreenLayout.COMPACT_WARNING_Y, 1,
+                        player.getInventory(), processor), player, 176, 8,
                 new int[][]{{28, 53}, {46, 35}, {116, 35},
                         {64, 53}, {82, 53}});
 
@@ -93,10 +93,7 @@ public final class NatureAuraIntegrationGameTests {
         var field = require(helper, PROCESSOR_POS,
                 AuraFieldInterfaceBlockEntity.class);
         verifyCompactMenuLayout(helper, new AuraFieldInterfaceContainer(84,
-                        player.getInventory(), field), player, 176,
-                NatureAuraScreenLayout.COMPACT_HEIGHT, 8,
-                NatureAuraScreenLayout.COMPACT_INVENTORY_Y,
-                NatureAuraScreenLayout.COMPACT_LABEL_Y, 56, 1,
+                        player.getInventory(), field), player, 176, 8,
                 new int[][]{{28, 35}});
 
         helper.setBlock(PROCESSOR_POS,
@@ -104,19 +101,15 @@ public final class NatureAuraIntegrationGameTests {
         var animal = require(helper, PROCESSOR_POS,
                 AnimalSpawnerProcessorBlockEntity.class);
         verifyCompactMenuLayout(helper, new AnimalSpawnerProcessorContainer(85,
-                        player.getInventory(), animal), player, 176,
-                NatureAuraScreenLayout.ANIMAL_HEIGHT, 8,
-                NatureAuraScreenLayout.ANIMAL_INVENTORY_Y,
-                NatureAuraScreenLayout.ANIMAL_LABEL_Y,
-                NatureAuraScreenLayout.ANIMAL_WARNING_Y, 2,
+                        player.getInventory(), animal), player, 176, 8,
                 new int[][]{{20, 62}, {38, 26}, {56, 26}, {74, 26},
                         {38, 44}, {56, 44}, {74, 44}, {134, 44}});
-        helper.assertTrue(NatureAuraScreenLayout.COMPACT_HEIGHT == 180
-                        && NatureAuraScreenLayout.COMPACT_INVENTORY_Y == 99
-                        && NatureAuraScreenLayout.ANIMAL_HEIGHT == 194
-                        && NatureAuraScreenLayout.ANIMAL_INVENTORY_Y == 113
-                        && NatureAuraScreenLayout.TREE_HEIGHT == 186
-                        && NatureAuraScreenLayout.TREE_INVENTORY_Y == 105,
+        helper.assertTrue(NatureAuraScreenLayout.COMPACT_HEIGHT == 176
+                        && NatureAuraScreenLayout.COMPACT_INVENTORY_Y == 95
+                        && NatureAuraScreenLayout.ANIMAL_HEIGHT == 185
+                        && NatureAuraScreenLayout.ANIMAL_INVENTORY_Y == 104
+                        && NatureAuraScreenLayout.TREE_HEIGHT == 176
+                        && NatureAuraScreenLayout.TREE_INVENTORY_Y == 95,
                 "Nature menus no longer use the compact work-area spacing");
         helper.succeed();
     }
@@ -125,10 +118,12 @@ public final class NatureAuraIntegrationGameTests {
     public static void verifyCompactMenuLayout(GameTestHelper helper,
                                                MekanismTileContainer<?> menu,
                                                Player player, int width,
-                                               int height, int inventoryX,
-                                               int inventoryY, int labelY,
-                                               int warningY, int warningLines,
-                                               int[][] machineCoordinates) {
+                                               int inventoryX, int[][] machineCoordinates) {
+        var tile = menu.getTileEntity();
+        var machineId = BuiltInRegistries.BLOCK.getKey(tile.getBlockState().getBlock()).getPath();
+        int height = MachinePanelLayout.height(machineId);
+        int inventoryY = MachinePanelLayout.inventoryY(height);
+        int labelY = MachinePanelLayout.labelY(machineId);
         var main = menu.getMainInventorySlots();
         var hotbar = menu.getHotBarSlots();
         var allMachine = menu.getInventoryContainerSlots();
@@ -243,11 +238,8 @@ public final class NatureAuraIntegrationGameTests {
                     "Compacting moved a machine slot from "
                             + coordinate[0] + "," + coordinate[1]);
         }
-        helper.assertTrue(labelY == inventoryY - 10
-                        && warningY + warningLines * 9 <= labelY
-                        && 16 + 52 <= labelY - 2
-                        && inventoryY + 75 <= height - 6,
-                "Aura warnings, resource bars or hotbar exceed their compact regions");
+        helper.assertTrue(inventoryY + 75 <= height - 6,
+                "Hotbar exceeds the compact frame: " + machineId);
         for (int index = 0; index < visibleSlots.size(); index++) {
             var slot = visibleSlots.get(index);
             helper.assertTrue(slot.x - 1 >= 4 && slot.x + 17 <= width - 4
@@ -260,9 +252,17 @@ public final class NatureAuraIntegrationGameTests {
                         "Compact slot borders overlap: " + index + "/" + other);
             }
         }
-        for (var slot : machine) {
-            helper.assertTrue(slot.y + 17 <= warningY,
-                    "Aura status text overlaps a machine slot");
+        var retained = RetainedSlotProfiles.entries(tile);
+        for (var info : MachinePanelLayout.information(machineId, width)) {
+            helper.assertTrue(info.x() >= 0 && info.right() <= width && info.y() >= 16
+                            && info.bottom() <= labelY - MachineFrameLayout.WORK_INVENTORY_GAP,
+                    "Aura information exceeds the work area: " + machineId + " " + info);
+            for (var slot : machine) {
+                if (retained.stream().anyMatch(entry -> entry.inventory() == slot.getInventorySlot())) continue;
+                var border = new MachinePanelLayout.Box(slot.x - 1, slot.y - 1, 18, 18);
+                helper.assertTrue(!info.overlaps(border),
+                        "Aura information overlaps a visible work slot: " + machineId + " " + slot.index);
+            }
         }
 
         player.containerMenu = menu;

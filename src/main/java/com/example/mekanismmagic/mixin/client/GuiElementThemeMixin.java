@@ -20,7 +20,7 @@ abstract class GuiElementThemeMixin {
 
     public int headingTextColor() {
         return MagicGuiTextures.isThemeActive()
-                ? MagicGuiTheme.textPrimary()
+                ? MagicGuiTheme.headingText()
                 : SpecialColors.TEXT_HEADING.argb();
     }
 
@@ -50,7 +50,7 @@ abstract class GuiElementThemeMixin {
 
     @Inject(method = "displayButtonTextShadow", at = @At("HEAD"), cancellable = true)
     private void mekanismMagic$flatButtonLabel(CallbackInfoReturnable<Boolean> callback) {
-        if (MagicGuiTextures.isThemeActive()) callback.setReturnValue(false);
+        if (MagicGuiTextures.isThemeActive()) callback.setReturnValue(MagicGuiTheme.buttonTextShadow());
     }
 
     /** Keeps labels readable on the ice-blue hover surface. */

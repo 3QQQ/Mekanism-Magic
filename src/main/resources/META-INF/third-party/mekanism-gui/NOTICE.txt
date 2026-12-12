@@ -1,0 +1,18 @@
+Original Mekanism GUI textures
+
+The original GUI textures in assets/mekanism_magic/gui_style/mekanism/ are
+copied byte-for-byte from Mekanism-1.21.1-10.7.19.85.jar. They are isolated in
+Mekanism Magic's namespace so selecting this style does not change Mekanism or
+other mods, and other packs' global textures do not accidentally recolor it.
+
+No image is recolored or reconstructed. In particular button.png retains its
+original disabled, dark-gray normal and green hover strips. The rejected
+brightened native-look resource-pack candidate is not used as an input.
+
+Mekanism declares the MIT license in the source JAR's mod metadata. Its authors
+and credits are preserved in Mekanism-METADATA.toml. LICENSE.txt is copied from
+the verified upstream 1.21.x license notice:
+https://github.com/mekanism/Mekanism/blob/1.21.x/LICENSE
+
+The source JAR SHA-256, each original entry and texture hash are recorded in
+assets/mekanism_magic/gui_style/mekanism/provenance.json.

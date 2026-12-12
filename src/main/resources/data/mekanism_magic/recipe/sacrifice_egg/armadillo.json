@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "type": "mekanism_magic:universal_process",
+  "profile": "ritual",
+  "items": [
+    {
+      "ingredient": {
+        "item": "mekanism_magic:ritual_substrate"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:armadillo_scute"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:spider_eye"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "minecraft:armadillo_spawn_egg",
+    "count": 1
+  },
+  "ticks": 80,
+  "magic": 200
+}

@@ -1,10 +1,10 @@
 package com.example.mekanismmagic.container;
 
 import com.example.mekanismmagic.MekanismMagic;
+import com.example.mekanismmagic.blockentity.NativeMagicMachineBlockEntity;
 import com.example.mekanismmagic.integration.forbiddenarcanus.EssenceCondenserBlockEntity;
 import com.example.mekanismmagic.integration.forbiddenarcanus.HephaestusForgeProcessorBlockEntity;
 import com.example.mekanismmagic.integration.naturesaura.TreeRitualProcessorBlockEntity;
-import com.example.mekanismmagic.integration.arsnouveau.DrygmySimulatorBlockEntity;
 import com.example.mekanismmagic.integration.arsnouveau.CatalystLibraryWindowSlot;
 import mekanism.common.inventory.container.slot.InventoryContainerSlot;
 import mekanism.common.inventory.slot.FactoryInputInventorySlot;
@@ -78,7 +78,8 @@ public final class MachinePanelGameTests {
                         "Wide native hotbar coordinate/backing drifted: "
                                 + path + " slot=" + index);
             }
-            if (tile instanceof DrygmySimulatorBlockEntity drygmy) {
+            if (path.equals("drygmy_simulator")) {
+                var drygmy = (NativeMagicMachineBlockEntity) tile;
                 for (int role = 0; role < 37; role++) {
                     var inventory = role == 36 ? drygmy.getNativeEnergySlot() : drygmy.getLogicalSlot(role);
                     var matches = menu.getInventoryContainerSlots().stream()

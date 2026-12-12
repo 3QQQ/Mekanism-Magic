@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "astralsorcery"
+    }
+  ],
+  "type": "astralsorcery:lightwell",
+  "catalyst_color": -1,
+  "generated_fluid": "minecraft:water",
+  "input": {
+    "item": "minecraft:obsidian"
+  },
+  "production_multiplier": 2.0,
+  "shatter_multiplier": 10000.0
+}

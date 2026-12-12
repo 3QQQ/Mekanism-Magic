@@ -1,0 +1,25 @@
+{
+  "type": "mekanism_magic:universal_process",
+  "profile": "assembly",
+  "items": [
+    {
+      "ingredient": {
+        "item": "minecraft:structure_void"
+      },
+      "count": 1
+    }
+  ],
+  "media": [
+    {
+      "ingredient": {
+        "item": "minecraft:wither_rose"
+      },
+      "count": 36
+    }
+  ],
+  "result": {
+    "id": "minecraft:gold_ingot"
+  },
+  "ticks": 60,
+  "magic": 50
+}

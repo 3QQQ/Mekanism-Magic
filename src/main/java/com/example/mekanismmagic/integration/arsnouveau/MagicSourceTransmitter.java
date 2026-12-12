@@ -94,6 +94,11 @@ public final class MagicSourceTransmitter extends BufferedTransmitter<
 
     @Override
     protected void pullFromAcceptors() {
+        // A same-tick unload and revive can retain the existing network and
+        // bypass its normal add-transmitter callback.
+        if (buffer.getSource() > 0 && hasTransmitterNetwork() && isValid() && !isUpgrading()) {
+            getTransmitterNetwork().absorbSourceShare(this);
+        }
         if (!hasPullSide || getAvailablePull() <= 0) {
             return;
         }
@@ -226,12 +231,13 @@ public final class MagicSourceTransmitter extends BufferedTransmitter<
     public void takeShare() {
         // Chunk accessibility and actual unloading can both request a share
         // before the old topology is invalidated. Never claim it twice.
-        if (buffer.getSource() == 0 && hasTransmitterNetwork() && saveShare > 0) {
+        if (buffer.getSource() == 0 && hasTransmitterNetwork()) {
             MagicSourceNetwork network = getTransmitterNetwork();
-            int taken = network.getBuffer().extractSource(
-                    saveShare, false);
-            buffer.setSource(Math.min(
-                    taken, buffer.getSourceCapacity()));
+            network.refreshSourceSaveShares();
+            if (saveShare > 0) {
+                buffer.setSource(network.takeAssignedSourceShare(saveShare));
+                setSaveShare(0);
+            }
         }
         extension.takeShare();
     }
@@ -351,7 +357,9 @@ public final class MagicSourceTransmitter extends BufferedTransmitter<
         if (buffer.getSource() > 0 || !hasTransmitterNetwork()) {
             saveShare = buffer.getSource();
         } else {
-            getTransmitterNetwork().validateSaveShares(this);
+            MagicSourceNetwork network = getTransmitterNetwork();
+            network.validateSaveShares(this);
+            network.refreshSourceSaveShares();
         }
         tag.remove("magic_source_buffer");
         tag.putInt("magic_source_save_share", saveShare);

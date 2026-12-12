@@ -64,10 +64,10 @@ jobs:
             exit 1
           fi
           # Four-part versions are local development revisions, not releases.
-          # Stable releases may use the project's three-part fix suffix (for example 1.0.7fix).
-          if [[ "$RELEASE_TAG" == *-neoforge-1.21.1 && ! "$mod_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(fix)?$ ]]; then
+          # Preserve the published 1.x hotfixes as well as the 2.0 milestone.
+          if [[ "$RELEASE_TAG" == *-neoforge-1.21.1 && ! "$mod_version" =~ ^([0-9]+\.[0-9]+\.[0-9]+|1\.0\.[567]fix|2\.0)$ ]]; then
             echo "Cannot publish development version: $mod_version" >&2
-            echo "Use a three-part release number, optionally followed by fix; remove development revisions." >&2
+            echo "Advance the release version and remove its development revision first." >&2
             exit 1
           fi
           echo "mod_version=$mod_version" >> "$GITHUB_OUTPUT"
@@ -77,7 +77,26 @@ jobs:
           else
             echo "expected_jar=mekanism_magic-${mod_version}-neoforge-1.21.1.jar" \
               >> "$GITHUB_OUTPUT"
+            if [[ "$mod_version" == 2.* ]]; then
+              {
+                echo 'magic2_dependencies<<END_MODS'
+                echo 'malum(optional)'
+                echo 'goety(optional)'
+                echo 'astral-sorcery(optional)'
+                echo 'END_MODS'
+              } >> "$GITHUB_OUTPUT"
+            fi
           fi
+
+      - name: Load the 2.x release checks and machine contracts
+        if: steps.target.outputs.loader == 'neoforge' && startsWith(steps.target.outputs.mod_version, '2.')
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.release_tag }}
+          persist-credentials: false
+          sparse-checkout: |
+            config
+            tools
 
       # Publish the exact artifact that was reviewed and attached to GitHub.
       # Rebuilding here previously produced a smaller NeoForge jar with the
@@ -228,21 +247,21 @@ jobs:
               "ae2_compat.mixins.json"
               "mekenergistics_compat.mixins.json"
             )
+            if [[ "$EXPECTED_MOD_VERSION" == 1.0.7fix ]]; then
+              required+=(
+                "com/example/mekanismmagic/integration/IntegrationAbiVerifier.class"
+                "META-INF/mekanism_magic/compatibility-abi.json"
+              )
+            fi
             for entry in "${required[@]}"; do
               if ! grep -Fxq "$entry" build/release-entries.txt; then
                 echo "Release jar is missing required integration: $entry" >&2
                 exit 1
               fi
             done
-            if [[ "$EXPECTED_MOD_VERSION" == "1.0.7fix" ]]; then
-              for entry in \
-                "com/example/mekanismmagic/integration/IntegrationAbiVerifier.class" \
-                "META-INF/mekanism_magic/compatibility-abi.json"; do
-                if ! grep -Fxq "$entry" build/release-entries.txt; then
-                  echo "Compatibility hotfix asset is missing required validation data: $entry" >&2
-                  exit 1
-                fi
-              done
+            if [[ "$EXPECTED_MOD_VERSION" == 2.* ]]; then
+              python3 tools/verify_2x_release.py --jar "$jar" --notes build/release-changelog.md \
+                --tag "v${EXPECTED_MOD_VERSION}-neoforge-1.21.1"
             fi
           fi
 
@@ -280,6 +299,7 @@ jobs:
             pipez(optional)
             jade(optional)
             applied-flux(optional)
+            ${{ steps.target.outputs.magic2_dependencies }}
 
   update-changelog:
     name: Update existing CurseForge changelog

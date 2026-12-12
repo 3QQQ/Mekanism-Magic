@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AQA",
+    "VNV",
+    "AEA"
+  ],
+  "key": {
+    "A": {
+      "item": "mekanism_magic:mohist_axis"
+    },
+    "Q": {
+      "item": "ae2:quantum_link"
+    },
+    "V": {
+      "item": "mekanism_magic:mohist_arc"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    },
+    "E": {
+      "item": "ae2:engineering_processor"
+    }
+  },
+  "result": {
+    "id": "mekanism_magic:mohist_core",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ]
+}

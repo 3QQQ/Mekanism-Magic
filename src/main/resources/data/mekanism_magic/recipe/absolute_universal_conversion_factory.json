@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ACA",
+    "IMI",
+    "ASA"
+  ],
+  "key": {
+    "A": {
+      "tag": "mekanism_extras:alloys/radiance"
+    },
+    "C": {
+      "tag": "c:circuits/absolute"
+    },
+    "I": {
+      "tag": "c:gems/emerald"
+    },
+    "M": {
+      "item": "minecraft:amethyst_block"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    }
+  },
+  "result": {
+    "id": "mekanism_magic:absolute_universal_conversion_factory",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "mekanism_magic:universal_magic_enabled",
+      "profile": "conversion_factory_extras"
+    }
+  ]
+}

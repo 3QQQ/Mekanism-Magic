@@ -1,0 +1,8 @@
+{
+  "gui.mekanism_magic.pulverization.toggle_details": "启停机器。机内加工采用原生法术默认魂耗、施法时间及冷却，不依赖主人在线或所处维度，也不借用人物装备与属性。世界模式仍须真实、在线、同维度且有权限的操作者。",
+  "gui.mekanism_magic.pulverization.mode_details": "仅空闲时可切换。机内加工消耗真实普通方块原料，以机器独立参数无人值守；世界模式处理前方方块并保留玩家权限。旧机器保留世界模式。",
+  "gui.mekanism_magic.pulverization.internal_input": "机内投料：每次消耗一个普通方块，按原生法术默认参数加工。独立灵魂图腾支持离线供魂；绑定传输物品仍要求源主人在线、同维度。",
+  "gui.mekanism_magic.witch_vat.take_with": "每份消耗真实取用物品。自动取用固定消耗一格水位，不借用人物加成或增长人物瓶装技能；手动取用保留真人原生加成，产物仍进入机器出口。",
+  "gui.mekanism_magic.witch_vat.soul_source": "内置魂烛/诅咒牢笼使用单件真实灵魂图腾，支持离线加工；绑定传输物品仍须其真实主人在线、同维度，保留原生魂耗事件。",
+  "gui.mekanism_magic.witch_vat.stir_details": "完整制造配方自动搅拌且不要求主人在线。普通精酿仍由本按钮明确结束投料并开始加工；不消耗勺子，不猜测配料或献祭是否结束。"
+}

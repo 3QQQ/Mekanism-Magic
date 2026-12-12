@@ -1,0 +1,4 @@
+{
+  "gui.mekanism_magic.malum_controls.transmuter_toggle_details": "Toggle transmutation. Inventory work uses real stock, blighted earth and power independently of an owner's presence or dimension. World mode still requires the actual bound operator.",
+  "gui.mekanism_magic.astral_advanced.role.chisel": "Real Starmetal Chisel: all three modes use this tool's enchantments, durability and native probabilities, not the owner's equipment"
+}

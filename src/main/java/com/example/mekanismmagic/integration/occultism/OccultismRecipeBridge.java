@@ -275,6 +275,11 @@ public final class OccultismRecipeBridge {
                                 ItemStack output) {
     }
 
+    /** Native ritual subset executable by the universal ritual machine. */
+    public record StaticItemRitualView(ResourceLocation id, List<Ingredient> ingredients,
+                                       Ingredient activation, ItemStack selector, ItemStack output, int duration) {
+    }
+
     public enum RitualAutomationRole {
         ACTIVATION,
         SACRIFICE,
@@ -904,18 +909,166 @@ public final class OccultismRecipeBridge {
             Level level, ItemStackHandler inventory,
             ItemStack ritualSelector, ItemStack activation,
             ItemStack sacrifice, boolean dictionaryEnabled) {
+        return findRitualRecipe(level, inventory, ritualSelector, activation,
+                sacrifice, dictionaryEnabled, RitualMachineScope.LEGACY);
+    }
+
+    /** Only native item crafting that can run as an ordinary inventory transaction. */
+    public static Optional<MachineRecipeResult> findStaticItemRitual(
+            Level level, ItemStackHandler inventory, ItemStack ritualSelector, ItemStack activation) {
+        return findRitualRecipe(level, inventory, ritualSelector, activation,
+                ItemStack.EMPTY, false, RitualMachineScope.STATIC_ITEM);
+    }
+
+    /** Resolves rituals whose effects can be represented by inventory and container changes. */
+    public static Optional<MachineRecipeResult> findInventoryRitual(
+            Level level, ItemStackHandler inventory, ItemStack selector, ItemStack activation,
+            ItemStack sacrifice, boolean dictionary) {
+        return findRitualRecipe(level, inventory, selector, activation, sacrifice, dictionary, RitualMachineScope.INVENTORY);
+    }
+
+    /** Environment simulation supplies only the pentacle, never ritual inputs or world effects. */
+    public static List<MachineRecipeResult> findInventoryRitualsWithoutPentacle(
+            Level level, ItemStackHandler inventory, ItemStack activation, ItemStack sacrifice, boolean dictionary) {
+        if (level == null) return List.of();
+        return matchRitualRecipes(level, inventory, activation, sacrifice, dictionary,
+                RitualMachineScope.INVENTORY, ritualCatalog(level).entries(), true);
+    }
+
+    private enum RitualMachineScope { LEGACY, STATIC_ITEM, INVENTORY }
+
+    /** Try role assignments on the machine snapshot, returning costs in the player's original slots. */
+    public static List<MachineRecipeResult> universalRitualChoices(Level level, ItemStackHandler inventory,
+            boolean hasSelector, boolean dictionary, boolean staticOnly) {
+        var entries = hasSelector ? indexedRitualCandidates(level, inventory.getStackInSlot(NativeMagicMachineBlockEntity.RITUAL_SLOT))
+                : ritualCatalog(level).entries();
+        final int activation = NativeMagicMachineBlockEntity.ACTIVATION_SLOT;
+        final int sacrifice = NativeMagicMachineBlockEntity.SACRIFICE_SLOT;
+        List<MachineRecipeResult> result = new ArrayList<>();
+        for (var entry : entries) {
+            Object recipe = entry.recipe();
+            if (staticOnly && !isStaticItemCraft(entry)) continue;
+            if (entry.mode().isEmpty() || !stringValue(recipe, "getCommand").isBlank()) continue;
+            var activators = universalRoleSlots(inventory, activation, activationRequired(recipe),
+                    s -> matchesActivation(recipe, s, dictionary));
+            if (activators.isEmpty()) continue;
+            var sacrifices = universalRoleSlots(inventory, sacrifice, booleanValue(recipe, "requiresSacrifice"),
+                    s -> matchesSacrifice(recipe, s));
+            boolean found = false;
+            for (int a : activators) {
+                for (int s : sacrifices) {
+                    if (a == s) continue;
+                    ItemStack book = inventory.getStackInSlot(a), offering = inventory.getStackInSlot(s);
+                    if (a != activation) inventory.setStackInSlot(a, ItemStack.EMPTY);
+                    if (s != sacrifice) inventory.setStackInSlot(s, ItemStack.EMPTY);
+                    try {
+                        var matches = matchRitualRecipes(level, inventory, book, offering, dictionary,
+                                staticOnly ? RitualMachineScope.STATIC_ITEM : RitualMachineScope.INVENTORY, List.of(entry), !hasSelector);
+                        if (!matches.isEmpty()) {
+                            var choice = matches.getFirst();
+                            var uses = new ArrayList<>(choice.inputs());
+                            int activationIndex = choice.activationSlot();
+                            if (activationIndex >= 0 && a != activation) {
+                                uses.add(new InputUse(a, 1));
+                                activationIndex = -1;
+                            }
+                            result.add(new MachineRecipeResult(choice.id(), choice.output(), choice.duration(), uses,
+                                    activationIndex, choice.specialInputSlot() < 0 ? -1 : s,
+                                    choice.completion(), choice.specialInputHandler(), choice.resourceCosts()));
+                            found = true;
+                        }
+                    } finally {
+                        if (a != activation) inventory.setStackInSlot(a, book);
+                        if (s != sacrifice) inventory.setStackInSlot(s, offering);
+                    }
+                    if (found) break;
+                }
+                if (found) break;
+            }
+        }
+        return result;
+    }
+
+    private static List<Integer> universalRoleSlots(ItemStackHandler inventory, int fixed, boolean required,
+            java.util.function.Predicate<ItemStack> accepts) {
+        ItemStack installed = inventory.getStackInSlot(fixed);
+        if (!required || !installed.isEmpty()) return !required || accepts.test(installed) ? List.of(fixed) : List.of();
+        List<Integer> slots = new ArrayList<>();
+        for (int i = 0; i < NativeMagicMachineBlockEntity.INPUT_SLOTS; i++) {
+            var stack = inventory.getStackInSlot(i);
+            if (!stack.isEmpty() && accepts.test(stack)) slots.add(i);
+        }
+        return slots;
+    }
+
+    public static ItemStack missingUniversalActivator(Level level, ItemStackHandler inventory, boolean simulateEnvironment) {
+        if (!inventory.getStackInSlot(NativeMagicMachineBlockEntity.ACTIVATION_SLOT).isEmpty()) return ItemStack.EMPTY;
+        var selector = inventory.getStackInSlot(NativeMagicMachineBlockEntity.RITUAL_SLOT);
+        var entries = selector.isEmpty() && simulateEnvironment ? ritualCatalog(level).entries() : indexedRitualCandidates(level, selector);
+        ItemStack hint = ItemStack.EMPTY;
+        for (var entry : entries) {
+            var nativeRecipe = entry.recipe();
+            if (entry.mode().isEmpty() || !stringValue(nativeRecipe, "getCommand").isBlank()
+                    || !activationRequired(nativeRecipe) || matchRitualIngredients(nativeRecipe, inventory).isEmpty()) continue;
+            var ingredient = invoke(nativeRecipe, "getActivationItem").filter(Ingredient.class::isInstance)
+                    .map(Ingredient.class::cast).orElse(Ingredient.EMPTY);
+            var examples = ingredient.getItems();
+            if (examples.length == 0) continue;
+            for (int i = 0; i < NativeMagicMachineBlockEntity.INPUT_SLOTS; i++)
+                if (ingredient.test(inventory.getStackInSlot(i))) return ItemStack.EMPTY;
+            if (!hint.isEmpty() && !ItemStack.isSameItemSameComponents(hint, examples[0])) return ItemStack.EMPTY;
+            hint = examples[0];
+        }
+        return hint.copy();
+    }
+
+    private static boolean isStaticItemCraft(RitualEntry entry) {
+        return isFixedItemCraft(entry) && !booleanValue(entry.recipe(), "requiresSacrifice");
+    }
+
+    private static boolean isFixedItemCraft(RitualEntry entry) {
+        return entry.mode().orElse(null) == OccultismRitualMachineMode.STATIC_ITEM
+                && stringValue(entry.recipe(), "getCommand").isBlank();
+    }
+
+    private static Optional<MachineRecipeResult> findRitualRecipe(
+            Level level, ItemStackHandler inventory, ItemStack ritualSelector, ItemStack activation,
+            ItemStack sacrifice, boolean dictionaryEnabled, RitualMachineScope scope) {
         if (level == null) {
             return Optional.empty();
         }
-        for (RitualEntry entry : indexedRitualCandidates(
-                level, ritualSelector)) {
+        List<MachineRecipeResult> matches = matchRitualRecipes(level, inventory, activation, sacrifice,
+                dictionaryEnabled, scope, indexedRitualCandidates(level, ritualSelector), false);
+        return matches.size() == 1 ? Optional.of(matches.getFirst()) : Optional.empty();
+    }
+
+    private static List<MachineRecipeResult> matchRitualRecipes(
+            Level level, ItemStackHandler inventory, ItemStack activation, ItemStack sacrifice,
+            boolean dictionaryEnabled, RitualMachineScope scope, List<RitualEntry> candidates, boolean exactSlots) {
+        List<MachineRecipeResult> matches = new ArrayList<>();
+        for (RitualEntry entry : candidates) {
             Object recipe = entry.recipe();
             Optional<OccultismRitualMachineMode> mode = entry.mode();
             if (mode.isEmpty()) {
                 continue;
             }
+            if (scope == RitualMachineScope.STATIC_ITEM && !isStaticItemCraft(entry)) {
+                continue;
+            }
+            if (scope == RitualMachineScope.INVENTORY && !stringValue(recipe, "getCommand").isBlank()) {
+                continue;
+            }
             if (!matchesActivation(recipe, activation, dictionaryEnabled)) {
                 continue;
+            }
+            if (scope == RitualMachineScope.INVENTORY
+                    && (mode.get() == OccultismRitualMachineMode.NAMED_ITEM
+                        || mode.get() == OccultismRitualMachineMode.MINER_ITEM)) {
+                ItemStack declared = result(level.registryAccess(), recipe);
+                if (requiresStableSpiritName(mode.get(), declared)
+                        && (mode.get() == OccultismRitualMachineMode.MINER_ITEM || !hasSpiritName(activation))) {
+                    continue;
+                }
             }
             int sacrificeSlot = -1;
             if (booleanValue(recipe, "requiresSacrifice")) {
@@ -935,6 +1088,11 @@ public final class OccultismRecipeBridge {
             }
             int activationSlot = activationRequired(recipe)
                     ? NativeMagicMachineBlockEntity.ACTIVATION_SLOT : -1;
+            if (exactSlots && (!usesAllRitualSlots(inventory, inputMatch.get().uses())
+                    || (activationSlot < 0 && !activation.isEmpty())
+                    || (sacrificeSlot < 0 && !sacrifice.isEmpty()))) {
+                continue;
+            }
             String command = stringValue(recipe, "getCommand");
             ItemStack primaryInput = inputMatch.get().primarySlot() < 0
                     ? ItemStack.EMPTY : inventory.getStackInSlot(
@@ -946,7 +1104,7 @@ public final class OccultismRecipeBridge {
                         ? RecipeCompletion.NONE
                         : (serverLevel, position) -> executeCommandRitual(
                         serverLevel, position, command);
-                return Optional.of(new MachineRecipeResult(
+                MachineRecipeResult candidate = new MachineRecipeResult(
                         entry.recipeId(), output,
                         OccultismRitualMachineMode.durationTicks(
                                 intValue(recipe, "getDuration", 200),
@@ -954,10 +1112,23 @@ public final class OccultismRecipeBridge {
                         inputMatch.get().uses(), activationSlot,
                         sacrificeSlot,
                         completion, sacrificeSlot < 0
-                        ? SpecialInputHandler.NONE : sacrificeHandler(level)));
+                        ? SpecialInputHandler.NONE : sacrificeHandler(level));
+                if (scope == RitualMachineScope.LEGACY) return List.of(candidate);
+                if (activationSlot < 0 && sacrificeSlot < 0 && candidate.inputs().isEmpty()) continue;
+                matches.add(candidate);
+                if (!exactSlots && matches.size() > 1) return List.of();
             }
         }
-        return Optional.empty();
+        return List.copyOf(matches);
+    }
+
+    private static boolean usesAllRitualSlots(ItemStackHandler inventory, List<InputUse> inputs) {
+        int used = 0;
+        for (InputUse input : inputs) used |= 1 << input.slot();
+        for (int slot = 0; slot < NativeMagicMachineBlockEntity.INPUT_SLOTS; slot++) {
+            if (!inventory.getStackInSlot(slot).isEmpty() && (used & (1 << slot)) == 0) return false;
+        }
+        return true;
     }
 
     /**
@@ -996,6 +1167,47 @@ public final class OccultismRecipeBridge {
             selected = candidate.get();
         }
         return Optional.ofNullable(selected);
+    }
+
+    /** Plans one inventory ritual from the actual AE inputs and retained setup. */
+    public static List<RitualAutomationPlan> exactInventoryOrderPlans(Level level, ItemStack selector, boolean environment,
+            List<RitualAutomationInput> inputs, boolean dictionaryEnabled) {
+        if (level == null || inputs.isEmpty() || selector.isEmpty() && !environment) return List.of();
+        var candidates = selector.isEmpty() ? ritualCatalog(level).entries() : indexedRitualCandidates(level, selector);
+        var plans = new ArrayList<RitualAutomationPlan>();
+        for (var entry : candidates) {
+            if (!canPlanExactInventoryRitual(level, entry)) continue;
+            planRitualAutomation(entry.recipeId(), entry.recipe(), entry.mode().orElseThrow(),
+                    level, inputs, dictionaryEnabled).filter(plan -> plan.copies() == 1)
+                    .filter(plan -> plan.allocations().stream().filter(role -> role.role() == RitualAutomationRole.SACRIFICE)
+                            .allMatch(role -> isFixedEggSacrifice(inputs.get(role.inputIndex()).stack())))
+                    .ifPresent(plans::add);
+        }
+        return plans;
+    }
+
+    private static boolean isFixedEggSacrifice(ItemStack stack) {
+        return (stack.getItem() instanceof SpawnEggItem || stack.getItem() instanceof RitualSpawnEggItem)
+                && !EntityContainerRegistry.isFilled(stack);
+    }
+
+    private static boolean canPlanExactInventoryRitual(Level level, RitualEntry entry) {
+        if (entry.mode().isEmpty() || !stringValue(entry.recipe(), "getCommand").isBlank()) return false;
+        // Third-party miner initialization invokes the item's crafting callback.
+        return entry.mode().get() != OccultismRitualMachineMode.MINER_ITEM
+                || OccultismMachineItemIdentity.isNativeMiner(result(level.registryAccess(), entry.recipe()));
+    }
+
+    public static boolean allowsExactRitualSetup(Level level, ResourceLocation id, ItemStack stack) {
+        if (level == null || id == null || stack.isEmpty()) return false;
+        var entry = ritualCatalog(level).byRecipeId().get(id);
+        if (entry == null || !canPlanExactInventoryRitual(level, entry)) return false;
+        if (isRitualSelector(stack)) {
+            return indexedRitualCandidates(level, stack).stream().anyMatch(candidate -> candidate.recipeId().equals(id));
+        }
+        return isDictionaryOfSpirits(stack)
+                || activationRequired(entry.recipe()) && matchesActivation(entry.recipe(), stack, true)
+                || booleanValue(entry.recipe(), "requiresSacrifice") && matchesSacrifice(entry.recipe(), stack);
     }
 
     private static Optional<RitualAutomationPlan> planRitualAutomation(
@@ -1416,6 +1628,41 @@ public final class OccultismRecipeBridge {
         return result;
     }
 
+    /** Exact inputs and declared output for recipes that have no world effects. */
+    public static List<StaticItemRitualView> staticItemRitualRecipes(Level level) {
+        if (level == null) return List.of();
+        List<StaticItemRitualView> views = new ArrayList<>();
+        for (RitualEntry entry : ritualCatalog(level).entries()) {
+            if (!isStaticItemCraft(entry)) continue;
+            Object recipe = entry.recipe();
+            List<Ingredient> materials = ingredients(recipe);
+            if (materials.stream().anyMatch(OccultismRecipeBridge::isEmptyIngredient)) continue;
+            Ingredient activation = invoke(recipe, "getActivationItem")
+                    .filter(Ingredient.class::isInstance).map(Ingredient.class::cast)
+                    .orElse(Ingredient.EMPTY);
+            if (materials.isEmpty() && activation.isEmpty()) continue;
+            ItemStack selector = entry.projection()
+                    .map(OccultismRecipeBridge::createMiniRitual)
+                    .orElseGet(() -> invoke(recipe, "getRitualDummy")
+                            .filter(ItemStack.class::isInstance).map(ItemStack.class::cast)
+                            .map(ItemStack::copy).orElse(ItemStack.EMPTY));
+            // A display selector must identify this exact craft even without the other inputs.
+            List<RitualEntry> candidates = indexedRitualCandidates(level, selector);
+            if (candidates.stream().filter(OccultismRecipeBridge::isStaticItemCraft).count() != 1
+                    || candidates.stream().noneMatch(candidate -> candidate.recipeId().equals(entry.recipeId()))) {
+                continue;
+            }
+            ItemStack output = machineRitualOutput(level, recipe, OccultismRitualMachineMode.STATIC_ITEM,
+                    ItemStack.EMPTY, ItemStack.EMPTY, true);
+            if (output.isEmpty()) continue;
+            int duration = OccultismRitualMachineMode.durationTicks(
+                    intValue(recipe, "getDuration", 200), OccultismRitualConfig.durationMultiplier());
+            views.add(new StaticItemRitualView(entry.recipeId(), List.copyOf(materials),
+                    activation, selector, output, duration));
+        }
+        return List.copyOf(views);
+    }
+
     /**
      * Calculates the exact output from one full set of consumed JEI inputs.
      * Selector and Dictionary of Spirits are catalysts and must not be included.
@@ -1569,14 +1816,31 @@ public final class OccultismRecipeBridge {
         }
     }
 
+    private static final List<String> SPIRIT_PROCESS_TYPES = List.of("spirit_fire", "crushing", "crystallize",
+            "smelting", "blasting", "smoking", "campfire_cooking", "spirit_trade");
+
+    /** Protects an unqualified spirit order from falling through to ordinary item insertion. */
+    public static boolean hasSpiritOrderShape(Level level, List<ItemStack> inputs, ItemStack output) {
+        if (inputs.isEmpty()) return false;
+        for (var typeId : SPIRIT_PROCESS_TYPES) {
+            var type = recipeType(typeId);
+            if (type == null) continue;
+            for (var holder : recipes(level, type)) {
+                var recipe = holder.value();
+                if (ItemStack.isSameItem(result(level.registryAccess(), recipe), output)
+                        && ingredients(recipe).stream().findFirst().filter(ingredient ->
+                                inputs.stream().anyMatch(ingredient::test)).isPresent()) return true;
+            }
+        }
+        return false;
+    }
+
     public static List<SpiritJeiData> spiritJeiRecipes(Level level) {
         if (level == null) {
             return List.of();
         }
         List<SpiritJeiData> result = new ArrayList<>();
-        for (String typeId : List.of("spirit_fire", "crushing",
-                "crystallize", "smelting", "blasting", "smoking",
-                "campfire_cooking", "spirit_trade")) {
+        for (String typeId : SPIRIT_PROCESS_TYPES) {
             RecipeType<?> type = recipeType(typeId);
             if (type == null) {
                 continue;
@@ -1659,6 +1923,11 @@ public final class OccultismRecipeBridge {
             result.add(new SpiritJeiData(id, type, input,
                     spirit.copy(), output.copy(), Math.max(0, weight)));
         }
+    }
+
+    public static ItemStack spiritJobExample(String job) {
+        return OccultismSpiritJobPolicy.profile(job).map(profile -> spiritSource(spiritEntityForTier(profile.entityTier()), job))
+                .orElse(ItemStack.EMPTY);
     }
 
     private static ItemStack spiritSource(String entityPath, String job) {

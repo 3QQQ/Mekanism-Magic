@@ -1,0 +1,11 @@
+{
+  "type": "naturesaura:animal_spawner",
+  "ingredients": [
+    {"item": "naturesaura:birth_spirit"},
+    {"item": "minecraft:rotten_flesh"},
+    {"item": "minecraft:amethyst_block"}
+  ],
+  "entity": "minecraft:giant",
+  "aura": 501,
+  "time": 60
+}

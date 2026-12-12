@@ -1,6 +1,7 @@
 package com.example.mekanismmagic.client;
 
 import com.example.mekanismmagic.client.gui.MagicThemedScreen;
+import com.example.mekanismmagic.client.screen.NativeMagicMachineScreen;
 import com.example.mekanismmagic.client.gui.MagicLeftControlLayout;
 import com.example.mekanismmagic.client.gui.MagicMachineFrame;
 import com.example.mekanismmagic.container.MachineSidebarLayout;
@@ -21,6 +22,7 @@ public final class MachineSidebarEvents {
 
     @SubscribeEvent
     public static void onScreenInit(ScreenEvent.Init.Post event) {
+        if (event.getScreen() instanceof NativeMagicMachineScreen<?, ?> workbench && workbench.hasInlineMachineSettings()) return;
         if (event.getScreen() instanceof MagicThemedScreen && event.getScreen() instanceof IGuiWrapper gui) {
             alignRedstone(gui, event.getScreen().children());
             alignWarning(gui, event.getScreen().children());

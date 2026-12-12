@@ -101,6 +101,18 @@ tasks.register('validateMachineContracts') {
             }
         }
 
+        // Both factory families use the same recipe sources as the corresponding single machine.
+        [conversion: 'universal_magic_machine', assembly: 'universal_magic_assembly'].each { family, singleId ->
+            def sources = entriesById[singleId]?.anyRequiredMods
+            entriesById.each { id, entry ->
+                if (id.endsWith("_universal_${family}_factory")
+                        && (!(sources instanceof List) || !(entry.anyRequiredMods instanceof List)
+                        || entry.anyRequiredMods.toSet() != sources.toSet())) {
+                    errors << "Factory '${id}' must use the same anyRequiredMods as '${singleId}'."
+                }
+            }
+        }
+
         Map behaviorChecks = catalogJson instanceof Map
                 && catalogJson.behaviorChecks instanceof Map
                 ? (Map) catalogJson.behaviorChecks : [:]
@@ -326,8 +338,9 @@ tasks.register('validateMachineContracts') {
                         + 'AutomationType explicitly.'
             }
             [
-                    ~/(?s)\bBLOCKS\s*\.\s*register\s*\(\s*"([a-z0-9_]+)"/,
+                    ~/(?s)\b(?:(?:ASSEMBLY|RITUAL|MATRIX|RESOURCE|COLLECTOR)_)?BLOCKS\s*\.\s*register\s*\(\s*"([a-z0-9_]+)"/,
                     ~/(?s)\bregisterImbuementFactoryBlock\s*\(\s*"([a-z0-9_]+)"/,
+                    ~/(?s)\bregisterUniversalFactoryBlock\s*\(\s*"([a-z0-9_]+)"/,
                     ~/(?s)\bregisterMagicSourcePipeBlock\s*\(\s*"([a-z0-9_]+)"/,
                     ~/(?s)\bregisterNaturalAuraPipeBlock\s*\(\s*"([a-z0-9_]+)"/
             ].each { pattern ->
@@ -339,8 +352,9 @@ tasks.register('validateMachineContracts') {
             // the validator follow the registration into a block-entity type
             // instead of merely proving that a JSON model exists.
             [
-                    ~/(?s)\b([A-Z][A-Z0-9_]*_BLOCK)\s*=\s*BLOCKS\s*\.\s*register\s*\(\s*"([a-z0-9_]+)"/,
+                    ~/(?s)\b([A-Z][A-Z0-9_]*_BLOCK)\s*=\s*(?:(?:ASSEMBLY|RITUAL|MATRIX|RESOURCE|COLLECTOR)_)?BLOCKS\s*\.\s*register\s*\(\s*"([a-z0-9_]+)"/,
                     ~/(?s)\b([A-Z][A-Z0-9_]*_BLOCK)\s*=\s*registerImbuementFactoryBlock\s*\(\s*"([a-z0-9_]+)"/,
+                    ~/(?s)\b([A-Z][A-Z0-9_]*_BLOCK)\s*=\s*registerUniversalFactoryBlock\s*\(\s*"([a-z0-9_]+)"/,
                     ~/(?s)\b([A-Z][A-Z0-9_]*_BLOCK)\s*=\s*registerMagicSourcePipeBlock\s*\(\s*"([a-z0-9_]+)"/,
                     ~/(?s)\b([A-Z][A-Z0-9_]*_BLOCK)\s*=\s*registerNaturalAuraPipeBlock\s*\(\s*"([a-z0-9_]+)"/
             ].each { pattern ->
@@ -369,7 +383,14 @@ tasks.register('validateMachineContracts') {
             }
 
             def tileMatcher = source =~
-                    ~/(?s)\b([A-Z][A-Z0-9_]*_TILE)\s*=\s*(?:TILES\s*\.\s*mekBuilder|factoryTile|registerMagicSourcePipeTile|registerNaturalAuraPipeTile|tile)\s*\(\s*([A-Z][A-Z0-9_]*_BLOCK)\b/
+                    ~/(?s)\b([A-Z][A-Z0-9_]*_TILE)\s*=\s*(?:(?:(?:ASSEMBLY|RITUAL|MATRIX|RESOURCE|COLLECTOR)_)?TILES\s*\.\s*mekBuilder|factoryTile|registerMagicSourcePipeTile|registerNaturalAuraPipeTile|tile)\s*\(\s*([A-Z][A-Z0-9_]*_BLOCK)\b/
+            if (ownerClass == 'MohistContent') {
+                def independentTiles = source =~ /(?s)\b([A-Z][A-Z0-9_]*_TILE)\s*=\s*TILES\.register\s*\([^,]+,\s*\(\)\s*->\s*BlockEntityType\.Builder\.of\s*\([^,]+,\s*([A-Z][A-Z0-9_]*_BLOCK)\.get\(\)/
+                independentTiles.each { match ->
+                    tileConstantByBlock.put("${ownerClass}.${match[2]}".toString(), "${ownerClass}.${match[1]}".toString())
+                }
+            }
+
             tileMatcher.each { match ->
                 String qualifiedBlock =
                         "${ownerClass}.${match[2]}".toString()
@@ -411,6 +432,18 @@ tasks.register('validateMachineContracts') {
                     || id == 'animal_spawner_processor'
                     || id == 'aura_fuel_generator' || id == 'clibano_processor' || id == 'hephaestus_forge_processor'
                     || id == 'essence_condenser'
+                    || id == 'spirit_infusion_chamber'
+                    || id == 'cursed_infusion_chamber'
+                    || id == 'grim_infusion_chamber'
+                    || id == 'witch_brewing_vat' || id == 'spirit_focusing_crucible' || id == 'starlight_immersion_vat'
+                    || (id in ['soulbinding_furnace', 'unchained_transmuter', 'miniature_weeping_well', 'spirit_rite_engine', 'spirit_collector', 'necrotic_fabricator', 'pulverization_actuator', 'dark_ritual_matrix', 'illumination_altar_assembler', 'resonance_altar_assembler', 'luminance_altar_assembler', 'radiance_altar_assembler', 'focal_transmuter', 'focal_combiner', 'lumen_generator', 'lumen_alchemy_furnace', 'lumen_crystallization_chamber', 'celestial_crystal_cultivator', 'dynamism_gem_cultivator', 'item_attunement_station', 'starmetal_chiseling_workbench', 'tree_beacon_harvester'])
+                    || id == 'starlight_condenser'
+                    || id == 'soul_absorption_chamber'
+                    || id == 'starlight_infusion_chamber'
+                    || id == 'runic_inscriber'
+                    || id == 'spirit_repair_chamber'
+                    || id == 'soul_mending_chamber'
+                    || id == 'dual_fluid_reactor'
                     || id == 'spirit_processor'
                     || id == 'imbuement_processor'
                     || id == 'nature_altar_processor'
@@ -439,6 +472,15 @@ tasks.register('validateMachineContracts') {
             }
         }
 
+        if (catalogIds.contains('grim_infusion_chamber')) {
+            String path = 'src/main/java/com/example/mekanismmagic/integration/goety/GrimInfusionChamberBlockEntity.java'
+            String source = file(path).getText('UTF-8')
+            if (!source.contains('LANES_TAG') || !source.contains('"paid_output"')
+                    || !source.contains('saveNativeMachineData(') || !source.contains('loadNativeMachineData(')) {
+                errors << "Four-lane paid-output persistence contract is incomplete in ${path}."
+            }
+        }
+
         Set<String> factoryIds = catalogIds.findAll {
             it.endsWith('_factory')
         } as Set<String>
@@ -448,14 +490,18 @@ tasks.register('validateMachineContracts') {
                 'src/main/java/com/example/mekanismmagic/integration/arsnouveau/ImbuementFactoryBlockEntity.java',
                 'src/main/java/com/example/mekanismmagic/integration/mekextras/ExtraImbuementFactoryBlockEntity.java',
                 'src/main/java/com/example/mekanismmagic/integration/naturesaura/NatureAltarFactoryBlockEntity.java',
-                'src/main/java/com/example/mekanismmagic/integration/mekextras/ExtraNatureAltarFactoryBlockEntity.java'
+                'src/main/java/com/example/mekanismmagic/integration/mekextras/ExtraNatureAltarFactoryBlockEntity.java',
+                'src/main/java/com/example/mekanismmagic/integration/universal/UniversalFactoryBlockEntity.java'
         ]
         if (!factoryIds.isEmpty()) {
             explicitFactoryImplementations.each { String path ->
                 File implementation = file(path)
-                if (!implementation.isFile()
-                        || !implementation.getText('UTF-8').contains(
-                        'DefaultMachineSideConfig.apply(configComponent)')) {
+                String source = implementation.isFile() ? implementation.getText('UTF-8') : ''
+                boolean nativeFactoryLayout = path.endsWith('/UniversalFactoryBlockEntity.java')
+                        && source.contains('setupNativeItemIO(')
+                        && file('src/main/java/com/example/mekanismmagic/blockentity/NativeMagicMachineBlockEntity.java')
+                                .getText('UTF-8').contains('DefaultMachineSideConfig.apply(configComponent)')
+                if (!source.contains('DefaultMachineSideConfig.apply(configComponent)') && !nativeFactoryLayout) {
                     errors << "Factory side-config contract is missing in ${path}."
                 }
             }
@@ -725,7 +771,7 @@ tasks.register('validateMachineContracts') {
                     Set<String> includedComponents = copyComponents
                             .collectMany { it.include instanceof List
                                     ? it.include : [] }.toSet()
-                    Set<String> requiredComponents = [
+                    Set<String> requiredComponents = entry.backend == 'ae2' ? [] as Set<String> : [
                             'mekanism:items', 'mekanism:energy',
                             'mekanism:upgrades', 'mekanism:side_config'
                     ] as Set<String>

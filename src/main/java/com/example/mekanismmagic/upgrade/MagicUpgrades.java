@@ -11,6 +11,7 @@ import mekanism.api.Upgrade;
  */
 public final class MagicUpgrades {
     public static Upgrade CREATIVE_MAGIC;
+    public static Upgrade ENVIRONMENT;
 
     private MagicUpgrades() {
     }
@@ -24,5 +25,11 @@ public final class MagicUpgrades {
                     "Creative magic upgrade was not initialized");
         }
         return CREATIVE_MAGIC;
+    }
+
+    public static Upgrade environment() {
+        Upgrade.values();
+        if (ENVIRONMENT == null) throw new IllegalStateException("Environment upgrade was not initialized");
+        return ENVIRONMENT;
     }
 }

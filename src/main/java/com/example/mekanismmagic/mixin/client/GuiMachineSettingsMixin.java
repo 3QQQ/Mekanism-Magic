@@ -1,6 +1,7 @@
 package com.example.mekanismmagic.mixin.client;
 
 import com.example.mekanismmagic.api.IMekanismMagicAutomation;
+import com.example.mekanismmagic.client.screen.NativeMagicMachineScreen;
 import com.example.mekanismmagic.client.gui.GuiMachineSettingsTab;
 import com.example.mekanismmagic.client.gui.MagicLeftControlLayout;
 import com.example.mekanismmagic.client.gui.MagicThemedScreen;
@@ -24,6 +25,7 @@ abstract class GuiMachineSettingsMixin {
         GuiMekanism<?> gui = (GuiMekanism<?>) (Object) this;
         if (!(gui instanceof MagicThemedScreen) || !(gui.getMenu() instanceof MekanismTileContainer<?> menu)
                 || !(menu.getTileEntity() instanceof IMekanismMagicAutomation)) return;
+        if (gui instanceof NativeMagicMachineScreen<?, ?> nativeScreen && nativeScreen.hasInlineMachineSettings()) return;
         if (gui.children().stream().anyMatch(child -> child instanceof GuiMachineSettingsTab)) return;
         addRenderableWidget(new GuiMachineSettingsTab(gui, menu.getTileEntity(),
                 new Box(-26, MagicLeftControlLayout.settingsY(gui), 26, 26)));

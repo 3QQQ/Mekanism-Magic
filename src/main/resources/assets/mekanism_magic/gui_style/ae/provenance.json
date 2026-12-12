@@ -1,0 +1,3333 @@
+{
+  "schema_version": 1,
+  "style_id": "ae",
+  "source_pack_file": "Mekanism-AE-Terminal-1.8.zip",
+  "source_pack_sha256": "062163c700ab9ffbb582097e8146b5af507e60b14b0c4550ddcca89b74f0effe",
+  "source_pack_size_bytes": 281888,
+  "scope": "Mekanism Magic GUI assets only; no global resource overrides",
+  "theme_texture_count": {
+    "dark": 205,
+    "light": 205
+  },
+  "extra_source_bar_count": 1,
+  "original_fusion_reference": {
+    "source_file": "MEK-AE Ui.zip",
+    "source_description": "MEKs Imitatr AE UI",
+    "source_sha256": "598fd8dd32cf2ffea5cde0edbd2e2a6e2862423e5cb5adb7915d0415edc458c3",
+    "license_status": "No author/license supplied for the reference; attribution retained, no new license asserted"
+  },
+  "external_pack_detection": {
+    "require_same_external_source_pack": true,
+    "description": "Match these resources within one loaded external pack, not the builtin nested assets or style=terminal alone",
+    "fingerprints": [
+      {
+        "resource": "mekanism_magic:gui/style.json",
+        "sha256": "8263afb51a102e843da274b4ea682da39fb85f1585fd8a524913cb78434f6ba7"
+      },
+      {
+        "resource": "mekanism_magic:gui_theme/button.png",
+        "sha256": "0d18d4b258915bd608e92530a81bf2c08dcb3def77cca8de036f272ae52a98c5"
+      },
+      {
+        "resource": "mekanism_magic:gui_theme_light/button.png",
+        "sha256": "aea91177238d017fb3883c5861e865f10664aac29d3e84100bfc6d7eb0aba0fb"
+      }
+    ]
+  },
+  "assets": [
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/amplifier_contents.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/amplifier_contents.png",
+      "sha256": "0af8ac0a88e7871ab12a6e6bf15391d3e03c5e7056baf1e60007f9ec2bd6bae1",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/amplifier_entity.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/amplifier_entity.png",
+      "sha256": "2103c4cb7dc5bc0fb9922b978bd1f7dbaf556070cc764ebf35439ea4a4e83ac7",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/amplifier_off.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/amplifier_off.png",
+      "sha256": "5518facbe029df35ad12f7f4a4f5392260eac513360b07bf74abe45d245a36be",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/arrow_down.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/arrow_down.png",
+      "sha256": "42293f2edad68eb7845abe8fcbcd21a018fd3b40f0c1b0f8db8e8bbf6495af57",
+      "width": 6,
+      "height": 6,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/arrow_selection.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/arrow_selection.png",
+      "sha256": "985eefe4208cda3f547206e7ee7cbe56a80fad4c645e4ec6a66fa7ddd2b6494f",
+      "width": 33,
+      "height": 19,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/arrow_up.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/arrow_up.png",
+      "sha256": "a964b3467d4e224b553c66c98a3304618bf558a6ed9166b3fb3c7cd67c5391c9",
+      "width": 6,
+      "height": 6,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/bar/base.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/bar/base.png",
+      "sha256": "f90b6dece95c51f93301272c1b26f34545fe08940f70f54bd07f87a916071f6f",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/bar/dynamic_digital.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/bar/dynamic_digital.png",
+      "sha256": "765dba6a33b96530af09b9b1b6ae09270c16d3d5e3fcaf2677e7d8570b9d56ce",
+      "width": 2,
+      "height": 2,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/bar/dynamic_rate.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/bar/dynamic_rate.png",
+      "sha256": "09d374babfd916230501a991b9a71eea595aa9444538e35ae135d8b455aa026e",
+      "width": 3,
+      "height": 8,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/bar/horizontal_power.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/bar/horizontal_power.png",
+      "sha256": "ca6d12c133f497eacf718679913f7f76e18f40abe30c098561ed744b7b0b063e",
+      "width": 52,
+      "height": 4,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/bar/horizontal_power_long.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/bar/horizontal_power_long.png",
+      "sha256": "8d50d745d2efd85f9c5ee92100ecde17b853ae25021347a98f7fa2d26a98789b",
+      "width": 79,
+      "height": 4,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/bar/horizontal_rate.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/bar/horizontal_rate.png",
+      "sha256": "36b871c01dc8c85133da923e4c7a6120b272ac383ce53671f770243d8b3be2e2",
+      "width": 78,
+      "height": 8,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/bar/vertical_power.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/bar/vertical_power.png",
+      "sha256": "977d180d61cdef8cc7c5d1961186ec969b0d250655193dea229991554a32901b",
+      "width": 4,
+      "height": 52,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/bar/vertical_rate.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/bar/vertical_rate.png",
+      "sha256": "66f31107019ae00602a34a2f2bc56219c7fbd0f473d132e286f1e5d6d209ac45",
+      "width": 6,
+      "height": 58,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/base.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/base.png",
+      "sha256": "220f2f107bbf91c13a8e6086974389278a05fdbd1e3b515e46ef33c1626a40a4",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/big_lights.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/big_lights.png",
+      "sha256": "db61221659612893c84c0b4a4fa6a7acd4c82cc7132fcdf9dd0837e439644132",
+      "width": 24,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/blur.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/blur.png",
+      "sha256": "4c0f5eb5081cbb56943d5b4b28d6445e995f184edc4013ab289746cf8b7207ea",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button.png",
+      "sha256": "0d18d4b258915bd608e92530a81bf2c08dcb3def77cca8de036f272ae52a98c5",
+      "width": 200,
+      "height": 60,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/auto_eject.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/auto_eject.png",
+      "sha256": "04ed3763b5eaba54beee8d5ba52cab0699a709439c3cedfd913e273741e3a129",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/auto_pull.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/auto_pull.png",
+      "sha256": "0c6e30c7071a0e59bba3a16aef1c691e1e5746f58b31e17abb8825ea7c133870",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/auto_toggle.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/auto_toggle.png",
+      "sha256": "c1174f4884256fabd420b185b819d75603f3436013f9be1c2d713a87daaa5ff1",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/back.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/back.png",
+      "sha256": "9ede0ccef4058529dfcda80d849e6a7341b859a797570807b71a8f35231ae43d",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/checkmark.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/checkmark.png",
+      "sha256": "8a3e26e26251caaf492f62dc4d7a5f749e1315f03cdcc4e0a977ecd8e931a455",
+      "width": 12,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/checkmark_digital.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/checkmark_digital.png",
+      "sha256": "f9dbb6780eb98c0127a07164873bf127f4ed95ddd38e61cf0e9099f67b2aa589",
+      "width": 12,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/clear_sides.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/clear_sides.png",
+      "sha256": "323495e04a075068039a08aca49a0e8a95153110e0c4d44748fbe5601f143ed2",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/close.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/close.png",
+      "sha256": "f4024b42120a4f811e31c6c8322e873600a3543fddb58eb750ec9fcb18ba9f81",
+      "width": 12,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/config.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/config.png",
+      "sha256": "56c1d3bdc3719666b78fa45fa2d07f0643dd9b452bef5d968d1ac075cb3a931d",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/craft_available.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/craft_available.png",
+      "sha256": "2846093f651afb115b199361ab43ac7fd77478a642ea2d4235912d64f91736e3",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/craft_single.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/craft_single.png",
+      "sha256": "1a52c49059e5be13dfab9d529dc0389876c7f7829edbb5be8e2e2a039d015997",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/crafting.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/crafting.png",
+      "sha256": "c248ac480cd40a4c129aadd188e7552cc617b5fb8fad17df8438d0d420b4a93b",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/crafting_in.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/crafting_in.png",
+      "sha256": "4c68d0aa918c8c71e0af309a236e992256b0f310645d8590355d1e47f02c68dc",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/crafting_out.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/crafting_out.png",
+      "sha256": "ed549c2d6ca2c9de8c9a601fc5ea5d2e1c4b71cbc6effcc9247f9fa17b07110a",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/default.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/default.png",
+      "sha256": "a6612c7bb93a897642e3b3ccd1cca8ab8efce6496d820773db45bc57782dc856",
+      "width": 11,
+      "height": 11,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/down.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/down.png",
+      "sha256": "295a47f5397aa363a8e5a50b75a5ba39ef0849307012a28af7670397843e56f7",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/drop.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/drop.png",
+      "sha256": "26a84eb9a747ef1db7f3ae536ae3fc918bc007cd59441b140b1423cc849ad301",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/empty.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/empty.png",
+      "sha256": "56614b778c3e1f2988dd54584c982feff483b6be8ce91c3968439221ef876821",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/encode_formula.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/encode_formula.png",
+      "sha256": "4102aeece838a0c01c551a6a2f1517a42b5a3b4ee873661c26e7a1ad245fb325",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/exclamation.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/exclamation.png",
+      "sha256": "e9c38394b2b3d02c449c9dba1eba0a55bd3b9b13adb3a1d909de47b38bdf521e",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/fill.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/fill.png",
+      "sha256": "a1c4eb57b89a14989ac023655129bebf3f3468b4575c7f06156f62978d143764",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/fill_empty.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/fill_empty.png",
+      "sha256": "47f7fbaa002ba0e9f9fcca765514bbd92cf1bbf647d7813f0140fed098db7481",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/filter_arrows.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/filter_arrows.png",
+      "sha256": "9abaaf0af033e4389715892c6c03d7708434e0303208abadb5282b39bb2441a1",
+      "width": 22,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/filter_holder.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/filter_holder.png",
+      "sha256": "9122c307a59ef8461bc8a8588421b5aa01f513bf85c9c185eb2f99c482bfde61",
+      "width": 156,
+      "height": 58,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/follow.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/follow.png",
+      "sha256": "375bfad32bfe779d50850ef2990f1819d7f2255aaf9ea210ba4d7d5a287605dd",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/fuzzy.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/fuzzy.png",
+      "sha256": "f884199cab0f7c4fec63f2da7a3ee42b01a1f07c7db3902f79ed86a7ce6f81db",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/home.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/home.png",
+      "sha256": "a1367452d2a4f1b9f0950eceaf1fdfe0494ae2e1947ac7c8bc24425b7f003dfd",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/inventory.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/inventory.png",
+      "sha256": "7674c28d62c2d0e054c65cbe783cb01e1902cf5972461be323ab686f004ca07e",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/left.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/left.png",
+      "sha256": "1e7a4c44ed533fa4d13766d02b7d4c6f3befcc669443e6bf12c8a5120ee5588a",
+      "width": 12,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/lists_holder.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/lists_holder.png",
+      "sha256": "ca48bb49158b68e7b558ce4e2705ab27dce6f59cee8bb4f7aeb46099435f5019",
+      "width": 131,
+      "height": 58,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/main.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/main.png",
+      "sha256": "719068e4e9f92f1fce4c23461b95bb84ee94bae8eee4f64c5a3b672df6e9e8e8",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/minus.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/minus.png",
+      "sha256": "07534efa1d21fe2e488632fb66272ad0a28440256ab3279e28690fe4297ca654",
+      "width": 19,
+      "height": 9,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/pinned.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/pinned.png",
+      "sha256": "d0f6bfbd99805202ae04e0749bb47e34359130b3c5d987abeccf2c9363b07046",
+      "width": 24,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/plus.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/plus.png",
+      "sha256": "8534e4463b354ae28526ba5d90719658316a52a25e464d32b76d17e3f0117983",
+      "width": 19,
+      "height": 9,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/private.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/private.png",
+      "sha256": "6b858496539ceec89903d8bd8983724798c536283addbd4d89614a4a3550ac35",
+      "width": 40,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/public.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/public.png",
+      "sha256": "c4d22a25594a0c6692153742db2c83c6752319e86151f6c3567aa864f3fcd07a",
+      "width": 40,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/recipe_viewer_frequency.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/recipe_viewer_frequency.png",
+      "sha256": "16ead9c3b0e08ca8ca2c71f77ff194ae155372affba648a596db84290f00ed8e",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/recipe_viewer_inventory.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/recipe_viewer_inventory.png",
+      "sha256": "56e5ecc1c3cc0dd3cb6b2da862168c1a6c3c623549a097647f7042595e0659a8",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/rename.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/rename.png",
+      "sha256": "6dd0bc19d13d00cdecaeefdbe0d5be2515e70a3ebc359ebef6c1c346624cda24",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/repair.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/repair.png",
+      "sha256": "13b8ba574e5f141e2fb30894b360cd624b359e9935c8cee64221163e41b65f0d",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/reset.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/reset.png",
+      "sha256": "1a8067ca13fae6949461d23c400c2c56efa2ecb7811743dba6507030f8277b98",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/right.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/right.png",
+      "sha256": "5a780b48baa40535b55b536bf59e9d3d97221a2949f5e48a5fae2404bb16fbc1",
+      "width": 12,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/round_robin.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/round_robin.png",
+      "sha256": "44256ea7be4d6dd9e9c761b9dc28092b5c36e16ae6455095cba0bf6cac586c9d",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/searchbar_autofocus_off.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/searchbar_autofocus_off.png",
+      "sha256": "e920bf5610236aa8765ce9521c96d4645e3a4c6a233f2cd5ede04b3e8f398aac",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/searchbar_autofocus_on.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/searchbar_autofocus_on.png",
+      "sha256": "abf091f619f4eef0bcb2ccce539c656d5d8efde81e980ab78270f35aa5a62dd1",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/silk_touch.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/silk_touch.png",
+      "sha256": "5910acd1d8e9dd355e9b7db1392f1986b5788104ea46662b2bd55c2af930d6d5",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/single.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/single.png",
+      "sha256": "fb7420a56d676520029ee6de0aeba492218ddef5dbad635de4f1291882459b3b",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/skin.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/skin.png",
+      "sha256": "12529dfa353879d55455fd974e326ab2405abae84e3f78d69f3ca2a97389a475",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/smelting.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/smelting.png",
+      "sha256": "5e5d87f498d1889564c2ba6aac45f3ac01a5083da56a50c9c1c9c674ca98b1fb",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/stock_control.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/stock_control.png",
+      "sha256": "770c19cb184585ead2c99f64058fd3b04c0849e864b878d81471d7a62244ff97",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/toggle.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/toggle.png",
+      "sha256": "16b33fd2c08f0d7d0c802e1dc67984fe364b41958c5ecfa7145c415952149dd2",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/toggle_flipped.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/toggle_flipped.png",
+      "sha256": "644f2958483fcd52c9e744583c6ae8de38298075c5ee99a47cebf9e0359edcea",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/trusted.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/trusted.png",
+      "sha256": "18f13e5543bea3aaf9e7524ae6edbc186fc270fbeb1bc51904b9e80b078c4169",
+      "width": 40,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/unpinned.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/unpinned.png",
+      "sha256": "7311a9751b351ddbe816a3ea17cf872a72cc0a6f8b2dcbc8b013e7b32b65a672",
+      "width": 24,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button/up.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button/up.png",
+      "sha256": "d5cbed25378ac8b928072af99390da3eeb93de9ee7031a652ab5d882ac7714df",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/button_digital.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/button_digital.png",
+      "sha256": "b3d8a035077ebeedbbbcb353ebe7a6a2073d9277e8ae71cb2f0c6f740a25cd9c",
+      "width": 200,
+      "height": 60,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/chemicals.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/chemicals.png",
+      "sha256": "8cdb08eb69dbc54f28c0b7384d289ff8367fd713fafabe2adcfbf1400f2a904b",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/color_picker.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/color_picker.png",
+      "sha256": "347f81d6223b0d99c7bca4b8f5da8ce1ec1279baf3191275aee71806add5d640",
+      "width": 12,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/compass.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/compass.png",
+      "sha256": "63ea1b9a339ae764d11dad17833a67032e3826493382d1c1227f90e8eac71bf0",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/configuration.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/configuration.png",
+      "sha256": "c23ab111637dab61d53c75689b4e67ec445233225d2d1c9abfe534444358e27e",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/container_edit_mode_both.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/container_edit_mode_both.png",
+      "sha256": "2ab3a4dd8e4d3b3f47c3e86813859b692328f40684a9f874c6dfd66fec2dab21",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/container_edit_mode_empty.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/container_edit_mode_empty.png",
+      "sha256": "b2d9e0c61f453213dd0a3fc49f578cdd49777aad71b3e1681273d4b9cf242126",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/container_edit_mode_fill.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/container_edit_mode_fill.png",
+      "sha256": "7588ed0711e30d44325c110d30007b7c663b86a4f5fb4ca563081d7e40b9223c",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/digital_text_input.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/digital_text_input.png",
+      "sha256": "6461c141bdc50c9f23a647c67218b639ec11562dacf2049b4a3908a960635d8a",
+      "width": 4,
+      "height": 7,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/down_arrow.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/down_arrow.png",
+      "sha256": "fed79e2d1ce032b6a3db0ff9f1b9fe63d56374ab66e4938679311df9fdc522ff",
+      "width": 8,
+      "height": 9,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/dump.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/dump.png",
+      "sha256": "36de4d8991df65d5d2a8a36d156d4691a66b99259bc96615d462015921e8be17",
+      "width": 21,
+      "height": 10,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/element_holder.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/element_holder.png",
+      "sha256": "084f4eaa430cc5ce35b641a80c9263ac66bdd518d114624c4a98d77a932b5595",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/energy.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/energy.png",
+      "sha256": "52f714ff4cb5bcdd2acee40d1153ef7acb668313bbbc7c16fc5463804ed27699",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/fluids.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/fluids.png",
+      "sha256": "72a92afcbf4e3c19196fda12a24e4c111062a0aae1519891d33bf3c7129f8eb0",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/frequency.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/frequency.png",
+      "sha256": "58a6d6089fdeac90ed5e871346dabd5786642d04ca3008a482d89c39eb16280d",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/gas_mode_dump.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/gas_mode_dump.png",
+      "sha256": "18c1d5910d4e695aca89233dc085cd0d31aceb927a96d6f62e153f23f01bba82",
+      "width": 10,
+      "height": 10,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/gas_mode_excess.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/gas_mode_excess.png",
+      "sha256": "44e641b191292449faaff805d505b3fb0ea2982b6f8a6d4fa384bd14c425594a",
+      "width": 10,
+      "height": 10,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/gas_mode_idle.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/gas_mode_idle.png",
+      "sha256": "6a397f5940f257d87595204f3e99386e0c165a41ec3c2cb3a5e47a3ce797d9e0",
+      "width": 10,
+      "height": 10,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/gauge/aqua.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/gauge/aqua.png",
+      "sha256": "e90016676bcb18a7494608ed05e975b12f84c289c50df5dfe6830dbb94e6194b",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/gauge/blue.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/gauge/blue.png",
+      "sha256": "e87860d6312220a7c399b54e570560812d41df431c97f02cf2f59fb3acb1b4ab",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/gauge/medium.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/gauge/medium.png",
+      "sha256": "70bc62907fd5a7eab5910326592a6574c1fa3aac0e3b38b4ee5efea231fd521a",
+      "width": 32,
+      "height": 58,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/gauge/normal.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/gauge/normal.png",
+      "sha256": "5a0617b81efaaff70fa29f35de27b1dbb5da1902785a725cb4b76541394df95f",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/gauge/orange.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/gauge/orange.png",
+      "sha256": "6c8becabf813f7d786caa456c9ee8b1b29cf8875627d43738c5bf12881f1837c",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/gauge/red.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/gauge/red.png",
+      "sha256": "858756a38fdebb3a594d80989a12e1d31e4ae8107b2b1beac1819b70950f27e5",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/gauge/small.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/gauge/small.png",
+      "sha256": "2f080513238eb890c0245069474d8559402992253c0dee03afe72ac27ba30b12",
+      "width": 16,
+      "height": 28,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/gauge/small_med.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/gauge/small_med.png",
+      "sha256": "4fa09bfab04f5e642a3963c79e49884afc006233fcf93d448e7cc53c177b0ac9",
+      "width": 16,
+      "height": 46,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/gauge/standard.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/gauge/standard.png",
+      "sha256": "6d4d6b2cfe1b67c0a80c500cf0f0252dc53247b076ed31b38133338ae8df1cbd",
+      "width": 16,
+      "height": 58,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/gauge/tiny.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/gauge/tiny.png",
+      "sha256": "d27c18e9d2693d014a56476e78ead85ead2115938942e845705adb5fd37263c3",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/gauge/wide.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/gauge/wide.png",
+      "sha256": "68d18ebe2a0d3712e9264e3c08141c38af11f4e674d562aa964a38bda9e0ddee",
+      "width": 64,
+      "height": 48,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/gauge/yellow.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/gauge/yellow.png",
+      "sha256": "3bac2632848a5126f5b73294c1d6c90e69081e2b3e84b68e6c1fe5ab53aed8f6",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/graph.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/graph.png",
+      "sha256": "3ac22f3660975a31f4a64c45eac7098f7d2662309eb61373d7c62326c1dbaabb",
+      "width": 3,
+      "height": 2,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/heat.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/heat.png",
+      "sha256": "ef1ce118611b57955c2c98b1cc6ddfc870ba8e3197f53a8e25cab3d8c08fd3f7",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/holder_left.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/holder_left.png",
+      "sha256": "55b198558db9e8966e63624acb58e2d7fc4fd1d43353ab556649f72fdfc3b1fe",
+      "width": 26,
+      "height": 9,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/holder_right.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/holder_right.png",
+      "sha256": "c4ba9bdaf40c6689d791a5237fff62c4d0f9ca02bce33e7681ccf1ea2a430ad9",
+      "width": 26,
+      "height": 9,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/inner_screen.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/inner_screen.png",
+      "sha256": "622626cd2582d4b6692e7602b3548ebb1787b8399ce69673b63190708b0b16a2",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/items.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/items.png",
+      "sha256": "6ffe33d18caefc32611f85c500ad9e52c4f01d3d039e51b998b2f886c43719ef",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/module_selection.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/module_selection.png",
+      "sha256": "c39afe2b7988d47f5b19579cfd267af4856c6abc5f66715f58cec48a13a40c30",
+      "width": 112,
+      "height": 36,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/private.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/private.png",
+      "sha256": "5e717c51bd96705515cda120a36307dce6a4525c0ac96374f680cc503efc78e2",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/progress/bar.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/progress/bar.png",
+      "sha256": "21ed9a768acfb48d1ffedb7d01fca3b32c42a0f159b2d0def4a374d492fa31dd",
+      "width": 25,
+      "height": 27,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/progress/bidirectional.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/progress/bidirectional.png",
+      "sha256": "c628b9e07f6d3cf94e63b6f0097a9375b9e563f0d43eb36ca2e128e84090282e",
+      "width": 16,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/progress/down.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/progress/down.png",
+      "sha256": "6d7167588988df9aebb1d73c8e48f81254b2aa42bf100fa9458c175ab281e548",
+      "width": 24,
+      "height": 20,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/progress/flame.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/progress/flame.png",
+      "sha256": "3ec62147e8102a6eecea23e9275b1efe228cc46bcf52897543bfa33343c5d4fb",
+      "width": 26,
+      "height": 13,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/progress/installing.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/progress/installing.png",
+      "sha256": "d23565a351797eab5f1322aa9801fe40d615d841fccc5710e9ce830498c6dbe3",
+      "width": 30,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/progress/large_left.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/progress/large_left.png",
+      "sha256": "e808c3bb8c38c01db0eb4bf4b788e0aaf3a2c2521fc8e2e5ba072a864e2ae97b",
+      "width": 48,
+      "height": 24,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/progress/large_right.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/progress/large_right.png",
+      "sha256": "4f29b3e3b4001be178f388d1addaef5c4fb831f5eebd2591e5ad09716fecab86",
+      "width": 48,
+      "height": 24,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/progress/right.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/progress/right.png",
+      "sha256": "b418dae0c00a1ac79403a421be04bd424bf26bf1ab1e1ab19c9e3df2ada660d9",
+      "width": 32,
+      "height": 24,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/progress/small_left.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/progress/small_left.png",
+      "sha256": "2c677e0581bc71ad315f11373bf1a916fb248ff7fb4cffe58dccf0d83a9f8ffd",
+      "width": 28,
+      "height": 24,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/progress/small_right.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/progress/small_right.png",
+      "sha256": "38a075183d9a95caccd07e35fc21bcbfabf8dd21a5ed5a2c7f8cd1bf5be146dd",
+      "width": 28,
+      "height": 24,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/progress/tall_right.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/progress/tall_right.png",
+      "sha256": "f1d0336bb4f7af0a5a8faca1427d344f12d7246179237f0e3478e8a7c3d736c1",
+      "width": 22,
+      "height": 45,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/progress/uninstalling.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/progress/uninstalling.png",
+      "sha256": "4c13b11390cb78efe4b6fc425e332db326b9d86796150fe4eb02ec6771cd2f94",
+      "width": 36,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/protected.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/protected.png",
+      "sha256": "e3c05a4fe772db1c7da2acba6fb2c51b86f8a29ca6774d91f549780c1d8c62b8",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/public.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/public.png",
+      "sha256": "cf827cebbf3d95b491d490330344268c39acb8483b0fabb41169a2a4945e0bff",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/radio_button.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/radio_button.png",
+      "sha256": "963a747fcee74798b9f2990f070f7a188ba48fd01807a64a153367e4c4f49471",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/radioactive.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/radioactive.png",
+      "sha256": "0f4772bf6a5f488cf2b6cbb7b1bb24dd171accd9605fd19cc60c936f631633ff",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/redstone_control_disabled.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/redstone_control_disabled.png",
+      "sha256": "237cc0823d7430253eb057b627fe85aafc496de249e62af7b8b0d4c54ffad62a",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/redstone_control_high.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/redstone_control_high.png",
+      "sha256": "7b2f0f76c1e114d67f795eeb70541364856fd44dcac05638448adf8efa017f6a",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/redstone_control_low.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/redstone_control_low.png",
+      "sha256": "256302447d55d24e9e271ce618a74c72ec70de9b121e773eebaa95027f723963",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/right_arrow.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/right_arrow.png",
+      "sha256": "997504e7d472b36b145d6aaf647ab83373e9ac82de4dbdad19ab25c46f6a2249",
+      "width": 22,
+      "height": 15,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/scroll_bar.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/scroll_bar.png",
+      "sha256": "264c2a5fc959e5b92b8015fe7c57689b0ce12fa3ab8f95470891deaae4c563ee",
+      "width": 24,
+      "height": 15,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/scroll_list.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/scroll_list.png",
+      "sha256": "cb78b33d7ac548c032914e884121b4ced0a0aa0a22782cb67890ac06bf1eff9f",
+      "width": 6,
+      "height": 6,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/security_lights.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/security_lights.png",
+      "sha256": "44a9955e4dcecc94ae712e0642d03ba81b8748156389f12e7a58658c494ab74c",
+      "width": 18,
+      "height": 6,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/shadow.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/shadow.png",
+      "sha256": "70a213096a8a3aa52d8b05ee5ff5f8d14305a01d51f9305d2555880a4a2b458c",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slider.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slider.png",
+      "sha256": "db6582b63470c2c6b23f420681af0782ba81e503b2c9e5af8973874759d94151",
+      "width": 8,
+      "height": 8,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/digital.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/digital.png",
+      "sha256": "9a63d79e682a2e02856d00aa103f5f832df802430e38dca4b62d7b622c881999",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/extra.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/extra.png",
+      "sha256": "6676d12a108261e5b860aa3b66a04205c3983dfc968c4c890403f890e73f0103",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/inner_holder_slot.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/inner_holder_slot.png",
+      "sha256": "8acadd4b71be8565be6263e273ba241ce4545465208c4b8c5905b4ca8ab78b6a",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/input.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/input.png",
+      "sha256": "b3fa4469adb1fd29a6e1b68fb857f7b195f9b006d6b425f4793cb1c151e6236c",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/input_2.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/input_2.png",
+      "sha256": "823898c4d13ba9a721f6051a220155bfcaf7ace06f4492c4040115e7f59b08c1",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/normal.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/normal.png",
+      "sha256": "61fc5fee8496401422e5cc331a075d754d93f1a95334fe67a5bbf67464494a10",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/ore.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/ore.png",
+      "sha256": "61fc5fee8496401422e5cc331a075d754d93f1a95334fe67a5bbf67464494a10",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/output.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/output.png",
+      "sha256": "a0f4cb0e76b5beef7a9db7c08e91e87b82fed6a87b0855539286e585c49d8a10",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/output_2.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/output_2.png",
+      "sha256": "fa9a7805a8cab27962a8a74eba5b11ced09b9eea78da13a8d740f6fed1bf352b",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/output_large.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/output_large.png",
+      "sha256": "c704012ef442f88b8a1a06c5c54cbc80a91a246d8b07e14b0b30f6394640f1b1",
+      "width": 36,
+      "height": 54,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/output_large_warning.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/output_large_warning.png",
+      "sha256": "6e97f2f62d6ab6a7c46376a124a1e36a2d812ca4b73c9f31e1d2d68e669f8983",
+      "width": 36,
+      "height": 54,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/output_warning.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/output_warning.png",
+      "sha256": "20c50a009bb89c23ed585cb04ce253fbb8b70f950fe6f539f0d2e8f56dabff93",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/output_wide.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/output_wide.png",
+      "sha256": "d4b53b2dbf25f5eb550dce14ec86b897ac65c9e9461ed80e095a24bd95e00212",
+      "width": 42,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/output_wide_warning.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/output_wide_warning.png",
+      "sha256": "70f77ade58c1c90a2cc6a5a19636af6d269f76901aebe6a1bac4cc8e00044b00",
+      "width": 42,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/overlay_check.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/overlay_check.png",
+      "sha256": "502946bfed7a7235f21054c138c8cf0475814cc5464bd844fe0c1680eae75646",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/overlay_formula.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/overlay_formula.png",
+      "sha256": "d98801b20982e8ee1a1ae55c4c12bf28d65789f78a197547b92f4e018818a661",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/overlay_input.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/overlay_input.png",
+      "sha256": "daae6eb67251e7ff5ca4c2420a1cd4d7483f7ddebe53839b86d50e66d132a169",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/overlay_minus.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/overlay_minus.png",
+      "sha256": "51242991235180ddbee2783d2cc18357b343b3c83b80f0842ca2935f5ea80815",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/overlay_module.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/overlay_module.png",
+      "sha256": "405730e25e4e47abfdd7285e2b28cbdd3b6dd1fdf5c0916b0b72806b8b95aca7",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/overlay_output.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/overlay_output.png",
+      "sha256": "cae193da1bda484454f90139f447776ebe7fc20b90f8b168b4c7c45064875e19",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/overlay_plus.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/overlay_plus.png",
+      "sha256": "a789de5d7c9b4dbe94fbdf030d4331b0be6318227e06503474cfa0e3c3df439f",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/overlay_power.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/overlay_power.png",
+      "sha256": "c87596c769233dd9ac829815cc7d0a27342b884e9cdda13dc518cf708fbcc5d6",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/overlay_select.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/overlay_select.png",
+      "sha256": "d5490179c1ac1ad75ad9e42031eb961b037823a27874bd19aa3acfcf026876a6",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/overlay_upgrade.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/overlay_upgrade.png",
+      "sha256": "6e604dd07df5ef3c3a31ad8680e893b234ebae7efeb514501ef13515a2f41f45",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/overlay_x.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/overlay_x.png",
+      "sha256": "de823fdcc1cc825aed7c438be63748d16320310b375cd03c15362e185b5c9d55",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/power.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/power.png",
+      "sha256": "d2d6d1718cd856da4275ace6556f64bbc8adea4aa41ee001a473c09a4aa0ce89",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/slots.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/slots.png",
+      "sha256": "ce333b18608aa15f670c67936dcbfa3d13f10ae44b5e974f85863186cce6a3d6",
+      "width": 288,
+      "height": 288,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/slot/slots_dark.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/slot/slots_dark.png",
+      "sha256": "ae1cf01dccb8d131184e8fe67804c92a1f57c1039d0787d5d856ec0ebead6d79",
+      "width": 288,
+      "height": 288,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/smooth_slider.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/smooth_slider.png",
+      "sha256": "13eb4fa0fd92498ff03f13f73f2f45d3da0d98ffddd8fad166ee45d5d8036ba5",
+      "width": 12,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/sorting.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/sorting.png",
+      "sha256": "d335e4101bffcad42699f3972f8e93ab350dcf741b453361468a2241065b3aad",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/stats.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/stats.png",
+      "sha256": "613ccd91df6c5f3716f41e7c5c2fb080d30ab6caff76af58fd127404594757bb",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/switch/curios.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/switch/curios.png",
+      "sha256": "29c3df897fd207867eb2e7a8d0c58a28e16f39b15b081a7ca3f5be624a6ecad1",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/switch/eject.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/switch/eject.png",
+      "sha256": "803133c5d53b5034dcba2a661cca54bb7b3066e7e2e4d92b38ff81146de48240",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/switch/equips.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/switch/equips.png",
+      "sha256": "018a606595435f1555b548dbb8bb180d92ba9dc2b952965447bbca8069f804b7",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/switch/input.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/switch/input.png",
+      "sha256": "ace39f25e140804c7fc4cc9ecc20654c2a261e472c77fe4c17f958a3560e3f9c",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/switch/inventory.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/switch/inventory.png",
+      "sha256": "47cae33e9e80ff43b5771243d630f2a9ff86b572c4ee955d0ad8780916c9259e",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/switch/inverse.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/switch/inverse.png",
+      "sha256": "cdba958e9ebcbf0537d2ca461389de588fa7032c8877301fb702f331febce3e0",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/switch/silk.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/switch/silk.png",
+      "sha256": "b2bb116dc43d88c93bd566de28672212fb4f46b9a0ac6ba11a081b2b7b496fe4",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/switch/switch.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/switch/switch.png",
+      "sha256": "fc6973151e08268596f4d262a0f07f80ac812ad43f1f099736ce4e7165f44c90",
+      "width": 15,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/tabs/energy_info.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/tabs/energy_info.png",
+      "sha256": "78b7b29e247e06392697c9091f1e98ea3cdf4cb4d270047489d1439aff92fca0",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/tabs/energy_info_eu.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/tabs/energy_info_eu.png",
+      "sha256": "7b148c139bd3643fffc87fdbb3ee3ec0ea78dc9c1005ddfe28df21ac8281b08a",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/tabs/energy_info_fe.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/tabs/energy_info_fe.png",
+      "sha256": "8e8f43ae91a1c3ddd8f0186e52c735b7cf68bf890364e5ce119c5a892cd25315",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/tabs/energy_info_j.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/tabs/energy_info_j.png",
+      "sha256": "142380f4540e23ef965975e7b132fd452273989d4c515efdf46516fe76e14b35",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/tabs/energy_info_off.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/tabs/energy_info_off.png",
+      "sha256": "15e4b10b2b9c553e7d85868564589d9d104a481af25d9c6e636ff9e50d012c01",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/tabs/energy_info_on.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/tabs/energy_info_on.png",
+      "sha256": "00db4865efd138786144ee3b683587035b14b6c034820108c8ed36eb427b0381",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/tabs/heat_info.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/tabs/heat_info.png",
+      "sha256": "3e10bed4c995b74556f136cd840e3a8916aed9be857421929f9b532f95b78576",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/tabs/heat_info_c.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/tabs/heat_info_c.png",
+      "sha256": "4034389718f375bbf95db926c641162aba34dcd7eab9376fdf861d33836bdd75",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/tabs/heat_info_f.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/tabs/heat_info_f.png",
+      "sha256": "eee5a4a92cb9aa346c080f15ab6c21305292e2c6ecc0120af2b3c46cb41ef8d4",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/tabs/heat_info_high.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/tabs/heat_info_high.png",
+      "sha256": "0fa743caa2dafe540f188fe0fc64bdb2891b9838367703171d99b3485751dc7e",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/tabs/heat_info_k.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/tabs/heat_info_k.png",
+      "sha256": "1b3140af571217dbecf067edb23c95b883a6310debea03bbc98b0dc235407cb4",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/tabs/heat_info_low.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/tabs/heat_info_low.png",
+      "sha256": "2827e777b6d11cd6a760b98c1bd2bc8493d15a987b4d928fc99e3f7093913ac1",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/tabs/heat_info_null.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/tabs/heat_info_null.png",
+      "sha256": "1ed0e6b22d28a2db869d4738e35ce9fe990cad648b6c885a3d27ce6adc3f2a76",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/tabs/heat_info_r.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/tabs/heat_info_r.png",
+      "sha256": "20a0fea6042ac5b834f3db6194e500f9fdfaa575b651677948350b13e61c36d9",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/tabs/heat_info_stp.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/tabs/heat_info_stp.png",
+      "sha256": "eece60eb9a4c71a5d347336efdb8f4d1dfa16f7685287454803a3222ee8c76e4",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/tabs/warning_info_left.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/tabs/warning_info_left.png",
+      "sha256": "6bb05c814da2acda13ce253c0339159d6ad128e4cb9a8ac641ad5467980b1738",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/tabs/warning_info_right.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/tabs/warning_info_right.png",
+      "sha256": "d8e5d9e9ae06a6b4285cc7dafa2615e8242eae06ed981be1bb1947d0488a8aee",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/teleporter_needs_energy.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/teleporter_needs_energy.png",
+      "sha256": "374ea8e869f638ce5e953810b5f89cd88566a6390a04be811b4534c7c97d020e",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/teleporter_no_frame.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/teleporter_no_frame.png",
+      "sha256": "c09a1ea3cc817f610f946cf9a4cd27477e97d8096c56ddf2a52254dd3df51cd8",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/teleporter_no_frequency.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/teleporter_no_frequency.png",
+      "sha256": "d27c690b89b1d7d8d52e0c1fac9d1069fbda27afecd32f8784388f704a9179ce",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/teleporter_no_link.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/teleporter_no_link.png",
+      "sha256": "68f3fd961651a480305b880557d44f2a2c00ec5494d9d4841b29cf875ece1d62",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/teleporter_ready.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/teleporter_ready.png",
+      "sha256": "94225c717e9671ae7ab733a6d527d247312e03d3be0821bfaa0a1ad8cd58e987",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/transparency_grid.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/transparency_grid.png",
+      "sha256": "7ea9f739351fc6061e1b9c7be3330ab116bbeffff9fb270fa3e5a134806da3de",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/transporter_config.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/transporter_config.png",
+      "sha256": "ae63c3ec00279f2d517cc6d9d492c90f2b7ad2a6afff7b69cdca3438d96eb072",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/up_arrow.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/up_arrow.png",
+      "sha256": "61bdf2bb20ccf57972a97cf689a0b8d0bc9373c83ba17e060ae43621148a8907",
+      "width": 8,
+      "height": 10,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/upgrade.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/upgrade.png",
+      "sha256": "7c14af636e1df644cf72cce7376031c3664c9b768997903f038a2cc38acd7491",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/upgrade_selection.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/upgrade_selection.png",
+      "sha256": "537c3d4ebf0c0da98740797110eda66f5b3d8c25e7f6c2e619074387c8fa0110",
+      "width": 100,
+      "height": 36,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/visuals.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/visuals.png",
+      "sha256": "410a61a1954157a9b42a2cf1846663c92b219f0d67b31fd1dbeb2346ea8b9de0",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/warning.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/warning.png",
+      "sha256": "3428a8f96010b577d73400ab7603bd9a425b2f9fcdd92d5b60ff6a49ac0f0277",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme/warning_background.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/dark/warning_background.png",
+      "sha256": "027a6b490710e6723d823576aadb5cb352b97f4b870905d709b3ff2cc2ff7cff",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/amplifier_contents.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/amplifier_contents.png",
+      "sha256": "9ddea203146ed57fd92fbbf7caa847ab03b89fd401bdfb0a7612d4276d103448",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/amplifier_entity.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/amplifier_entity.png",
+      "sha256": "35b15f3f266f190de7213a5bf4593b53ad40455ac8e32f6b7b463b96117420f1",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/amplifier_off.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/amplifier_off.png",
+      "sha256": "5518facbe029df35ad12f7f4a4f5392260eac513360b07bf74abe45d245a36be",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/arrow_down.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/arrow_down.png",
+      "sha256": "42293f2edad68eb7845abe8fcbcd21a018fd3b40f0c1b0f8db8e8bbf6495af57",
+      "width": 6,
+      "height": 6,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/arrow_selection.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/arrow_selection.png",
+      "sha256": "985eefe4208cda3f547206e7ee7cbe56a80fad4c645e4ec6a66fa7ddd2b6494f",
+      "width": 33,
+      "height": 19,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/arrow_up.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/arrow_up.png",
+      "sha256": "a964b3467d4e224b553c66c98a3304618bf558a6ed9166b3fb3c7cd67c5391c9",
+      "width": 6,
+      "height": 6,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/bar/base.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/bar/base.png",
+      "sha256": "30a5f6ca26fdf92e327d971f0dc90da915440ac56a388bfe224934913fba8696",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/bar/dynamic_digital.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/bar/dynamic_digital.png",
+      "sha256": "765dba6a33b96530af09b9b1b6ae09270c16d3d5e3fcaf2677e7d8570b9d56ce",
+      "width": 2,
+      "height": 2,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/bar/dynamic_rate.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/bar/dynamic_rate.png",
+      "sha256": "09d374babfd916230501a991b9a71eea595aa9444538e35ae135d8b455aa026e",
+      "width": 3,
+      "height": 8,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/bar/horizontal_power.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/bar/horizontal_power.png",
+      "sha256": "ca6d12c133f497eacf718679913f7f76e18f40abe30c098561ed744b7b0b063e",
+      "width": 52,
+      "height": 4,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/bar/horizontal_power_long.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/bar/horizontal_power_long.png",
+      "sha256": "8d50d745d2efd85f9c5ee92100ecde17b853ae25021347a98f7fa2d26a98789b",
+      "width": 79,
+      "height": 4,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/bar/horizontal_rate.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/bar/horizontal_rate.png",
+      "sha256": "36b871c01dc8c85133da923e4c7a6120b272ac383ce53671f770243d8b3be2e2",
+      "width": 78,
+      "height": 8,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/bar/vertical_power.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/bar/vertical_power.png",
+      "sha256": "977d180d61cdef8cc7c5d1961186ec969b0d250655193dea229991554a32901b",
+      "width": 4,
+      "height": 52,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/bar/vertical_rate.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/bar/vertical_rate.png",
+      "sha256": "66f31107019ae00602a34a2f2bc56219c7fbd0f473d132e286f1e5d6d209ac45",
+      "width": 6,
+      "height": 58,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/base.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/base.png",
+      "sha256": "38a9a0f206cd0d20bd74aa7c41a4817afd87a82e051ac56eea5630a842966a16",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/big_lights.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/big_lights.png",
+      "sha256": "db61221659612893c84c0b4a4fa6a7acd4c82cc7132fcdf9dd0837e439644132",
+      "width": 24,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/blur.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/blur.png",
+      "sha256": "64276072ab116c6bd46019496653beb9e4cb90327d3e7797f86e9476079d0ac8",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button.png",
+      "sha256": "aea91177238d017fb3883c5861e865f10664aac29d3e84100bfc6d7eb0aba0fb",
+      "width": 200,
+      "height": 60,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/auto_eject.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/auto_eject.png",
+      "sha256": "ca8145a3403bb4f9ed8500807fa7c505fdcda72c9d5b221dee1ee81d1f696cec",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/auto_pull.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/auto_pull.png",
+      "sha256": "a67b3654495cdc4aa61b7641e1b3038cbb6e67570611f3e78c84dbc47f876a95",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/auto_toggle.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/auto_toggle.png",
+      "sha256": "6961488af14401e385a2244d6fed94e6d2f87618c8a3a0348fb1bd1970b059d1",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/back.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/back.png",
+      "sha256": "1ae48a3efa0279a6f85047891d1573122f4fcc5e505be6b74c9abff03d39b94c",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/checkmark.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/checkmark.png",
+      "sha256": "eb0b430b945c8593db120d154312242b7d3c92e329352ca9e25733597e286272",
+      "width": 12,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/checkmark_digital.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/checkmark_digital.png",
+      "sha256": "f9dbb6780eb98c0127a07164873bf127f4ed95ddd38e61cf0e9099f67b2aa589",
+      "width": 12,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/clear_sides.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/clear_sides.png",
+      "sha256": "671f594513a2abc6ec432d5ee34ad64866e58e44f49f04801c16ece6eda7d4cd",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/close.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/close.png",
+      "sha256": "e0ee5c6b68f8c77ba35dc2f80b6dc5fabdc62503024ab40072c25840890a0537",
+      "width": 12,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/config.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/config.png",
+      "sha256": "9c4e2eec3daba5572ef4b7c3486dbb6bfd1a30fc7f7cf3a96e82fce23089867d",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/craft_available.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/craft_available.png",
+      "sha256": "b139ded1100be452dba56510d5cecfa0e40b68bdcad5dd77e57cd03f5185124e",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/craft_single.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/craft_single.png",
+      "sha256": "c2b5e6c070656dde9a35818b2daba4ff98af26591b6ec0c94a7ebe369166a52a",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/crafting.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/crafting.png",
+      "sha256": "c248ac480cd40a4c129aadd188e7552cc617b5fb8fad17df8438d0d420b4a93b",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/crafting_in.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/crafting_in.png",
+      "sha256": "46bd65b28f30336b75f83f1c4595ed6764e51f86259260ad657a456fd2e4e081",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/crafting_out.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/crafting_out.png",
+      "sha256": "61f03cad0c8640bb7173f8bc962d29104ecbff392910b267d7463d87fb5c60fc",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/default.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/default.png",
+      "sha256": "135283ae11e9024fcaa30d60afe10ec9d04d8ec0956cfb7bd04966946d51ee46",
+      "width": 11,
+      "height": 11,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/down.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/down.png",
+      "sha256": "f3f0de842afcf7da2655a20b0246bbae17c9872e25e83c5ae090c70b71ec2244",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/drop.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/drop.png",
+      "sha256": "be2f6505108a6640bcf5ca09453001ab55681be79834e84cdd52a82dc9330416",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/empty.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/empty.png",
+      "sha256": "f5581650c95356f6fded0f94364b6b17f3da15c9c9a90c2e59fab3360a8c250f",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/encode_formula.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/encode_formula.png",
+      "sha256": "ac137a1636302af4d2a698256cb5fac6fb69ffdec67dbf13ed8d2d1839a64ea7",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/exclamation.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/exclamation.png",
+      "sha256": "5f818fae84be423b81412da5800ca2a316dd94e40e229095f056179b86cbef61",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/fill.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/fill.png",
+      "sha256": "642653311521ccd8c8478e0165ab017bd334c65572302582f1a52abaceb84565",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/fill_empty.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/fill_empty.png",
+      "sha256": "ef7f2fbc1fa9480a3b97b5cc7914a3ce45ea52d390a1229f6edcce935e8818ab",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/filter_arrows.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/filter_arrows.png",
+      "sha256": "b9c801cd9a75d191e66fee1de9ec49c28f6aa6fe6a3b44dc374c804780808a53",
+      "width": 22,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/filter_holder.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/filter_holder.png",
+      "sha256": "58776f142f0c5e6b4a729165d6c9d2f3b49569d7fdb6cb579947cf78c9c6e4c4",
+      "width": 156,
+      "height": 58,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/follow.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/follow.png",
+      "sha256": "1a983ab96b8536bbbddcf81147910ebec8a1fc219b106e498828c7b6ba940a09",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/fuzzy.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/fuzzy.png",
+      "sha256": "522e5257aec451a70a79ee09f7b62bb5c813eacc55da5c48608169bd4afce4e6",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/home.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/home.png",
+      "sha256": "f89e0c04be50a01eccb21834f8dc03bfa340f041d941b308de153bde2231e0d6",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/inventory.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/inventory.png",
+      "sha256": "7674c28d62c2d0e054c65cbe783cb01e1902cf5972461be323ab686f004ca07e",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/left.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/left.png",
+      "sha256": "17d4a2da430f67e5722826cc5396a68ff0495ba9b55a5e1a9d9612e0b29220f0",
+      "width": 12,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/lists_holder.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/lists_holder.png",
+      "sha256": "b4a8f525bbe68e5f5d2f9dda27c3b86931fa53acd15dfb63a6de229be0662273",
+      "width": 131,
+      "height": 58,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/main.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/main.png",
+      "sha256": "f8697abeb5e050ead72ee526a8276205942c8216524f78bea36aafcf11e20643",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/minus.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/minus.png",
+      "sha256": "022117a778e9fa1ee27c43cba5b9cdcb56c9db57e5569ba9da10a545c5529419",
+      "width": 19,
+      "height": 9,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/pinned.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/pinned.png",
+      "sha256": "ae97f0d06c19c0db82e2452517f506441ee87791fc610d7abfb2fea00f163e65",
+      "width": 24,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/plus.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/plus.png",
+      "sha256": "6b3bdb513e4ef688f5d3a11f843cf4750c6ad1cbc1e53903c739b9e5de8fbe88",
+      "width": 19,
+      "height": 9,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/private.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/private.png",
+      "sha256": "7dce9348c842b95341efda992d812b0056c5c6c5dde83a99bc1e31921a232e87",
+      "width": 40,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/public.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/public.png",
+      "sha256": "11e70070dc921e030104e6e3f5560e70459562a0107d84c3044858163f4cfffe",
+      "width": 40,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/recipe_viewer_frequency.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/recipe_viewer_frequency.png",
+      "sha256": "9c2f776f872b44c5ff34b01dd9bdfb65f9ab6a7ae4b253354d2ae3a8760f720c",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/recipe_viewer_inventory.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/recipe_viewer_inventory.png",
+      "sha256": "99e297c0865e12e54e01a7c628f0c1536d59dbc19cd03535c4dea09d9b2b81e9",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/rename.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/rename.png",
+      "sha256": "2935b39815e552ee6f4978656bc846a35e5f2728acbf3314daa73d64b169447e",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/repair.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/repair.png",
+      "sha256": "64b71e442092852cedad8cf791bca3f136840626390a4d8c01c326d2a9f163df",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/reset.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/reset.png",
+      "sha256": "b969a8b62faab639426103440c13604168f1a4c556ecc359809c8adb76a31f81",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/right.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/right.png",
+      "sha256": "52b8bc4037939f41b7688c87a97067cf9fd84629b72b2c9d5bd07a4ba99dbb57",
+      "width": 12,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/round_robin.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/round_robin.png",
+      "sha256": "a64ad710bd6c5c5d18cf11c9c01699437ee30d07566f9c7cb809c01c53dd2730",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/searchbar_autofocus_off.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/searchbar_autofocus_off.png",
+      "sha256": "96ddc71349d8d30db1d09c2a97c22cdfa35617b23ea8ac48e5659e407e8cb586",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/searchbar_autofocus_on.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/searchbar_autofocus_on.png",
+      "sha256": "757ed357bf13a8cd7c967a312d245a9dc8bae2f218b0f63760c9c5d3d908fd9d",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/silk_touch.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/silk_touch.png",
+      "sha256": "56f84dbd5796f0a8d3359887f7ef7edc8e2579da2a9c5332bf0294096f2c83bd",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/single.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/single.png",
+      "sha256": "15b636f2a5fa636c7c9a0b28f6ed0735a2503f5bb4eb137192244726ea3923f2",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/skin.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/skin.png",
+      "sha256": "e6e9919c48d64f55d7dd760d938a1bb48acbcb16a6dc26ac9694305a6aa7c110",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/smelting.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/smelting.png",
+      "sha256": "5e5d87f498d1889564c2ba6aac45f3ac01a5083da56a50c9c1c9c674ca98b1fb",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/stock_control.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/stock_control.png",
+      "sha256": "f2f55800c71d2f3c9d5b9446f6b6b4e7fcfa9889aeb56bebaeb0c14c874787b3",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/toggle.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/toggle.png",
+      "sha256": "0ab453ad2e5c6c5f9090f6114dbefbbc4027d3ab48ff5898b41f692fc1c112a3",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/toggle_flipped.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/toggle_flipped.png",
+      "sha256": "5c887f0608e03e5a161ac43c5790a78fa08652afdea229cbb1f1a00dd59a6329",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/trusted.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/trusted.png",
+      "sha256": "90ec82e9f8ee39f0376041650401107b0424fc5a0bbb88d5e80183cdcd0b7365",
+      "width": 40,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/unpinned.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/unpinned.png",
+      "sha256": "bce55666007f8de4556613391ae5cbdda3d5b021b2d70b7a7fe35bee19b103b7",
+      "width": 24,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button/up.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button/up.png",
+      "sha256": "b5580c7ac722d8141a952e2aad8268be441152f0e445787ddcd8a0bf7de85732",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/button_digital.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/button_digital.png",
+      "sha256": "b3d8a035077ebeedbbbcb353ebe7a6a2073d9277e8ae71cb2f0c6f740a25cd9c",
+      "width": 200,
+      "height": 60,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/chemicals.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/chemicals.png",
+      "sha256": "00d7c5b6b8073aac23fb7f68580af81702ef9afc84677c1200a970627f167d02",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/color_picker.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/color_picker.png",
+      "sha256": "379108b08659e470cbc415e8621bcd58a2e615a6e360290ac9e87512136d4f5b",
+      "width": 12,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/compass.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/compass.png",
+      "sha256": "7e88527f2c40a4f75be93b012a73a2cf357dcaeb4f5247cd374388cd275b34bf",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/configuration.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/configuration.png",
+      "sha256": "0f50d161cc67a370b7efc3979160806a47974afd058ffcd26b4d209995dc7acf",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/container_edit_mode_both.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/container_edit_mode_both.png",
+      "sha256": "752ee86bbdc87cde5aab8961926d02a94581ab6492898e3d24a116de5fa47a17",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/container_edit_mode_empty.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/container_edit_mode_empty.png",
+      "sha256": "51277651f6f4749dc2d303e7b9987d20a790a241f74d263eec8e18e7e276135f",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/container_edit_mode_fill.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/container_edit_mode_fill.png",
+      "sha256": "22415d25bcb30d067adc82e0ee80e8ee4e62dcd6a021689914135e14e5c6c15f",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/digital_text_input.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/digital_text_input.png",
+      "sha256": "6461c141bdc50c9f23a647c67218b639ec11562dacf2049b4a3908a960635d8a",
+      "width": 4,
+      "height": 7,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/down_arrow.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/down_arrow.png",
+      "sha256": "5f092581d5010a40f59a3a9ddde195d59704f61381a010c634409cd46d3aa990",
+      "width": 8,
+      "height": 9,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/dump.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/dump.png",
+      "sha256": "8059ee3deac0584ab9432bcf1a575a3a5d0d2be69771e3fe2307728947fb705b",
+      "width": 21,
+      "height": 10,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/element_holder.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/element_holder.png",
+      "sha256": "55235a4c1395722d58694e9da26d2ea01fef40d3411c33d4caf4aeae718586ee",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/energy.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/energy.png",
+      "sha256": "544d6d4fab8303bfa20d531b0d4a68f10861f518f1fee51de8d233820a16ce1d",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/fluids.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/fluids.png",
+      "sha256": "bd7315a05f0c9a6bf3960967aabb89f801a8a6321330a26be46a3bcd2588b1cb",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/frequency.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/frequency.png",
+      "sha256": "58a6d6089fdeac90ed5e871346dabd5786642d04ca3008a482d89c39eb16280d",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/gas_mode_dump.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/gas_mode_dump.png",
+      "sha256": "27e58c2097430f83dde7d5eb878aba15399e510b7f09ba7f992aa2db62a1c418",
+      "width": 10,
+      "height": 10,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/gas_mode_excess.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/gas_mode_excess.png",
+      "sha256": "1fd19f49bc8c0ed5573ac242c2ec4a015bc43979bbef6af77f1e7c89c0274d7a",
+      "width": 10,
+      "height": 10,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/gas_mode_idle.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/gas_mode_idle.png",
+      "sha256": "bccb22c281af8540fe259418ca3999694801681448f50732005025619997b289",
+      "width": 10,
+      "height": 10,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/gauge/aqua.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/gauge/aqua.png",
+      "sha256": "4f22c1d80220543a7aeaf82ce1df36eeed6a4a45a8f3980a2f6bda21e3706d69",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/gauge/blue.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/gauge/blue.png",
+      "sha256": "c1e6f200971f5185593ad152a6c241d43c8cb33c4d872e80510e43d9d617a3f0",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/gauge/medium.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/gauge/medium.png",
+      "sha256": "172c7b86969e378c13a0c1ee528804779fcc361a9a112683ead73334124e7242",
+      "width": 32,
+      "height": 58,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/gauge/normal.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/gauge/normal.png",
+      "sha256": "ecf5030f1111a7b26e441869bd42ebfa9f8620dadbd093501c6aaf4a84492709",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/gauge/orange.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/gauge/orange.png",
+      "sha256": "e85482918dbdd4c0b76c9d76650c162da7aa75f33a89038124fb3d0e924c8d0e",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/gauge/red.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/gauge/red.png",
+      "sha256": "49c6ea674de348134753059ca0db3895d8d20de1781f65bd1bdfbafcdee0000b",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/gauge/small.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/gauge/small.png",
+      "sha256": "247f372c022f74042aac0d731df0c26ba7470b3e4f20c0a6495772c33aec416f",
+      "width": 16,
+      "height": 28,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/gauge/small_med.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/gauge/small_med.png",
+      "sha256": "72f7800972603e9fb94670e8ec498e90b66427b4156d366778ab6c697fafabb5",
+      "width": 16,
+      "height": 46,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/gauge/standard.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/gauge/standard.png",
+      "sha256": "77bdff3921cdba9f3c5d814172990b2bac56565c3a896f6fcdb149a7491ac2d8",
+      "width": 16,
+      "height": 58,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/gauge/tiny.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/gauge/tiny.png",
+      "sha256": "426d83f535c297e0f817a73afb811b7c2a0bbc1a6633b88fb1337b2eb90df255",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/gauge/wide.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/gauge/wide.png",
+      "sha256": "fd8b5290be80cb576b3c45a66483e0d5a23ad5d925f7c1205a6bb16179ed2df4",
+      "width": 64,
+      "height": 48,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/gauge/yellow.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/gauge/yellow.png",
+      "sha256": "ee69714be7544dfd28c5b9ba13cf03026c5764dc67d553b370527cdcb5220c71",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/graph.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/graph.png",
+      "sha256": "3ac22f3660975a31f4a64c45eac7098f7d2662309eb61373d7c62326c1dbaabb",
+      "width": 3,
+      "height": 2,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/heat.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/heat.png",
+      "sha256": "c0089a38cc602ce2b93a6dc14481069526b9c4e853b36730dc5047f01d28d07a",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/holder_left.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/holder_left.png",
+      "sha256": "9db9b76bee0dc780dfa375884df0fcc3cad9cd6bd4aea4c19a13100a855cd689",
+      "width": 26,
+      "height": 9,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/holder_right.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/holder_right.png",
+      "sha256": "caff340f6598983a0c29d44df9ab458c194d5ed292d7810382b7b94bb7d15b2d",
+      "width": 26,
+      "height": 9,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/inner_screen.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/inner_screen.png",
+      "sha256": "2f73beb815e980c8361a7450b447902a72b016bf3bc945b4d89511b345f53659",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/items.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/items.png",
+      "sha256": "6f526c35372666757215032f7867fa4fa070458e79bafada250490f245614786",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/module_selection.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/module_selection.png",
+      "sha256": "ac3388d5b5f582f6d66d7fc2277b63a17b479bcb8467f87456656850980a0d30",
+      "width": 112,
+      "height": 36,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/private.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/private.png",
+      "sha256": "e14cb99ee2086e68c8ec0b27c4ec4a2b81f6883cb246a1da9690c8952d769afc",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/progress/bar.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/progress/bar.png",
+      "sha256": "55cd54706046dce8f32adcabe50c292c5f6f97e3a1b2536c99b3f7dc9034d96e",
+      "width": 25,
+      "height": 27,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/progress/bidirectional.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/progress/bidirectional.png",
+      "sha256": "d63a8bdca7811d39b7f8405420b98c16d832a541f960737490fc626c0e9fb0fe",
+      "width": 16,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/progress/down.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/progress/down.png",
+      "sha256": "dfd5a998ecba5c317f8c5c24a5930d7a4a02105643ec7777821aad1173b7bcfd",
+      "width": 24,
+      "height": 20,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/progress/flame.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/progress/flame.png",
+      "sha256": "4e45c09abb754339d386c69daf3b6016cefb84f28477bcf6fe05d8edcb2dbaf2",
+      "width": 26,
+      "height": 13,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/progress/installing.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/progress/installing.png",
+      "sha256": "caa1fdc35f86a38e302fb396a0b4f61e7e8e332a669482bc30bf8e132ca45556",
+      "width": 30,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/progress/large_left.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/progress/large_left.png",
+      "sha256": "c4f2f5935a3853e889550865ba8297c90e270aef7cf0805067acdecd577865ac",
+      "width": 48,
+      "height": 24,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/progress/large_right.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/progress/large_right.png",
+      "sha256": "89a67083f8d8a4c66acf079bfedec3d82cdfee6e172b95f077264d31822cb493",
+      "width": 48,
+      "height": 24,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/progress/right.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/progress/right.png",
+      "sha256": "53354f711e2c815609b59cf473f695d37f231423bcb200d9529650f645f68e6a",
+      "width": 32,
+      "height": 24,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/progress/small_left.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/progress/small_left.png",
+      "sha256": "cfc02b331acc281c75a582641f753c2333141f99245d1af4da0729dacc9835d4",
+      "width": 28,
+      "height": 24,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/progress/small_right.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/progress/small_right.png",
+      "sha256": "f89e472d0ed13535271ff995c76909274da46191a1a2ef00e3ebe40d10ef940e",
+      "width": 28,
+      "height": 24,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/progress/tall_right.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/progress/tall_right.png",
+      "sha256": "d1d3560716988c9b5b0e2284abd6551d2e0696f0636e6f08ed9ff02603282bdf",
+      "width": 22,
+      "height": 45,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/progress/uninstalling.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/progress/uninstalling.png",
+      "sha256": "4d0e27c8d6d40105fda50b5d400776253892d91ec4a4882e90828b44ae20ebee",
+      "width": 36,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/protected.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/protected.png",
+      "sha256": "79fd99d51e975947700081921a6638f102f6c4f5d238fc19b03539d121a97792",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/public.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/public.png",
+      "sha256": "397d6d4b9f028ed71840170b528363024bd98e901970bae228d8efdd33c317b4",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/radio_button.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/radio_button.png",
+      "sha256": "c1df0da9a7a6f4d707817f3b3f017088fc8381040d193e89ae5f14c12c0213cb",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/radioactive.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/radioactive.png",
+      "sha256": "3ab5190992946d421b7eb848455e0b144e2068ab7124b3e8e73013e9d745df88",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/redstone_control_disabled.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/redstone_control_disabled.png",
+      "sha256": "77951772f0cb86ef3ffd7e6acae2d1eef23ec251121ac923e8966337919def8b",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/redstone_control_high.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/redstone_control_high.png",
+      "sha256": "b7a653ac31cda603ff6ecd02b89b8b8827f7cd0b845cd455f13f6e744ba98972",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/redstone_control_low.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/redstone_control_low.png",
+      "sha256": "02a73556f01bf8a2a25a1de01fc9479a9504607e16ded1a41f6bc11ff4c9ea12",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/right_arrow.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/right_arrow.png",
+      "sha256": "e3940eea680dad7f532fe722893a25c48e6ab8ff6bf6fdf37935175836b6f605",
+      "width": 22,
+      "height": 15,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/scroll_bar.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/scroll_bar.png",
+      "sha256": "1532349d5af7b31192a3d442d1114a4e2a0979afa2fd3f031bbaeb4613cd2bbe",
+      "width": 24,
+      "height": 15,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/scroll_list.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/scroll_list.png",
+      "sha256": "8ef731e56f17b51b11dbd2ca51816d728085e86e796002092ea1c733fdc53a9e",
+      "width": 6,
+      "height": 6,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/security_lights.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/security_lights.png",
+      "sha256": "cd0ac21683d0e52c4258ec2fa1477b7ee616cd1266a98a53a81fc1efaa6c459a",
+      "width": 18,
+      "height": 6,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/shadow.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/shadow.png",
+      "sha256": "70a213096a8a3aa52d8b05ee5ff5f8d14305a01d51f9305d2555880a4a2b458c",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slider.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slider.png",
+      "sha256": "4cf25b8e8feec0e25bf23f94ba69199551dad02cff2a3c5de4480020b1d6f0e5",
+      "width": 8,
+      "height": 8,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/digital.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/digital.png",
+      "sha256": "9a63d79e682a2e02856d00aa103f5f832df802430e38dca4b62d7b622c881999",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/extra.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/extra.png",
+      "sha256": "c972088cc97274fe13e525f173fa5b704292be8dc40041ab0a4b15a95c581e57",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/inner_holder_slot.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/inner_holder_slot.png",
+      "sha256": "02e85284c24d6522ef01f717eefa9a0bbd05e27a146a34aab0ae63e1dc043db7",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/input.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/input.png",
+      "sha256": "9272864dc12f8ba250a1dd3d14125e56507f7292c0876b9c8b176ecdef0009d4",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/input_2.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/input_2.png",
+      "sha256": "025448e1afe58d083ae42cca529a6e45d57a16af318e430de397bfd9fc4b94d2",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/normal.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/normal.png",
+      "sha256": "99caac4edbbc73858a4826b44f030f2a9c34f368163249b8abf75e474f7a0132",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/ore.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/ore.png",
+      "sha256": "99caac4edbbc73858a4826b44f030f2a9c34f368163249b8abf75e474f7a0132",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/output.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/output.png",
+      "sha256": "e28bec3a238170fa06accbec2e39b45ed50de816df875a4fbb9a4f1514aa358c",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/output_2.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/output_2.png",
+      "sha256": "665356284823dbbd607effd1a15c6517054692355dfd6a0b27e70ccbdd885562",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/output_large.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/output_large.png",
+      "sha256": "a8d302cefd90171062013f3f647bb7a162124984581813dccf965561d4ec5070",
+      "width": 36,
+      "height": 54,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/output_large_warning.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/output_large_warning.png",
+      "sha256": "6e97f2f62d6ab6a7c46376a124a1e36a2d812ca4b73c9f31e1d2d68e669f8983",
+      "width": 36,
+      "height": 54,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/output_warning.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/output_warning.png",
+      "sha256": "20c50a009bb89c23ed585cb04ce253fbb8b70f950fe6f539f0d2e8f56dabff93",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/output_wide.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/output_wide.png",
+      "sha256": "a0d7484a4fd185deacedfd20117c662a7343b822fe2cd4dcb01b42cb116e363a",
+      "width": 42,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/output_wide_warning.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/output_wide_warning.png",
+      "sha256": "70f77ade58c1c90a2cc6a5a19636af6d269f76901aebe6a1bac4cc8e00044b00",
+      "width": 42,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/overlay_check.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/overlay_check.png",
+      "sha256": "77b36e2fda4ee6c55a43a8fee5ab8233037e4bc75304d789027b3451510922bf",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/overlay_formula.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/overlay_formula.png",
+      "sha256": "e63993a021825539224c3fa82a837f3f65532cd261f717e4cb81596e5d290c2e",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/overlay_input.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/overlay_input.png",
+      "sha256": "8df2927c0b1fbdc07791154205ad28e47f6f62253cfeb8e308a434b0aebe2097",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/overlay_minus.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/overlay_minus.png",
+      "sha256": "96acd5bb78a611cf60a99081115b53ab0a60a1ed3190e65a60efef1c3396faa4",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/overlay_module.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/overlay_module.png",
+      "sha256": "e4d0b761620e958e123753ff7fcf6660c983a01d1a882df6827262901aa10230",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/overlay_output.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/overlay_output.png",
+      "sha256": "3ac74b428d4c744f175a9d67048ae0c973dbea12edb22dc0838d4dd00af5b499",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/overlay_plus.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/overlay_plus.png",
+      "sha256": "02d45e0de21cb97fae86c359d8f38ac31d92be4b9e573beb38e925b3a657aeba",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/overlay_power.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/overlay_power.png",
+      "sha256": "147ddc73e5394d88ddbca863b9b132a584efde3bbc46a0bfae77b7ee280ad148",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/overlay_select.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/overlay_select.png",
+      "sha256": "ef097b9f359c77f99a1110bbdabf1737399f5d4dcdea14dfce6a2986c9910f65",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/overlay_upgrade.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/overlay_upgrade.png",
+      "sha256": "c7db366db7e0ce27bcb895cb52103fbc11c53d5c28d2d6fe06772a91658fbc1e",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/overlay_x.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/overlay_x.png",
+      "sha256": "c07b3f13ecd32542ef65a13f53e101f8e979d584b046f97e99b3c1b3b1c27482",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/power.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/power.png",
+      "sha256": "f13487abc21f0bd2e84b316dd16894292f0a287fe97ac3a46874511659a24888",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/slots.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/slots.png",
+      "sha256": "1c4c8018dece71e5bc3c39d9b067c01fbe3ff00935ff392f461441fd74978cbe",
+      "width": 288,
+      "height": 288,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/slot/slots_dark.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/slot/slots_dark.png",
+      "sha256": "ae44c31197b041949801466ef2da371f0d531ba93f5dd121eb2e3538e3c9248f",
+      "width": 288,
+      "height": 288,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/smooth_slider.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/smooth_slider.png",
+      "sha256": "e962fd85910a445424d1d35fa66a17e881aba2d2f0d1d67555d18d87c243c22a",
+      "width": 12,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/sorting.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/sorting.png",
+      "sha256": "c0127f61b2d73588d7dee6fd488d76d0fd6ad5227311642f262ab70746d6ddb0",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/stats.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/stats.png",
+      "sha256": "34c2bfdcf9c4b959206ebefd98c1a084b856c59454b079d08b067ff6b82d529d",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/switch/curios.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/switch/curios.png",
+      "sha256": "29c3df897fd207867eb2e7a8d0c58a28e16f39b15b081a7ca3f5be624a6ecad1",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/switch/eject.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/switch/eject.png",
+      "sha256": "803133c5d53b5034dcba2a661cca54bb7b3066e7e2e4d92b38ff81146de48240",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/switch/equips.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/switch/equips.png",
+      "sha256": "018a606595435f1555b548dbb8bb180d92ba9dc2b952965447bbca8069f804b7",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/switch/input.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/switch/input.png",
+      "sha256": "ace39f25e140804c7fc4cc9ecc20654c2a261e472c77fe4c17f958a3560e3f9c",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/switch/inventory.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/switch/inventory.png",
+      "sha256": "47cae33e9e80ff43b5771243d630f2a9ff86b572c4ee955d0ad8780916c9259e",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/switch/inverse.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/switch/inverse.png",
+      "sha256": "cdba958e9ebcbf0537d2ca461389de588fa7032c8877301fb702f331febce3e0",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/switch/silk.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/switch/silk.png",
+      "sha256": "b2bb116dc43d88c93bd566de28672212fb4f46b9a0ac6ba11a081b2b7b496fe4",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/switch/switch.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/switch/switch.png",
+      "sha256": "fc6973151e08268596f4d262a0f07f80ac812ad43f1f099736ce4e7165f44c90",
+      "width": 15,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/tabs/energy_info.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/tabs/energy_info.png",
+      "sha256": "dd64dcf818caa1d88663b54f306df8771c41e8a4cbfd437d61c4f33b4dee795e",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/tabs/energy_info_eu.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/tabs/energy_info_eu.png",
+      "sha256": "159822d32c8c9720f6e497ecd7362246b2d489e8c12a841075f12f9add1af0bd",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/tabs/energy_info_fe.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/tabs/energy_info_fe.png",
+      "sha256": "15f4435b677e34bdda5fb44bce05466af26d66fc5f34dd58cbd083baefccc260",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/tabs/energy_info_j.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/tabs/energy_info_j.png",
+      "sha256": "424324e5fc69dc290e212ea4753d8bef4668c20833110d81198623f04c8bd261",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/tabs/energy_info_off.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/tabs/energy_info_off.png",
+      "sha256": "2798b82f02c5401ebc3e7426236bdf7095d98a727e01554c15f55831f247217b",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/tabs/energy_info_on.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/tabs/energy_info_on.png",
+      "sha256": "74152fd76601d3e66cced02ec1ff13f8b75947b44f0c248ace977ad144f11ec2",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/tabs/heat_info.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/tabs/heat_info.png",
+      "sha256": "39df54a5a61ad39a40271abf6f82aa717265b4fd96a86535cb4454b24f7b80c9",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/tabs/heat_info_c.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/tabs/heat_info_c.png",
+      "sha256": "a6bc343fd2aeaa6610109ba377f21e7faec881028445b26266bb620cf182503b",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/tabs/heat_info_f.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/tabs/heat_info_f.png",
+      "sha256": "b7b364fc1a66f65393f610430cd07a799a428bb8e6d3d812e7ca6b80e3df977a",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/tabs/heat_info_high.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/tabs/heat_info_high.png",
+      "sha256": "62e30b07d57964f7c67997ba71b126d369aeab95d30d3d0d57fb6f08bd92b390",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/tabs/heat_info_k.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/tabs/heat_info_k.png",
+      "sha256": "d03334120365ac618e366962b594239c5f80c9e2174f45526e004c8ebe940110",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/tabs/heat_info_low.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/tabs/heat_info_low.png",
+      "sha256": "6256b1227fdd165eb1755f8f7dccd53c43d4fa2e24c6e0b1f146bcd981c846b2",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/tabs/heat_info_null.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/tabs/heat_info_null.png",
+      "sha256": "6f308f1cb38d987fa852b80bc9128fb2a80b8bdf1cc2366b7940bffa1e85c3a2",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/tabs/heat_info_r.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/tabs/heat_info_r.png",
+      "sha256": "ac8f15c35da40c882bc4b59cadf1028b5cc185274fae1680f20e86225fb7c05e",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/tabs/heat_info_stp.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/tabs/heat_info_stp.png",
+      "sha256": "b25beaaac3ea8b42743c85182b182a5205c9adf00c0ab0ebebee6828bac86564",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/tabs/warning_info_left.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/tabs/warning_info_left.png",
+      "sha256": "bdd47c4d96a1172811c5e361f1962e451bd73a9ea27fbba58b5624bce0e4b90c",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/tabs/warning_info_right.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/tabs/warning_info_right.png",
+      "sha256": "810271dff0d24027ab61b0bf9337f23ad0abd974e1335bc9664dc284af9f84f0",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/teleporter_needs_energy.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/teleporter_needs_energy.png",
+      "sha256": "c0f038f9ec8697ec1ce0056c184cc4e4c12d3fb147e5ae3caab3086922d8b550",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/teleporter_no_frame.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/teleporter_no_frame.png",
+      "sha256": "9e2f40b2894b72148d31efbe858a19ca637b931278a42dc065a2265bbfe68278",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/teleporter_no_frequency.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/teleporter_no_frequency.png",
+      "sha256": "5aab91974b24b434f3a9c86e80845dedb30fb40a6861adca96ffdf4d41e4727b",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/teleporter_no_link.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/teleporter_no_link.png",
+      "sha256": "34b8b450b1fdc237155320c7ce22f27d2b837e393a6251ae2ca89a62e23fe749",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/teleporter_ready.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/teleporter_ready.png",
+      "sha256": "086c9ea1d5d8688b2c738c747c67aa46db3de5ce9cf52713caaae2b3a05ffcf5",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/transparency_grid.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/transparency_grid.png",
+      "sha256": "00e53b9147ce66486297fdb58e4150860d8f7210d5dc0131fbaf1a700cd7de2d",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/transporter_config.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/transporter_config.png",
+      "sha256": "f6502e12b91b3e6c7de23d7d8296c22916a045988689d5c6c0f87cd3a2fb40f1",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/up_arrow.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/up_arrow.png",
+      "sha256": "1f11432591c5f2bff1323e9e0ee3cfed09f595e1dad60e5fedc7c9dbe41083e5",
+      "width": 8,
+      "height": 10,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/upgrade.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/upgrade.png",
+      "sha256": "596c956a45e7e2157cee51db0694c1c5a53c1fe6058fb1b771cd4e2832405134",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/upgrade_selection.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/upgrade_selection.png",
+      "sha256": "a763bc92b7badf6ac05b143be654f3b83b75559333af324c211387397266c8d7",
+      "width": 100,
+      "height": 36,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/visuals.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/visuals.png",
+      "sha256": "e06a93a73df07c5b17ee8b2ff1c6937f592b1734ff8bb92c1ee846a301daa7b0",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/warning.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/warning.png",
+      "sha256": "3428a8f96010b577d73400ab7603bd9a425b2f9fcdd92d5b60ff6a49ac0f0277",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui_theme_light/warning_background.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/light/warning_background.png",
+      "sha256": "027a6b490710e6723d823576aadb5cb352b97f4b870905d709b3ff2cc2ff7cff",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/textures/gui/source_bar.png",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/source_bar.png",
+      "sha256": "d96d9e6d1f307340d1bc1f9fac4973f1e30e6c5452d9971df85e83228b3df133",
+      "width": 4,
+      "height": 52,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism_magic/gui/style.json",
+      "target_entry": "assets/mekanism_magic/gui_style/ae/style.json",
+      "sha256": "8263afb51a102e843da274b4ea682da39fb85f1585fd8a524913cb78434f6ba7",
+      "transformation": "byte-identical-copy"
+    }
+  ]
+}

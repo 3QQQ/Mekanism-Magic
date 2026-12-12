@@ -1,0 +1,8 @@
+{
+  "gui.mekanism_magic.malum_controls.transmuter_mode": "切换机内 / 世界加工",
+  "gui.mekanism_magic.malum_controls.transmuter_mode_details": "新机默认机内：投入真实普通方块，每次消耗一件并产出一个原生转化方块。旧存档保留正前方世界转化。特殊组件、非普通方块和方块实体不在机内处理。切换清除未付款进度，保留库存与已付款产物。",
+  "gui.mekanism_magic.unchained.mode.internal": "机内",
+  "gui.mekanism_magic.unchained.mode.world": "世界",
+  "gui.mekanism_magic.unchained.mode_progress": "%s %s/100",
+  "gui.mekanism_magic.unchained.internal_limits": "机内加工仅支持无方块实体、无特殊组件的普通实心方块；每件实付，催化物保留。特殊方块请使用世界模式。"
+}

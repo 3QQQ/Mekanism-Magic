@@ -4,6 +4,8 @@ import com.example.mekanismmagic.container.RetainedModuleLayout;
 import com.example.mekanismmagic.container.RetainedSlotAccess;
 import com.example.mekanismmagic.container.RetainedSlotProfiles;
 import mekanism.client.gui.IGuiWrapper;
+import mekanism.client.gui.element.GuiElement;
+import mekanism.client.gui.element.button.MekanismButton;
 import mekanism.client.gui.element.slot.GuiSlot;
 import mekanism.client.gui.element.tab.GuiInsetToggleElement;
 import mekanism.client.render.MekanismRenderer;
@@ -11,6 +13,7 @@ import mekanism.common.inventory.container.slot.InventoryContainerSlot;
 import mekanism.common.inventory.container.tile.MekanismTileContainer;
 import mekanism.common.tile.base.TileEntityMekanism;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -28,12 +31,21 @@ public final class RetainedItemModule {
     private final RetainedModuleLayout layout;
     private final List<Binding> bindings;
     private final Runnable onOpen;
+    private final @Nullable Component caption;
+    private @Nullable MekanismButton closeButton;
+    private @Nullable GuiElement panelArea;
     private final List<GuiSlot> overlays = new ArrayList<>();
     private boolean open;
     private boolean visible;
 
     public static @Nullable RetainedItemModule prepare(@Nullable RetainedItemModule previous, IGuiWrapper gui,
                                                        MekanismTileContainer<?> menu, int imageWidth, Runnable onOpen) {
+        return prepare(previous, gui, menu, imageWidth, onOpen, null);
+    }
+
+    public static @Nullable RetainedItemModule prepare(@Nullable RetainedItemModule previous, IGuiWrapper gui,
+                                                       MekanismTileContainer<?> menu, int imageWidth, Runnable onOpen,
+                                                       @Nullable Component caption) {
         boolean wasOpen = previous != null && previous.open;
         if (previous != null) previous.dispose();
         var entries = RetainedSlotProfiles.entries(menu.getTileEntity());
@@ -48,12 +60,14 @@ public final class RetainedItemModule {
             bindings.add(new Binding(slot, access, entry.tooltipKey()));
         }
         boolean dictionaryNeighbour = menu.getTileEntity() instanceof com.example.mekanismmagic.blockentity.NativeRitualEngineBlockEntity;
-        return new RetainedItemModule(gui, menu.getTileEntity(),
-                RetainedModuleLayout.of(imageWidth, bindings.size(), dictionaryNeighbour), bindings, wasOpen, onOpen);
+        var layout = caption == null ? RetainedModuleLayout.of(imageWidth, bindings.size(), dictionaryNeighbour)
+                : RetainedModuleLayout.labeled(imageWidth, bindings.size(),
+                        Minecraft.getInstance().getWindow().getGuiScaledWidth() - gui.getGuiLeft() - imageWidth);
+        return new RetainedItemModule(gui, menu.getTileEntity(), layout, bindings, wasOpen, onOpen, caption);
     }
 
     private RetainedItemModule(IGuiWrapper gui, TileEntityMekanism tile, RetainedModuleLayout layout,
-                               List<Binding> bindings, boolean open, Runnable onOpen) {
+                               List<Binding> bindings, boolean open, Runnable onOpen, @Nullable Component caption) {
         this.gui = gui;
         this.tile = tile;
         this.layout = layout;
@@ -61,12 +75,31 @@ public final class RetainedItemModule {
         this.open = open;
         this.visible = open;
         this.onOpen = onOpen;
+        this.caption = caption;
         for (int index = 0; index < bindings.size(); index++) {
             bindings.get(index).access().mekanismMagic$positionRetainedSlot(layout.slotX(index), layout.slotY(index), open);
         }
     }
 
     public GuiInsetToggleElement<TileEntityMekanism> tab() { return new ModuleTab(); }
+
+    public GuiElement panelArea() {
+        panelArea = new GuiElement(gui, layout.panelX(), layout.panelY(), layout.width(), layout.height()) { };
+        panelArea.active = false;
+        panelArea.visible = visible;
+        return panelArea;
+    }
+
+    public MekanismButton closeControl() {
+        closeButton = new MekanismButton(gui, layout.panelX() + layout.width() - 15, layout.panelY() + 3, 12, 11,
+                Component.literal("×"), (element, x, y) -> {
+                    close();
+                    return true;
+                }, null);
+        closeButton.visible = visible;
+        closeButton.setTooltip(Tooltip.create(Component.translatable("gui.mekanism_magic.universal.work_config.close")));
+        return closeButton;
+    }
 
     /** Called after Mekanism creates overlays from the already-repositioned original menu slots. */
     public void captureOverlays(List<? extends GuiEventListener> children) {
@@ -98,15 +131,28 @@ public final class RetainedItemModule {
     }
 
     public void renderCaption(GuiGraphics graphics, Font font) {
-        if (visible) MagicGuiTheme.renderPanelCaption(graphics, font,
-                Component.translatable("gui.mekanism_magic.retained.caption"), layout.panelX(), layout.panelY(), layout.width());
+        if (!visible) return;
+        if (caption == null) {
+            MagicGuiTheme.renderPanelCaption(graphics, font, Component.translatable("gui.mekanism_magic.retained.caption"),
+                    layout.panelX(), layout.panelY(), layout.width());
+            return;
+        }
+        MagicGuiTheme.renderPanelCaption(graphics, font, caption, layout.panelX(), layout.panelY(), layout.width() - 14);
+        for (int index = 0; index < bindings.size(); index++) {
+            Component label = Component.translatable(bindings.get(index).tooltipKey() + ".label");
+            String text = font.plainSubstrByWidth(label.getString(), layout.width() - 29);
+            graphics.drawString(font, text, layout.panelX() + 25,
+                    layout.slotY(index) + (16 - font.lineHeight) / 2, MagicGuiTheme.textPrimary(), false);
+        }
     }
 
     public boolean contains(double mouseX, double mouseY, int left, int top) {
         return visible && layout.contains(mouseX - left, mouseY - top);
     }
 
-    private void toggle() {
+    public boolean isOpen() { return open; }
+
+    public void toggle() {
         open = !open;
         if (open) onOpen.run();
         updateVisibility(open);
@@ -116,6 +162,8 @@ public final class RetainedItemModule {
 
     private void updateVisibility(boolean visible) {
         this.visible = visible;
+        if (closeButton != null) closeButton.visible = visible;
+        if (panelArea != null) panelArea.visible = visible;
         for (var binding : bindings) binding.access().mekanismMagic$setRetainedVisible(visible);
         for (var overlay : overlays) { overlay.visible = visible; overlay.active = false; }
     }

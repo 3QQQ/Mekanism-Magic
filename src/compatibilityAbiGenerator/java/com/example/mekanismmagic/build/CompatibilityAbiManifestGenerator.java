@@ -34,7 +34,7 @@ import java.util.TreeMap;
 public final class CompatibilityAbiManifestGenerator {
     public static final String RESOURCE = "META-INF/mekanism_magic/compatibility-abi.json";
     private static final String OWN_PREFIX = "com/example/mekanismmagic/";
-    private static final List<String> INTEGRATIONS = List.of("forbidden_arcanus");
+    private static final List<String> INTEGRATIONS = List.of("forbidden_arcanus", "malum", "goety", "astralsorcery");
     private final Map<String, Requirements> groups = new LinkedHashMap<>();
     private final Map<String, byte[]> ownClasses = new TreeMap<>();
     private final Map<String, OwnType> ownTypes = new TreeMap<>();
@@ -123,6 +123,8 @@ public final class CompatibilityAbiManifestGenerator {
             JsonObject compiledAgainst = new JsonObject();
             for (String dependency : switch (id) {
                 case "forbidden_arcanus" -> List.of("forbidden_arcanus", "valhelsia_core");
+                case "malum" -> List.of("malum", "lodestone", "curios");
+                case "astralsorcery" -> List.of("astralsorcery", "observerlib");
                 default -> List.of(id);
             }) if (baseline.containsKey(dependency)) compiledAgainst.addProperty(dependency, baseline.get(dependency));
             entry.add("compiledAgainst", compiledAgainst);
@@ -189,12 +191,16 @@ public final class CompatibilityAbiManifestGenerator {
 
     private static String primaryIntegration(String name) {
         if (name.startsWith("com/stal111/forbidden_arcanus/")) return "forbidden_arcanus";
+        if (name.startsWith("com/sammy/malum/")) return "malum";
+        if (name.startsWith("com/Polarice3/Goety/")) return "goety";
+        if (name.startsWith("hellfirepvp/astralsorcery/")) return "astralsorcery";
         return null;
     }
 
     private static String callerIntegration(String caller) {
         String base = OWN_PREFIX + "integration/";
         if (caller.startsWith(base + "forbiddenarcanus/")) return "forbidden_arcanus";
+        for (String id : List.of("malum", "goety", "astralsorcery")) if (caller.startsWith(base + id + "/")) return id;
         return null;
     }
 
@@ -202,6 +208,8 @@ public final class CompatibilityAbiManifestGenerator {
         String primary = primaryIntegration(name);
         if (primary != null) return primary;
         if ("forbidden_arcanus".equals(context) && name.startsWith("net/valhelsia/valhelsia_core/")) return context;
+        if ("malum".equals(context) && (name.startsWith("team/lodestar/lodestone/") || name.startsWith("top/theillusivec4/curios/"))) return context;
+        if ("astralsorcery".equals(context) && name.startsWith("hellfirepvp/observerlib/")) return context;
         return null;
     }
 

@@ -1,0 +1,98 @@
+// Opt-in prototype verification. Fixtures never enter the normal client or distributed mod JAR.
+import java.time.Duration
+import java.util.zip.ZipFile
+
+def prototypeRoot = file(project.findProperty('mekanism_magic.prototype_test_root') ?: 'E:/Codex/universal-prototype/validation')
+def prototypeSelectedMods = files(fileTree('run/mods') { include '*.jar' })
+def prototypeIdCache = [:]
+def prototypeModIds = { File jar ->
+    prototypeIdCache.computeIfAbsent(jar.absolutePath) {
+        def ids = [] as Set
+        if (jar.isFile() && jar.name.endsWith('.jar')) new ZipFile(jar).withCloseable { zip ->
+            def entry = zip.getEntry('META-INF/neoforge.mods.toml') ?: zip.getEntry('META-INF/mods.toml')
+            if (entry != null) {
+                def blocks = zip.getInputStream(entry).getText('UTF-8') =~ /(?ms)^[ \t]*\[\[mods\]\][ \t]*(?:#[^\r\n]*)?\r?$(.*?)(?=^\s*\[|\z)/
+                blocks.each { block ->
+                    def id = block[1] =~ /(?m)^\s*modId\s*=\s*["']([^"']+)["']/
+                    if (id.find()) ids.add(id.group(1))
+                }
+            }
+        }
+        ids
+    }
+}
+def prototypeSelectedIds = prototypeSelectedMods.files.collectMany { prototypeModIds(it).toList() }.toSet()
+def prototypeSelectedPaths = prototypeSelectedMods.files.collect { it.canonicalFile }.toSet()
+def prototypeBaseRuntime = sourceSets.main.runtimeClasspath.filter { entry ->
+    prototypeSelectedPaths.contains(entry.canonicalFile) || prototypeModIds(entry).intersect(prototypeSelectedIds).empty
+}
+def prototypeAbsentIds = ['ars_nouveau', 'arseng', 'naturesaura', 'forbidden_arcanus', 'valhelsia_core', 'packaged_faa', 'occultism', 'malum', 'astralsorcery', 'goety'] as Set
+def prototypeAbsentMods = prototypeSelectedMods.filter { entry -> prototypeModIds(entry).intersect(prototypeAbsentIds).empty }
+def prototypeAbsentRuntime = prototypeBaseRuntime.filter { entry -> prototypeModIds(entry).intersect(prototypeAbsentIds).empty }
+
+sourceSets {
+    universalPrototypeGameTest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath = output + prototypeBaseRuntime + configurations.universalPrototypeGameTestRuntimeClasspath
+    }
+    universalPrototypeAbsentGameTest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath = output + prototypeAbsentRuntime + configurations.universalPrototypeAbsentGameTestRuntimeClasspath
+    }
+}
+dependencies {
+    universalPrototypeGameTestRuntimeOnly prototypeSelectedMods
+    universalPrototypeAbsentGameTestRuntimeOnly prototypeAbsentMods
+}
+neoForge {
+    mods {
+        "${mod_id}_universal_prototype_gametest" {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.universalPrototypeGameTest)
+        }
+        "${mod_id}_universal_prototype_absent_gametest" {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.universalPrototypeAbsentGameTest)
+        }
+    }
+    runs {
+        universalPrototypeGameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.universalPrototypeGameTest
+            loadedMods = [mods."${mod_id}_universal_prototype_gametest"]
+            gameDirectory = new File(prototypeRoot, 'game')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'minecraft,mekanism_magic'
+            jvmArgument '-Xmx3G'
+        }
+        universalPrototypeAbsentGameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.universalPrototypeAbsentGameTest
+            loadedMods = [mods."${mod_id}_universal_prototype_absent_gametest"]
+            gameDirectory = new File(prototypeRoot, 'absent-game')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'minecraft,mekanism_magic'
+            jvmArgument '-Xmx3G'
+        }
+    }
+}
+['runUniversalPrototypeGameTestServer': 'game', 'runUniversalPrototypeAbsentGameTestServer': 'absent-game'].each { taskName, directory ->
+    tasks.named(taskName).configure {
+        timeout = Duration.ofMinutes(7)
+        long startedAt
+        doFirst {
+            if (taskName == 'runUniversalPrototypeGameTestServer') {
+                def runtimeIds = (prototypeBaseRuntime + prototypeSelectedMods).files.collectMany { prototypeModIds(it).toList() }.toSet()
+                if (!runtimeIds.containsAll(['ars_nouveau', 'forbidden_arcanus', 'valhelsia_core', 'occultism'])) {
+                    throw new GradleException('Prototype verification requires Ars Nouveau, Forbidden and Arcanus, Valhelsia Core, and Occultism')
+                }
+            }
+            startedAt = System.currentTimeMillis()
+        }
+        doLast {
+            File log = new File(prototypeRoot, "${directory}/logs/latest.log")
+            if (!log.isFile() || log.lastModified() < startedAt
+                    || !(log.getText('UTF-8') =~ /All [1-9][0-9]* required tests passed/).find()) {
+                throw new GradleException("${taskName} did not complete a fresh passing GameTest run")
+            }
+        }
+    }
+}

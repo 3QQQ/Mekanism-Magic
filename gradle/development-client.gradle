@@ -1,0 +1,141 @@
+// Normal development launches get all supported mods. This is deliberately
+// RunModel-only: main/test runtime and the published JAR stay unchanged.
+import groovy.json.JsonOutput
+import java.util.jar.Manifest
+import java.util.zip.ZipFile
+
+def fullDevelopmentEnabled = (project.findProperty('mekanism_magic.full_dev_runtime') ?: 'true').toString().toBoolean()
+def developmentHeap = (project.findProperty('mekanism_magic.development_heap') ?: '6G').toString()
+def developmentManifest = layout.buildDirectory.file('development-client-runtime.json')
+// Optional verification input; default interactive development still uses the user's run/mods unchanged.
+def developmentForbiddenJar = project.findProperty('mekanism_magic.development_forbidden_jar')
+if (developmentForbiddenJar != null && !file(developmentForbiddenJar).isFile()) {
+    throw new GradleException("Missing development Forbidden verification JAR: ${developmentForbiddenJar}")
+}
+
+configurations {
+    fullDevelopmentRuntime {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+}
+
+// Mods must be on a real run source-set runtime, not additionalRuntimeClasspath:
+// the latter is classified as legacy libraries and excluded from mod discovery.
+sourceSets {
+    fullDevelopmentClient {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath = output + sourceSets.main.runtimeClasspath + configurations.fullDevelopmentClientRuntimeClasspath
+    }
+}
+configurations.fullDevelopmentClientRuntimeOnly.extendsFrom(configurations.fullDevelopmentRuntime)
+
+// The rest of these pinned integrations are already cached. Give the one new
+// ExtendedAE dependency a direct official repository instead of probing every
+// mod Maven. Its upstream tag uses this project's exact AE2 19.2.17 baseline.
+repositories {
+    exclusiveContent {
+        forRepository { maven { name = 'DevelopmentExtendedAE'; url = uri('https://api.modrinth.com/maven') } }
+        filter { includeModule('maven.modrinth', 'JiOqfoFM') }
+    }
+}
+
+def localDevelopmentFiles = files(
+        fileTree('run/mods') {
+            include '*.jar'
+            if (developmentForbiddenJar != null) exclude 'forbidden_arcanus-*.jar'
+        },
+        "libs/Mekanism-1.21.1-${mekanism_version}.jar",
+        "libs/occultism-1.21.1-neoforge-${occultism_version}.jar",
+        'libs/ApothicEnchanting-1.21.1-1.5.3.jar',
+        'libs/ApothicAttributes-1.21.1-2.9.1.jar',
+        'libs/Placebo-1.21.1-9.9.1.jar',
+        'libs/industrialforegoing-1.21-3.6.38.jar',
+        'libs/titanium-1.21-4.0.43.jar',
+        'libs/justdirethings-1.5.7.jar',
+        'libs/enderio-8.2.11-beta.jar',
+        'libs/earthmobsmod-1.21.1-19.3.0.jar',
+        'libs/bagus_lib-1.21.1-13.25.1.jar',
+        'libs/productivebees-1.21.1-13.13.5.jar')
+
+dependencies {
+    fullDevelopmentRuntime localDevelopmentFiles
+    if (developmentForbiddenJar != null) fullDevelopmentRuntime files(developmentForbiddenJar)
+    [
+            'hellfirepvp.astralsorcery:AstralSorcery:2.0.2.51',
+            'hellfirepvp.observerlib:ObserverLib:1.10.3.31',
+            'maven.modrinth:jgzwYsAN:BIbVs1fo',
+            'maven.modrinth:bN3xUWdo:CohX6yP1',
+            'curse.maven:goety-586095:9207885',
+            "maven.modrinth:jade:${jade_maven_version}",
+            "maven.modrinth:appflux:${appflux_maven_version}",
+            "maven.modrinth:glodium:${glodium_maven_version}",
+            'maven.modrinth:SRTE8mLr:mCPrTJSO',
+            'maven.modrinth:ordsPcFz:pp2cY80Q',
+            'maven.modrinth:ugIdhQx4:ErYy5Im9',
+            'maven.modrinth:JiOqfoFM:bC302UUP'
+    ].each { coordinate -> fullDevelopmentRuntime(coordinate) { transitive = false } }
+}
+
+def verifyDevelopmentRuntime = tasks.register('verifyDevelopmentClientRuntime') {
+    group = 'verification'
+    description = 'Checks the all-mod interactive client dependencies without changing main/test runtimes.'
+    outputs.file(developmentManifest)
+    // Re-check local inputs and the generated manifest before every launch.
+    outputs.upToDateWhen { false }
+    doLast {
+        def files = configurations.fullDevelopmentRuntime.files.toList().sort { it.absolutePath }
+        def missing = files.findAll { !it.isFile() }
+        if (!missing.empty) throw new GradleException('Full development client is missing: ' + missing.join(', '))
+        def mods = [:]
+        files.each { jar ->
+            new ZipFile(jar).withCloseable { zip ->
+                def entry = zip.getEntry('META-INF/neoforge.mods.toml') ?: zip.getEntry('META-INF/mods.toml')
+                if (entry != null) {
+                    String text = zip.getInputStream(entry).getText('UTF-8')
+                    def blocks = text =~ /(?ms)^[ \t]*\[\[mods\]\][ \t]*(?:#[^\r\n]*)?\r?$(.*?)(?=^\s*\[|\z)/
+                    blocks.each { block ->
+                        def idMatch = block[1] =~ /(?m)^\s*modId\s*=\s*["']([^"']+)["']/
+                        def versionMatch = block[1] =~ /(?m)^\s*version\s*=\s*["']([^"']+)["']/
+                        if (idMatch.find()) {
+                            String id = idMatch.group(1)
+                            String version = versionMatch.find() ? versionMatch.group(1) : null
+                            if (version != null && version.contains('$')) {
+                                def manifestEntry = zip.getEntry('META-INF/MANIFEST.MF')
+                                version = manifestEntry == null ? null : new Manifest(zip.getInputStream(manifestEntry)).mainAttributes.getValue('Implementation-Version')
+                            }
+                            if (mods.containsKey(id)) throw new GradleException("Duplicate development Mod ID ${id}: ${mods[id].files} and ${jar}")
+                            mods[id] = [id: id, version: version, files: [jar.absolutePath]]
+                        }
+                    }
+                }
+            }
+        }
+        def required = ['mekanism', 'mekanismgenerators', 'occultism', 'ars_nouveau', 'naturesaura',
+                        'forbidden_arcanus', 'mekanism_extras', 'mekmm', 'ae2', 'mekenergistics',
+                        'arseng', 'appmek', 'malum', 'goety', 'astralsorcery', 'extendedae',
+                        'jade', 'appflux', 'glodium', 'curios', 'geckolib', 'jei', 'pipez']
+        def absent = required.findAll { !mods.containsKey(it) }
+        if (!absent.empty) throw new GradleException('Full development profile omitted required mods: ' + absent.join(', '))
+        if (mods.mekmm.version != '1.4.0' || mods.mekanism_extras.version != '1.4.1') {
+            throw new GradleException('Full development requires the verified Extras 1.4.1 + MoreMachine 1.4.0 pair; do not add old copies to run/mods.')
+        }
+        def result = [status: 'PASS', scope: 'interactive Client only; main/test/runtime JAR unchanged',
+                      files: files.collect { it.absolutePath }, mods: mods.values().sort { it.id }]
+        File output = developmentManifest.get().asFile
+        output.parentFile.mkdirs()
+        output.setText(JsonOutput.prettyPrint(JsonOutput.toJson(result)) + '\n', 'UTF-8')
+        logger.lifecycle("Full development client: ${mods.size()} top-level mods in ${files.size()} pinned JARs; main/test runtime remains isolated.")
+    }
+}
+
+neoForge.runs.named('client').configure {
+    // Never attach automatic screenshot/GameTest fixture mods to interactive play.
+    loadedMods = [neoForge.mods[mod_id]]
+    if (fullDevelopmentEnabled) {
+        sourceSet = sourceSets.fullDevelopmentClient
+        jvmArgument "-Xmx${developmentHeap}"
+        taskBefore verifyDevelopmentRuntime
+        tasks.named('prepareClientRun').configure { dependsOn verifyDevelopmentRuntime }
+    }
+}

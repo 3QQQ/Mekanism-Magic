@@ -1,0 +1,29 @@
+{
+  "type": "astralsorcery:focal_transmutation",
+  "color": -1,
+  "duration": 60,
+  "input_display_stacks": {
+    "item": "minecraft:calcite"
+  },
+  "input_predicates": [
+    {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:calcite"
+    }
+  ],
+  "output_states": [
+    {
+      "data": {
+        "Name": "minecraft:lapis_ore"
+      },
+      "weight": 1
+    },
+    {
+      "data": {
+        "Name": "minecraft:redstone_ore"
+      },
+      "weight": 4
+    }
+  ],
+  "requires_focused_starlight": false
+}

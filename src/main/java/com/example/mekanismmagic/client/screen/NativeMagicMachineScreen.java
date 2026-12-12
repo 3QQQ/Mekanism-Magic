@@ -25,6 +25,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Shared Mekanism work-machine screen. Concrete screens only add their
@@ -51,17 +52,26 @@ public abstract class NativeMagicMachineScreen<
 
     @Override
     protected final void addGuiElements() {
+        positionMachineFrame();
+        Component caption = retainedModuleCaption();
         if (usesRetainedModule()) {
             retainedModule = RetainedItemModule.prepare(retainedModule,
                     this, menu, imageWidth,
-                    this::onRetainedModuleOpened);
+                    this::onRetainedModuleOpened, caption);
         } else {
             if (retainedModule != null) retainedModule.dispose();
             retainedModule = null;
         }
         prepareMachineGuiElements();
         super.addGuiElements();
-        if (retainedModule != null) addRenderableWidget(retainedModule.tab());
+        if (retainedModule != null) {
+            if (caption == null) {
+                addRenderableWidget(retainedModule.tab());
+            } else {
+                addRenderableWidget(retainedModule.panelArea());
+                addRenderableWidget(retainedModule.closeControl());
+            }
+        }
         addWorkGuiElements();
         addMachineGuiElements();
     }
@@ -72,8 +82,17 @@ public abstract class NativeMagicMachineScreen<
         if (retainedModule != null) retainedModule.captureOverlays(children());
     }
 
+    protected void positionMachineFrame() { }
     protected void onRetainedModuleOpened() { }
     protected boolean usesRetainedModule() { return true; }
+    protected @Nullable Component retainedModuleCaption() { return null; }
+    protected final boolean hasRetainedModule() { return retainedModule != null; }
+    protected final boolean isRetainedModuleOpen() { return retainedModule != null && retainedModule.isOpen(); }
+    protected final boolean toggleRetainedModule() {
+        if (retainedModule == null) return false;
+        retainedModule.toggle();
+        return true;
+    }
     /** Lets a machine relocate its menu slots before Mekanism builds overlays. */
     protected void prepareMachineGuiElements() { }
     protected final void closeRetainedModule() { if (retainedModule != null) retainedModule.close(); }
@@ -113,17 +132,15 @@ public abstract class NativeMagicMachineScreen<
             addRenderableWidget(new GuiUpArrow(this, workArrowX(), workArrowY()));
         }
         addRenderableWidget(new GuiVerticalPowerBar(this,
-                getTileEntity().getNativeEnergyContainer(), energyBarX(), 16,
+                getTileEntity().getNativeEnergyContainer(), energyBarX(), energyBarY(),
                 energyBarHeight()))
                 .warning(WarningType.NOT_ENOUGH_ENERGY,
                         getTileEntity()::hasNotEnoughEnergyWarning)
                 .warning(WarningType.NOT_ENOUGH_ENERGY_REDUCED_RATE,
                         getTileEntity()::hasReducedEnergyWarning);
         if (includeEnergyInformationTab) {
-            addRenderableWidget(MagicLeftControlLayout.alignEnergyTab(this,
-                    new GuiEnergyTab(this,
-                    getTileEntity().getNativeEnergyContainer(),
-                    getTileEntity()::getLastProcessingEnergyUsed)));
+            var tab = new GuiEnergyTab(this, getTileEntity().getNativeEnergyContainer(), getTileEntity()::getLastProcessingEnergyUsed);
+            addRenderableWidget(usesDefaultEnergyTabPosition() ? tab : MagicLeftControlLayout.alignEnergyTab(this, tab));
         }
         if (showProgress()) {
             GuiProgress progress = new GuiProgress(
@@ -143,6 +160,10 @@ public abstract class NativeMagicMachineScreen<
                             ::hasInputDoesntProduceOutputWarning);
         }
     }
+
+    public boolean hasInlineMachineSettings() { return false; }
+
+    protected boolean usesDefaultEnergyTabPosition() { return false; }
 
     protected void addMachineGuiElements() {
     }
@@ -165,6 +186,10 @@ public abstract class NativeMagicMachineScreen<
 
     protected int energyBarX() {
         return imageWidth - 12;
+    }
+
+    protected int energyBarY() {
+        return 16;
     }
 
     protected int energyBarHeight() {

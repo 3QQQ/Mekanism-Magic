@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["SOS"],
+  "key": {
+    "S": {"tag": "c:ingots/steel"},
+    "O": {"item": "occultism:otherstone"}
+  },
+  "result": {
+    "id": "mekanism_magic:magic_source_pipe",
+    "count": 8
+  },
+  "neoforge:conditions": [
+    {"type": "neoforge:mod_loaded", "modid": "occultism"}
+  ]
+}

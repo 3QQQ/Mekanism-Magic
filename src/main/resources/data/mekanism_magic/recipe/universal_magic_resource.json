@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AGA",
+    "CSC",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "C": {
+      "item": "mekanism:basic_control_circuit"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    },
+    "B": {
+      "item": "minecraft:bucket"
+    }
+  },
+  "result": {
+    "id": "mekanism_magic:universal_magic_resource",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "mekanism_magic:universal_production_enabled",
+      "profile": "resource"
+    }
+  ]
+}

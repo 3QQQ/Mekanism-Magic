@@ -1,0 +1,37 @@
+{
+  "type": "mekanism_magic:universal_process",
+  "profile": "conversion",
+  "branch": "mekanism_magic:fluid",
+  "items": [
+    {
+      "ingredient": {
+        "item": "minecraft:barrier"
+      },
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "stack": {
+        "id": "minecraft:water",
+        "amount": 450
+      },
+      "consume_chance": 5000
+    },
+    {
+      "stack": {
+        "id": "minecraft:lava",
+        "amount": 500
+      }
+    }
+  ],
+  "result": {
+    "id": "minecraft:beacon"
+  },
+  "fluid_result": {
+    "id": "minecraft:lava",
+    "amount": 200
+  },
+  "ticks": 60,
+  "magic": 50
+}

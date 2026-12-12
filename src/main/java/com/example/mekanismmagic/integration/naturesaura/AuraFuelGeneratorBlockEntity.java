@@ -111,9 +111,7 @@ public final class AuraFuelGeneratorBlockEntity extends NatureAuraGeneratorBlock
             if (!fuel.secondary().isEmpty()
                     && (!second.getStack().is(fuel.secondary().getItem())
                     || second.getStack().getCount() < fuel.secondary().getCount())) continue;
-            long quota = fuel.kind() == NatureAuraFuelCatalog.Kind.FLOWER
-                    ? Math.max(0, fuel.aura() - 100L * flowerFatigue.getOrDefault(fuel.id(), 0))
-                    : fuel.aura();
+            long quota = NatureAuraFuelCatalog.effectiveAura(fuel, flowerFatigue);
             if (quota <= 0 || !canFitRemainder(fuel.remainder())) continue;
 
             ItemStack nextSource = source.getStack().copy();
@@ -131,11 +129,7 @@ public final class AuraFuelGeneratorBlockEntity extends NatureAuraGeneratorBlock
             fuelTotalAura = quota;
             fuelAuraType = localType.getName();
             if (fuel.kind() == NatureAuraFuelCatalog.Kind.FLOWER) {
-                flowerFatigue.replaceAll((flower, fatigue) ->
-                        flower.equals(fuel.id()) ? fatigue : Math.max(0, fatigue - 1));
-                flowerFatigue.values().removeIf(fatigue -> fatigue == 0);
-                flowerFatigue.put(fuel.id(), Math.min(250,
-                        flowerFatigue.getOrDefault(fuel.id(), 0) + 5));
+                NatureAuraFuelCatalog.recordFlowerUse(flowerFatigue, fuel.id());
             }
             source.setStack(nextSource);
             if (!fuel.secondary().isEmpty()) second.setStack(nextSecondary);

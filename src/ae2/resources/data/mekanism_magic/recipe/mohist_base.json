@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "CAC",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:polished_deepslate"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "A": {
+      "item": "ae2:fluix_crystal"
+    }
+  },
+  "result": {
+    "id": "mekanism_magic:mohist_base",
+    "count": 16
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ]
+}

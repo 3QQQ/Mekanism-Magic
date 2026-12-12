@@ -13,6 +13,11 @@ public final class Ae2MagicInterfaceCompat {
         if (registered) {
             return;
         }
+        // Dependency-free host adapter; stored lumen keys remain readable while Astral is absent.
+        Ae2MachineResourceAccess.register(Ae2LumenNetworkAccess.INSTANCE);
+        Ae2MachineResourceAccess.register(Ae2EnvironmentFluidNetworkAccess.INSTANCE);
+        Ae2MachineResourceAccess.register(Ae2UniversalMagicNetworkAccess.INSTANCE);
+        modBus.addListener(Ae2CommonMagicInterfaceStorage::registerCapabilities);
         if (ModCompatibility.forbiddenArcanusLoaded()) {
             Ae2EssenceInterfaceStorage.register(modBus);
             Ae2MachineResourceAccess.register(

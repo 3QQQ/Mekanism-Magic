@@ -1,0 +1,10 @@
+{
+  "gui.mekanism_magic.pulverization.mode": "Processing mode",
+  "gui.mekanism_magic.pulverization.mode_value": "Mode: %s",
+  "gui.mekanism_magic.pulverization.mode.internal": "Internal processing",
+  "gui.mekanism_magic.pulverization.mode.world": "World processing",
+  "gui.mekanism_magic.pulverization.mode_details": "Switch while idle. Internal mode consumes one ordinary block item and retains the native transformed block and byproduct. World mode acts on the block in front. Existing machines retain world mode.",
+  "gui.mekanism_magic.pulverization.internal_input": "Internal input: one ordinary block item per cast. Special components, block entities and non-equivalent conversions are rejected.",
+  "gui.mekanism_magic.pulverization.block_output": "Transformed block output; native air results produce no block item.",
+  "gui.mekanism_magic.pulverization.status.unsupported_input": "Input cannot be safely processed internally"
+}

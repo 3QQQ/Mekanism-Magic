@@ -19,6 +19,12 @@ public final class MachineFrameLayout {
                 && mouseY >= bounds.y() && mouseY < bounds.bottom();
     }
 
+    /** Keep the compact viewport centered and use a small lift once extra vertical space is available. */
+    public static int workbenchTop(int viewportHeight, int contentHeight) {
+        int centered = (viewportHeight - contentHeight) / 2;
+        return centered - Math.clamp((centered - 24) / 3, 0, 14);
+    }
+
     public static int sideTabX(int contentX, int contentWidth) {
         return contentX < 0 ? contentX - CASE_PADDING
                 : contentX >= contentWidth ? contentX + CASE_PADDING : contentX;

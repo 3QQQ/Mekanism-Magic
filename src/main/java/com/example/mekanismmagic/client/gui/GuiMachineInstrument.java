@@ -19,6 +19,7 @@ public final class GuiMachineInstrument extends GuiElement {
     private final Supplier<Component> label;
     private final Supplier<Component> value;
     private final IntSupplier accent;
+    private final IntSupplier labelInk;
     private final Supplier<List<Component>> details;
     private final DoubleSupplier fill;
     private List<Component> previousTooltip = List.of();
@@ -26,12 +27,13 @@ public final class GuiMachineInstrument extends GuiElement {
     private GuiMachineInstrument(IGuiWrapper gui, MachinePanelLayout.Box box,
                                 boolean stacked, Supplier<Component> label,
                                 Supplier<Component> value, IntSupplier accent,
-                                Supplier<List<Component>> details, DoubleSupplier fill) {
+                                Supplier<List<Component>> details, DoubleSupplier fill, IntSupplier labelInk) {
         super(gui, box.x(), box.y(), box.width(), box.height());
         this.stacked = stacked;
         this.label = label;
         this.value = value;
         this.accent = accent;
+        this.labelInk = labelInk;
         this.details = details;
         this.fill = fill;
         active = false;
@@ -40,14 +42,21 @@ public final class GuiMachineInstrument extends GuiElement {
     public static GuiMachineInstrument line(IGuiWrapper gui, MachinePanelLayout.Box box,
                                             Supplier<Component> label, Supplier<Component> value,
                                             IntSupplier accent, Supplier<List<Component>> details) {
-        return new GuiMachineInstrument(gui, box, false, label, value, accent, details, null);
+        return new GuiMachineInstrument(gui, box, false, label, value, accent, details, null, null);
     }
 
     public static GuiMachineInstrument stacked(IGuiWrapper gui, MachinePanelLayout.Box box,
                                                Supplier<Component> label, Supplier<Component> value,
                                                IntSupplier accent, Supplier<List<Component>> details,
                                                DoubleSupplier fill) {
-        return new GuiMachineInstrument(gui, box, true, label, value, accent, details, fill);
+        return new GuiMachineInstrument(gui, box, true, label, value, accent, details, fill, null);
+    }
+
+    public static GuiMachineInstrument stacked(IGuiWrapper gui, MachinePanelLayout.Box box,
+                                               Supplier<Component> label, Supplier<Component> value,
+                                               IntSupplier accent, Supplier<List<Component>> details,
+                                               DoubleSupplier fill, IntSupplier labelInk) {
+        return new GuiMachineInstrument(gui, box, true, label, value, accent, details, fill, labelInk);
     }
 
     @Override public void drawBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
@@ -78,7 +87,7 @@ public final class GuiMachineInstrument extends GuiElement {
             String heading = bounded(label.get(), width - 6);
             String amount = bounded(value.get(), width - 6);
             graphics.drawString(font(), heading, relativeX + (width - font().width(heading)) / 2,
-                    relativeY + 3, MagicGuiTheme.textMuted(), false);
+                    relativeY + 3, labelColor(), false);
             graphics.drawString(font(), amount, relativeX + (width - font().width(amount)) / 2,
                     relativeY + 13, MagicGuiTheme.textPrimary(), false);
         } else {
@@ -86,10 +95,12 @@ public final class GuiMachineInstrument extends GuiElement {
             int valueX = relativeX + width - 5 - font().width(amount);
             String heading = bounded(label.get(), valueX - relativeX - 12);
             int y = relativeY + (height - font().lineHeight) / 2;
-            graphics.drawString(font(), heading, relativeX + 7, y, MagicGuiTheme.textMuted(), false);
+            graphics.drawString(font(), heading, relativeX + 7, y, labelColor(), false);
             graphics.drawString(font(), amount, valueX, y, MagicGuiTheme.textPrimary(), false);
         }
     }
+
+    private int labelColor() { return labelInk == null ? MagicGuiTheme.textMuted() : labelInk.getAsInt(); }
 
     private String bounded(Component text, int maxWidth) {
         if (maxWidth <= 0) return "";

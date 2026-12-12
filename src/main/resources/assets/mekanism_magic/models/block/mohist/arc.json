@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "graphite": "mekanism_magic:block/mohist/formed/graphite",
+    "black": "mekanism_magic:block/mohist/formed/black",
+    "steel": "mekanism_magic:block/mohist/formed/steel",
+    "bronze": "mekanism_magic:block/mohist/formed/bronze",
+    "brass": "mekanism_magic:block/mohist/formed/brass",
+    "copper": "mekanism_magic:block/mohist/formed/copper",
+    "ivory": "mekanism_magic:block/mohist/formed/ivory",
+    "jade": "mekanism_magic:block/mohist/formed/jade",
+    "lacquer": "mekanism_magic:block/mohist/formed/lacquer",
+    "ashlar": "mekanism_magic:block/mohist/formed/ashlar",
+    "signal": "mekanism_magic:block/mohist_workshop/contact_off",
+    "light": "mekanism_magic:block/mohist_workshop/crystal_rest",
+    "seal": "mekanism_magic:block/mohist_workshop/seal_rest",
+    "shutter": "mekanism_magic:block/mohist_workshop/louvres",
+    "enamel": "mekanism_magic:block/mohist_workshop/celadon",
+    "scale": "mekanism_magic:block/mohist_workshop/vernier",
+    "particle": "mekanism_magic:block/mohist/formed/graphite",
+    "mark": "mekanism_magic:block/mohist_workshop/mark_core",
+    "sleeve": "mekanism_magic:block/mohist/arc"
+  },
+  "elements": [
+    {"name": "轴心", "from": [4, 4, 4], "to": [12, 11.78, 12], "faces": {"north": {"uv": [0, 0, 16, 16], "texture": "#mark"}, "south": {"uv": [0, 0, 16, 16], "texture": "#mark"}, "east": {"uv": [0, 0, 14.4, 14.004], "texture": "#sleeve"}, "west": {"uv": [0, 0, 14.4, 14.004], "texture": "#sleeve"}, "up": {"uv": [0, 0, 16, 16], "texture": "#enamel"}, "down": {"uv": [0, 0, 14.4, 14.4], "texture": "#sleeve"}}},
+    {"name": "铜箍", "from": [3, 4.6, 3], "to": [13, 6.0, 13], "faces": {"north": {"uv": [0, 0, 16, 2.52], "texture": "#bronze"}, "south": {"uv": [0, 0, 16, 2.52], "texture": "#bronze"}, "east": {"uv": [0, 0, 16, 2.52], "texture": "#bronze"}, "west": {"uv": [0, 0, 16, 2.52], "texture": "#bronze"}, "up": {"uv": [0, 0, 16, 16], "texture": "#bronze"}, "down": {"uv": [0, 0, 16, 16], "texture": "#bronze"}}},
+    {"name": "铜箍", "from": [3, 10.0, 3], "to": [13, 11.4, 13], "faces": {"north": {"uv": [0, 0, 16, 2.52], "texture": "#bronze"}, "south": {"uv": [0, 0, 16, 2.52], "texture": "#bronze"}, "east": {"uv": [0, 0, 16, 2.52], "texture": "#bronze"}, "west": {"uv": [0, 0, 16, 2.52], "texture": "#bronze"}, "up": {"uv": [0, 0, 16, 16], "texture": "#bronze"}, "down": {"uv": [0, 0, 16, 16], "texture": "#bronze"}}},
+    {"name": "玉触点", "from": [6.25, 11.54, 6.25], "to": [9.75, 12.0, 9.75], "faces": {"north": {"uv": [0, 0, 6.3, 0.828], "texture": "#signal"}, "south": {"uv": [0, 0, 6.3, 0.828], "texture": "#signal"}, "east": {"uv": [0, 0, 6.3, 0.828], "texture": "#signal"}, "west": {"uv": [0, 0, 6.3, 0.828], "texture": "#signal"}, "up": {"uv": [0, 0, 6.3, 6.3], "texture": "#signal"}, "down": {"uv": [0, 0, 6.3, 6.3], "texture": "#signal"}}}
+  ]
+}

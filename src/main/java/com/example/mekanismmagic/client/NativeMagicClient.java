@@ -51,6 +51,23 @@ public final class NativeMagicClient {
 
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
+        if (ModCompatibility.verifiedIntegrationEnabled(ModCompatibility.MALUM)) {
+            registerOptionalScreens(event, "malum.client.MalumClient");
+        }
+        if (ModCompatibility.verifiedIntegrationEnabled(ModCompatibility.GOETY)) {
+            registerOptionalScreens(event, "goety.client.GoetyClient");
+        }
+        if (ModCompatibility.verifiedIntegrationEnabled(ModCompatibility.ASTRAL_SORCERY)) {
+            registerOptionalScreens(event, "astralsorcery.client.AstralSorceryClientRegistration");
+        }
+        if (com.example.mekanismmagic.integration.universal.UniversalMachineContentModule.INSTANCE.isLoaded()) {
+            com.example.mekanismmagic.integration.universal.client.UniversalMachineClient.registerScreens(event);
+        }
+        com.example.mekanismmagic.integration.universal.client.UniversalProductionClient.registerScreens(event);
+        if (com.example.mekanismmagic.integration.universal.UniversalFactoryRegistries.isEnabled()) {
+            event.register(com.example.mekanismmagic.integration.universal.UniversalFactoryRegistries.CONTAINER.get(),
+                    com.example.mekanismmagic.integration.universal.client.UniversalFactoryScreen::new);
+        }
         if (ModCompatibility.occultismLoaded()) {
             if (!occultismRecipeListenerRegistered) {
                 NeoForge.EVENT_BUS.addListener(

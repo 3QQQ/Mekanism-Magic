@@ -17,7 +17,7 @@ public final class GuiSourceBar
         extends GuiBar<GuiBar.IBarInfoHandler> {
     private static final ResourceLocation TEXTURE =
             ResourceLocation.fromNamespaceAndPath(MekanismMagic.MOD_ID,
-                    "textures/gui/source_bar.png");
+                    "gui_style/common/source_bar.png");
     private final int barHeight;
 
     public GuiSourceBar(IGuiWrapper gui,

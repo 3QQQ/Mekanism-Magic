@@ -11,10 +11,15 @@ public interface MagicThemedScreen extends IFancyFontRenderer {
     /** Shared by ordinary machines and all factory tiers; never replaces the server's/custom title. */
     default void drawMachineHeader(GuiGraphics graphics, Component title,
                                    MagicGuiTheme.MachineStatus status, int imageWidth) {
+        drawMachineHeader(graphics, title, status, status.label(), imageWidth);
+    }
+
+    default void drawMachineHeader(GuiGraphics graphics, Component title,
+                                   MagicGuiTheme.MachineStatus status, Component statusLabel, int imageWidth) {
         drawScrollingString(graphics, title, MagicGuiTheme.MACHINE_TITLE_X, MagicGuiTheme.MACHINE_TITLE_Y,
                 TextAlignment.LEFT, MagicGuiTheme.textPrimary(),
-                MagicGuiTheme.availableTitleWidth(font(), status, imageWidth), 0, false);
-        MagicGuiTheme.renderStatus(graphics, font(), status, imageWidth, MagicGuiTheme.MACHINE_TITLE_Y);
+                MagicGuiTheme.availableTitleWidth(imageWidth, font().width(statusLabel)), 0, false);
+        MagicGuiTheme.renderStatus(graphics, font(), status, statusLabel, imageWidth, MagicGuiTheme.MACHINE_TITLE_Y);
     }
 
     @Override
@@ -24,7 +29,7 @@ public interface MagicThemedScreen extends IFancyFontRenderer {
 
     @Override
     default int headingTextColor() {
-        return MagicGuiTheme.textPrimary();
+        return MagicGuiTheme.headingText();
     }
 
     @Override

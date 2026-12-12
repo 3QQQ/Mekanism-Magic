@@ -20,7 +20,9 @@ import java.util.List;
  */
 public final class IntegrationBootstrap {
     private static final List<ContentIntegrationModule> BUILTIN_CONTENT_MODULES =
-            List.of(OccultismContentModule.INSTANCE);
+            List.of(OccultismContentModule.INSTANCE,
+                    com.example.mekanismmagic.integration.universal.UniversalMachineContentModule.INSTANCE,
+                    com.example.mekanismmagic.integration.universal.UniversalProductionContentModule.INSTANCE);
     private static boolean initialized;
 
     private IntegrationBootstrap() {
@@ -51,6 +53,14 @@ public final class IntegrationBootstrap {
 
     public static void registerContent(IEventBus modBus) {
         List<ContentIntegrationModule> modules = new ArrayList<>();
+        for (String[] target : List.of(
+                new String[]{ModCompatibility.MALUM, "malum.MalumContentModule"},
+                new String[]{ModCompatibility.GOETY, "goety.GoetyContentModule"},
+                new String[]{ModCompatibility.ASTRAL_SORCERY, "astralsorcery.AstralSorceryContentModule"})) {
+            if (ModCompatibility.verifiedIntegrationEnabled(target[0])) {
+                optionalModule(target[1]).filter(ContentIntegrationModule::isLoaded).ifPresent(modules::add);
+            }
+        }
         for (ContentIntegrationModule module : BUILTIN_CONTENT_MODULES) {
             if (module.isLoaded()) {
                 modules.add(module);
@@ -93,6 +103,9 @@ public final class IntegrationBootstrap {
             com.example.mekanismmagic.MekanismMagic.CREATIVE_TABS
                     .register(modBus);
         }
+        if (ModCompatibility.occultismLoaded() || ModCompatibility.goetyIntegrationEnabled()) {
+            com.example.mekanismmagic.MekanismMagic.RITUAL_ITEMS.register(modBus);
+        }
         modules.forEach(module -> module.register(modBus));
         if (ModCompatibility.magicPipesEnabled()) {
             // Its ledger uses common point identities only. Keep it readable
@@ -100,6 +113,9 @@ public final class IntegrationBootstrap {
             // Source/Aura; otherwise a save would erase cached essence shares.
             com.example.mekanismmagic.integration.forbiddenarcanus.pipe
                     .MagicPipeEssenceIntegration.register();
+            com.example.mekanismmagic.integration.common.resource.pipe
+                    .MagicPipeLumenIntegration.register();
+            com.example.mekanismmagic.integration.universal.CommonMagicTransport.registerPipe();
         }
     }
 

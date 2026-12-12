@@ -4,6 +4,7 @@ import appeng.api.config.Actionable;
 import appeng.api.ids.AEComponents;
 import appeng.api.networking.IGrid;
 import appeng.api.networking.security.IActionSource;
+import appeng.api.stacks.AEFluidKey;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKey;
 import appeng.api.stacks.GenericStack;
@@ -21,6 +22,8 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 import java.util.Collections;
 import java.util.ArrayList;
@@ -32,6 +35,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.function.LongUnaryOperator;
+import java.util.function.ToIntFunction;
 
 /** Paid outputs use the machine's existing node; this class never creates one. */
 final class Ae2MachineOutputAccess {
@@ -115,6 +119,14 @@ final class Ae2MachineOutputAccess {
         int restored = Math.min(amount, room);
         if (restored > 0) slot.setStack(key.toStack(current.getCount() + restored));
         return restored;
+    }
+
+    static void exportFluid(BlockEntity tile, IGrid grid, IActionSource actor, FluidStack stock,
+            IFluidHandler output, ToIntFunction<FluidStack> restore) {
+        if (stock.isEmpty()) return;
+        exportResource(tile, grid, actor, AEFluidKey.of(stock), stock.getAmount(), MachineAeResourceHooks.OUTPUT_FLUIDS,
+                requested -> output.drain(stock.copyWithAmount((int) requested), IFluidHandler.FluidAction.EXECUTE).getAmount(),
+                requested -> restore.applyAsInt(stock.copyWithAmount((int) requested)));
     }
 
     /**

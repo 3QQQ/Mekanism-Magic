@@ -144,6 +144,9 @@ public abstract class NativeMagicMachineBlockEntity extends TileEntityMekanism
      * complete recipe list on every working tick.
      */
     private MachineRecipeResult cachedActiveRecipe;
+    private ItemStackHandler cachedActiveRecipeInputs;
+    private ItemStack restoredActiveRecipeOutput = ItemStack.EMPTY;
+    private boolean hasRestoredActiveRecipeOutput;
     private long syncedProcessingEnergyUsage;
     private long cachedActiveRecipeFingerprint = Long.MIN_VALUE;
     private final RecipeEntityDisplayState recipeEntityDisplay =
@@ -678,6 +681,11 @@ public abstract class NativeMagicMachineBlockEntity extends TileEntityMekanism
         return upgradeComponent;
     }
 
+    public final boolean ignoresMagicEnvironment() {
+        return upgradeComponent != null && upgradeComponent.getUpgrades(
+                com.example.mekanismmagic.upgrade.MagicUpgrades.environment()) > 0;
+    }
+
     public final MachineEnergyContainer<? extends NativeMagicMachineBlockEntity> getNativeEnergyContainer() {
         return energyContainer;
     }
@@ -935,6 +943,7 @@ public abstract class NativeMagicMachineBlockEntity extends TileEntityMekanism
         boolean usedActiveRecipeCache = !activeRecipe.isEmpty()
                 && cachedActiveRecipe != null
                 && cachedActiveRecipeFingerprint == inputFingerprint
+                && matchesCachedRecipeInputs()
                 && activeRecipe.equals(recipeKey(cachedActiveRecipe));
         if (usedActiveRecipeCache) {
             recipe = cachedActiveRecipe;
@@ -1006,12 +1015,26 @@ public abstract class NativeMagicMachineBlockEntity extends TileEntityMekanism
             return finishServerUpdate(changed, true);
         }
         String recipeKey = recipeKey(recipe);
-        if (!activeRecipe.equals(recipeKey)) {
+        // Component hashes are only a lookup prefilter. Dynamic outputs can
+        // share a hash while carrying different custom data or enchantments.
+        ItemStack previousOutput = cachedActiveRecipe != null
+                ? cachedActiveRecipe.output() : restoredActiveRecipeOutput;
+        boolean changedOutput = !usedActiveRecipeCache
+                && (cachedActiveRecipe != null || hasRestoredActiveRecipeOutput)
+                && !ItemStack.matches(previousOutput, recipe.output());
+        if (!activeRecipe.equals(recipeKey) || changedOutput) {
             activeRecipe = recipeKey;
             progress = 0;
         }
         cachedActiveRecipe = recipe;
         cachedActiveRecipeFingerprint = inputFingerprint;
+        if (!usedActiveRecipeCache) {
+            // Keep a separate copy: the processing snapshot is mutated when
+            // the recipe completes, and must never become our cache identity.
+            cachedActiveRecipeInputs = snapshotInventory();
+        }
+        restoredActiveRecipeOutput = ItemStack.EMPTY;
+        hasRestoredActiveRecipeOutput = false;
         setActive(true);
         if (powered) {
             energyContainer.extract(usage, Action.EXECUTE,
@@ -1434,7 +1457,27 @@ public abstract class NativeMagicMachineBlockEntity extends TileEntityMekanism
 
     private void clearActiveRecipeCache() {
         cachedActiveRecipe = null;
+        cachedActiveRecipeInputs = null;
         cachedActiveRecipeFingerprint = Long.MIN_VALUE;
+        restoredActiveRecipeOutput = ItemStack.EMPTY;
+        hasRestoredActiveRecipeOutput = false;
+    }
+
+    private boolean matchesCachedRecipeInputs() {
+        if (cachedActiveRecipeInputs == null) {
+            return false;
+        }
+        for (int slot = 0; slot < MACHINE_INVENTORY_SIZE; slot++) {
+            IInventorySlot inventorySlot = logicalSlots == null
+                    ? null : logicalSlots.get(slot);
+            ItemStack current = inventorySlot == null
+                    ? ItemStack.EMPTY : inventorySlot.getStack();
+            if (!ItemStack.matches(current,
+                    cachedActiveRecipeInputs.getStackInSlot(slot))) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
@@ -1585,6 +1628,14 @@ public abstract class NativeMagicMachineBlockEntity extends TileEntityMekanism
         tag.putInt("magic_progress", progress);
         tag.putInt("magic_progress_required", progressRequired);
         tag.putString("magic_active_recipe", activeRecipe);
+        if (!activeRecipe.isEmpty()
+                && (cachedActiveRecipe != null || hasRestoredActiveRecipeOutput)) {
+            ItemStack expectedOutput = cachedActiveRecipe != null
+                    ? cachedActiveRecipe.output() : restoredActiveRecipeOutput;
+            // Even an empty output is meaningful for world-effect recipes;
+            // the compound's presence distinguishes it from older saves.
+            tag.put("magic_active_output", saveCountedItemStack(expectedOutput, registries));
+        }
         saveNativeMachineData(tag, registries);
         MachineNetworkLifecycleHooks.save(this, tag, registries);
     }
@@ -1601,6 +1652,11 @@ public abstract class NativeMagicMachineBlockEntity extends TileEntityMekanism
         // before a chunk reload or datapack refresh. Rebuild it once from the
         // persisted inputs on the next server tick.
         clearActiveRecipeCache();
+        if (!activeRecipe.isEmpty() && tag.contains("magic_active_output")) {
+            restoredActiveRecipeOutput = loadCountedItemStack(
+                    tag.getCompound("magic_active_output"), registries);
+            hasRestoredActiveRecipeOutput = true;
+        }
         loadNativeMachineData(tag, registries);
         MachineNetworkLifecycleHooks.load(this, tag, registries);
     }

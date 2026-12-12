@@ -1,0 +1,6 @@
+{
+  "parent": "mekanism_magic:block/mohist/core",
+  "textures": {
+    "face": "mekanism_magic:block/mohist/core_active"
+  }
+}

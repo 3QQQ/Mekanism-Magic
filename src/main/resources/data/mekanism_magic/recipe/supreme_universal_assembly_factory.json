@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ACA",
+    "IMI",
+    "ASA"
+  ],
+  "key": {
+    "A": {
+      "tag": "mekanism_extras:alloys/thermonuclear"
+    },
+    "C": {
+      "tag": "c:circuits/supreme"
+    },
+    "I": {
+      "tag": "c:ingots/netherite"
+    },
+    "M": {
+      "item": "minecraft:piston"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    }
+  },
+  "result": {
+    "id": "mekanism_magic:supreme_universal_assembly_factory",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "mekanism_magic:universal_magic_enabled",
+      "profile": "assembly_factory_extras"
+    }
+  ]
+}

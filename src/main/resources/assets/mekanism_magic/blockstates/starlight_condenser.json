@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,active=false": {
+      "y": 0,
+      "model": "mekanism_magic:block/starlight_condenser"
+    },
+    "facing=north,active=true": {
+      "y": 0,
+      "model": "mekanism_magic:block/starlight_condenser"
+    },
+    "facing=east,active=false": {
+      "y": 90,
+      "model": "mekanism_magic:block/starlight_condenser"
+    },
+    "facing=east,active=true": {
+      "y": 90,
+      "model": "mekanism_magic:block/starlight_condenser"
+    },
+    "facing=south,active=false": {
+      "y": 180,
+      "model": "mekanism_magic:block/starlight_condenser"
+    },
+    "facing=south,active=true": {
+      "y": 180,
+      "model": "mekanism_magic:block/starlight_condenser"
+    },
+    "facing=west,active=false": {
+      "y": 270,
+      "model": "mekanism_magic:block/starlight_condenser"
+    },
+    "facing=west,active=true": {
+      "y": 270,
+      "model": "mekanism_magic:block/starlight_condenser"
+    }
+  }
+}

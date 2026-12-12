@@ -1,0 +1,7 @@
+{
+  "parent": "mekanism_magic:block/universal_factory/base_working",
+  "textures": {
+    "rank": "mekanism_magic:block/mohist_workshop/rank_advanced",
+    "tier": "mekanism_magic:block/mohist_workshop/trim_advanced"
+  }
+}

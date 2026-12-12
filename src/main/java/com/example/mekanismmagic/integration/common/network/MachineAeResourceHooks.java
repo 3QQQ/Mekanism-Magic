@@ -26,19 +26,26 @@ public final class MachineAeResourceHooks {
     public static final int ESSENCE_SOULS = 16;
     public static final int ESSENCE_BLOOD = 32;
     public static final int ESSENCE_EXPERIENCE = 64;
+    public static final int LUMEN = 512;
+    public static final int INPUT_FLUIDS = 1024;
+    public static final int COMMON_MAGIC = 2048;
     public static final int ESSENCE_MASK = ESSENCE_AUREAL | ESSENCE_SOULS
             | ESSENCE_BLOOD | ESSENCE_EXPERIENCE;
     private static final int ALL_RESOURCE_MASK = ENERGY | SOURCE | AURA | ESSENCE_MASK;
-    public static final int ALL_INPUT_MASK = ALL_RESOURCE_MASK;
+    // The legacy packed Snapshot keeps its seven resource bits. New controls use separate trackers.
+    public static final int ALL_INPUT_MASK = ALL_RESOURCE_MASK | LUMEN | INPUT_FLUIDS | COMMON_MAGIC;
     public static final int OUTPUT_ITEMS = 128;
     public static final int OUTPUT_FLUIDS = 256;
-    public static final int ALL_OUTPUT_MASK = SOURCE | AURA | ESSENCE_MASK | OUTPUT_ITEMS | OUTPUT_FLUIDS;
+    public static final int ALL_OUTPUT_MASK = SOURCE | AURA | ESSENCE_MASK
+            | OUTPUT_ITEMS | OUTPUT_FLUIDS | LUMEN | COMMON_MAGIC;
     private static final Map<Integer, Integer> INPUT_BUTTONS = Map.of(
             9360, ENERGY, 9361, SOURCE, 9362, AURA, 9363, ESSENCE_AUREAL,
-            9364, ESSENCE_SOULS, 9365, ESSENCE_BLOOD, 9366, ESSENCE_EXPERIENCE);
+            9364, ESSENCE_SOULS, 9365, ESSENCE_BLOOD, 9366, ESSENCE_EXPERIENCE,
+            9367, LUMEN, 9368, INPUT_FLUIDS, 9369, COMMON_MAGIC);
     private static final Map<Integer, Integer> OUTPUT_BUTTONS = Map.of(
             9370, SOURCE, 9371, AURA, 9372, ESSENCE_AUREAL, 9373, ESSENCE_SOULS,
-            9374, ESSENCE_BLOOD, 9375, ESSENCE_EXPERIENCE, 9376, OUTPUT_ITEMS, 9377, OUTPUT_FLUIDS);
+            9374, ESSENCE_BLOOD, 9375, ESSENCE_EXPERIENCE, 9376, OUTPUT_ITEMS, 9377, OUTPUT_FLUIDS,
+            9378, LUMEN, 9379, COMMON_MAGIC);
     private static final int[] ESSENCE_BITS = {ESSENCE_AUREAL, ESSENCE_SOULS,
             ESSENCE_BLOOD, ESSENCE_EXPERIENCE};
     private static final String ENABLED_TAG = "magic_native_ae_supply_enabled";

@@ -3,10 +3,12 @@ package com.example.mekanismmagic.integration.jade;
 import com.example.mekanismmagic.MekanismMagic;
 import com.example.mekanismmagic.api.IMekanismMagicAutomation;
 import mekanism.common.lib.security.BlockSecurityUtils;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.fluids.FluidStack;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.IServerDataProvider;
@@ -51,14 +53,16 @@ public enum MagicMachineJadeProvider
         }
         CompoundTag data = accessor.getServerData().getCompound(MachineJadeData.KEY);
         tooltip.add(Component.translatable("jade.mekanism_magic.state",
-                Component.translatable(data.getBoolean("active")
-                        ? "jade.mekanism_magic.state.active" : "jade.mekanism_magic.state.idle")));
+                data.contains("workStatus", Tag.TAG_STRING) ? universalStatus(data.getString("workStatus"))
+                        : Component.translatable(data.getBoolean("active")
+                                ? "jade.mekanism_magic.state.active" : "jade.mekanism_magic.state.idle")));
         if (data.contains("lanes", Tag.TAG_INT)) {
             tooltip.add(Component.translatable("jade.mekanism_magic.lanes",
                     data.getInt("workingLanes"), data.getInt("lanes"), data.getInt("progress")));
         } else if (data.getInt("progress") > 0) {
             tooltip.add(Component.translatable("jade.mekanism_magic.progress", data.getInt("progress")));
         }
+        appendUniversalTooltip(tooltip, data, accessor.showDetails());
         if (data.contains("source", Tag.TAG_INT)) {
             tooltip.add(Component.translatable("jade.mekanism_magic.source",
                     data.getInt("source"), data.getInt("sourceCapacity")));
@@ -88,6 +92,43 @@ public enum MagicMachineJadeProvider
                         Component.translatable("gui.mekanism_magic.ae_resource.disabled")));
             }
         }
+    }
+
+    static void appendUniversalTooltip(ITooltip tooltip, CompoundTag data, boolean detailed) {
+        if (data.contains("magic", Tag.TAG_INT)) {
+            tooltip.add(Component.translatable("gui.mekanism_magic.universal.magic_detail",
+                    data.getInt("magic"), data.getInt("magicCapacity")));
+        }
+        var tanks = data.getList("tanks", Tag.TAG_COMPOUND);
+        for (int index = 0; index < tanks.size(); index++) {
+            var tank = tanks.getCompound(index);
+            var fluid = ResourceLocation.tryParse(tank.getString("fluid"));
+            if (fluid == null) continue;
+            BuiltInRegistries.FLUID.getOptional(fluid).ifPresent(type -> {
+                var label = switch (tank.getString("role")) {
+                    case "input" -> Component.translatable("jade.mekanism_magic.tank.input", tank.getInt("inputIndex"));
+                    case "output" -> Component.translatable("jade.mekanism_magic.tank.output");
+                    default -> Component.translatable("jade.mekanism_magic.tank.storage");
+                };
+                var contents = new FluidStack(type, tank.getInt("amount"));
+                tooltip.add(Component.translatable("jade.mekanism_magic.tank", label, contents.getHoverName(),
+                        contents.getAmount(), tank.getInt("capacity")));
+            });
+        }
+        var lanes = data.getList("laneStatus", Tag.TAG_COMPOUND);
+        if (!detailed && !lanes.isEmpty()) {
+            tooltip.add(Component.translatable("jade.mekanism_magic.lane_details"));
+        }
+        if (!detailed) return;
+        for (int index = 0; index < lanes.size(); index++) {
+            var lane = lanes.getCompound(index);
+            tooltip.add(Component.translatable("jade.mekanism_magic.lane", index + 1,
+                    universalStatus(lane.getString("status")), lane.getInt("progress")));
+        }
+    }
+
+    private static Component universalStatus(String status) {
+        return Component.translatable("gui.mekanism_magic.universal.state." + status);
     }
 
     @Override

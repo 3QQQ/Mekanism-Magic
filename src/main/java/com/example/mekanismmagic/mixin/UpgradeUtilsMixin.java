@@ -20,6 +20,8 @@ abstract class UpgradeUtilsMixin {
             CallbackInfoReturnable<Holder<Item>> callback) {
         if (upgrade == MagicUpgrades.creativeMagic()) {
             callback.setReturnValue(MekanismMagic.CREATIVE_MAGIC_UPGRADE);
+        } else if (upgrade == MagicUpgrades.environment()) {
+            callback.setReturnValue(MekanismMagic.ENVIRONMENT_UPGRADE);
         }
     }
 }

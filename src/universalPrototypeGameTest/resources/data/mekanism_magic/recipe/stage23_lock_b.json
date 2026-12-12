@@ -1,0 +1,18 @@
+{
+  "type": "mekanism_magic:universal_process",
+  "profile": "conversion",
+  "branch": "mekanism_magic:b",
+  "items": [
+    {
+      "ingredient": {
+        "item": "minecraft:chain_command_block"
+      },
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "minecraft:nautilus_shell"
+  },
+  "ticks": 35,
+  "magic": 0
+}

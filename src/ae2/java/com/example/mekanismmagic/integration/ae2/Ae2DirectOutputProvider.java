@@ -88,7 +88,7 @@ public final class Ae2DirectOutputProvider
                 .setVisualRepresentation(AEItemKey.of(visual));
     }
 
-    private NativeMagicMachineBlockEntity tile() {
+    NativeMagicMachineBlockEntity tile() {
         return tileReference.get();
     }
 

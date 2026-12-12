@@ -1,0 +1,1998 @@
+{
+  "schema_version": 1,
+  "style_id": "mekanism",
+  "source_jar": "Mekanism-1.21.1-10.7.19.85.jar",
+  "source_jar_sha256": "004dbc9f3106f4d192aeaa1ee1190dd16ec9ca8059ed3d093b80034f4c574f43",
+  "scope": "Isolated original Mekanism GUI textures used only by Mekanism Magic screens",
+  "texture_count": 248,
+  "license": "MIT",
+  "license_source": "https://github.com/mekanism/Mekanism/blob/1.21.x/LICENSE",
+  "single_native_appearance": true,
+  "button_normal_state_unmodified": true,
+  "assets": [
+    {
+      "source_entry": "assets/mekanism/gui/amplifier_contents.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/amplifier_contents.png",
+      "sha256": "be62280aea51c2deba12e6a12edcf02efaf04e277ddfc8646d98e15bd146005d",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/amplifier_entity.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/amplifier_entity.png",
+      "sha256": "5e76e6a1098317eef2652e654b826b91f2dc36de5b8a65223dda36ab127cddd1",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/amplifier_off.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/amplifier_off.png",
+      "sha256": "71623179884bc2d757f6137147a54ed4c279a288ada75c7761de146dff8ef006",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/arrow_down.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/arrow_down.png",
+      "sha256": "94276b5ff19ebdcd56a6f7bbb5bbfcbe4634552435f866c63992bdd22e0fd5b7",
+      "width": 6,
+      "height": 6,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/arrow_selection.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/arrow_selection.png",
+      "sha256": "969f9f1557f079b5b8c0b91d296e944f774940fe4ad088882a899ff5072d70fc",
+      "width": 33,
+      "height": 19,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/arrow_up.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/arrow_up.png",
+      "sha256": "916a0ed02d72767beba1b46c8ecb8a942ce972af7ce44402668a179daac60337",
+      "width": 6,
+      "height": 6,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/bar/base.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/bar/base.png",
+      "sha256": "115e42f39df8f1c10a4542061fcfd3e8ba1efe9fb05d8be52f5bee61c4fc915c",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/bar/dynamic_digital.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/bar/dynamic_digital.png",
+      "sha256": "675c21c3b47aa1022d3afd7f1416dbf0a80596a726506d6fb15e3156208a7885",
+      "width": 2,
+      "height": 2,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/bar/dynamic_rate.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/bar/dynamic_rate.png",
+      "sha256": "0f4828b2bdc665249529c84556bbc92d724ba137252ddd9d580acb644119c92b",
+      "width": 3,
+      "height": 8,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/bar/horizontal_power.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/bar/horizontal_power.png",
+      "sha256": "d6f7323a9c08d359bcb240a3a4a03536b02129e7c3bad7b03da43db478868712",
+      "width": 52,
+      "height": 4,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/bar/horizontal_power_long.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/bar/horizontal_power_long.png",
+      "sha256": "baeac19b71457086aef399df743f5deaf83020dbfabdddc34a20ea4ecea8f52d",
+      "width": 79,
+      "height": 4,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/bar/horizontal_rate.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/bar/horizontal_rate.png",
+      "sha256": "06a0e4dfee49339837e0e32332605f75f2ecf42a7dd298124afed97d84259ae2",
+      "width": 78,
+      "height": 8,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/bar/vertical_power.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/bar/vertical_power.png",
+      "sha256": "92ddf6d40eb83df56fd051ec67b366469efb2137412e83d9362e4dd9a77fe9f6",
+      "width": 4,
+      "height": 52,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/bar/vertical_rate.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/bar/vertical_rate.png",
+      "sha256": "9087f1190c14bf8b93c483bbde8f2d3101492d8fe2c43d1757faedacd01c63da",
+      "width": 6,
+      "height": 58,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/base.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/base.png",
+      "sha256": "16672b335fcc10ee891c09ac82818b98db5b074b54305a72554c7745508b4ab9",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/big_lights.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/big_lights.png",
+      "sha256": "eb7868c7755148dda09604d53d35328322e14349eeed420151b283ebebe5d981",
+      "width": 24,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/blur.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/blur.png",
+      "sha256": "b1fd82c5b7328080d3e09b91b148f93dbf727375177125aca2346ef2d33cbf3f",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button.png",
+      "sha256": "26daafa6ff2077e2f25e325c45fbf8852ed3af781c1d415b91652722336217ba",
+      "width": 200,
+      "height": 60,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/auto_eject.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/auto_eject.png",
+      "sha256": "73d64df9aaa6ea1b3c0c70dafe5d4acdd8d5201007c3cc796b9dba664a5b8155",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/auto_pull.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/auto_pull.png",
+      "sha256": "ee82f73cb6d08cb1c5e534dcddf912747303282258887d87e1c7bda82029de87",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/auto_toggle.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/auto_toggle.png",
+      "sha256": "3ebcab8010173e5653747d819b0b4b8a25d5c9e9a2ce83fb06cb46867b6b4d60",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/back.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/back.png",
+      "sha256": "caffd8ee638467f226f94900f9e0a2e831b18526e3b7b571db36cd599fcc09e2",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/checkmark.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/checkmark.png",
+      "sha256": "f866904d167478eb7277e46268febb4ff3a04450707bbf877e28e8984b5d27b1",
+      "width": 12,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/checkmark_digital.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/checkmark_digital.png",
+      "sha256": "1e629f475d8dbf102b54433006b9a8762355d881e26da911c5eda6201400e9ad",
+      "width": 12,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/clear_sides.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/clear_sides.png",
+      "sha256": "d5752c677904c1e244ac16151e6fe7fed48b93bc17a58ab6bc05aba0c3445280",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/close.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/close.png",
+      "sha256": "1a3d5a86d830f38f8cb2d6e927e8ce34e9094a489f10a3db4722d39e66b847de",
+      "width": 12,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/craft_available.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/craft_available.png",
+      "sha256": "c8b93fe2ee071ac0fcc9e19d66f27f767a6be64c8968dbdb17d52f217d3f2299",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/craft_single.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/craft_single.png",
+      "sha256": "5b55e15ae47ab8e3cf0553006d945a6e9c2325be9aaa33523a8800ba925c0068",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/crafting.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/crafting.png",
+      "sha256": "b46a3eb57a1551602155055cc5550178ceea8f72c8daea7d47d3bb246bfe3894",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/crafting_in.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/crafting_in.png",
+      "sha256": "9e5841693869f3059cc9252c5c5626917e6ef9937e2d4f42891103b63b1cb654",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/crafting_out.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/crafting_out.png",
+      "sha256": "5650c9113c9b1645599a1d041ec79e8c121b85945ef0c7907b182aff2abd5252",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/default.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/default.png",
+      "sha256": "4336e8d371f30fd2f8ce4d3dbe00507aefa032e9505d86aff0ba3fe462763a77",
+      "width": 11,
+      "height": 11,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/down.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/down.png",
+      "sha256": "310053ebd2b8907c8fc145396e859f343a60bc1a672ffedf23a2388c8ba61fc4",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/drop.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/drop.png",
+      "sha256": "cd3782973a1e80e30a50dcd9bccd97be64ad93a7ae142ffa122d6c25d7d4acb5",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/empty.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/empty.png",
+      "sha256": "a96ef88f3ca9a547401bf4549f7d59305d369cd3f6a9dd4629040215279c72e7",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/encode_formula.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/encode_formula.png",
+      "sha256": "86fbbe7b3bee95a3c9e52d511e3ad6f413400b052930582515edb5907f4184d1",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/exclamation.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/exclamation.png",
+      "sha256": "f052d16db62f2e651527c27ee4edadc41b5eaea0579c53b98c0ec88bf5c049d1",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/fill.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/fill.png",
+      "sha256": "86ac0d8ab4a912e09078ed680224003a53f3a463e120f0e7ae3dee346c1edd10",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/fill_empty.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/fill_empty.png",
+      "sha256": "cab0cc2418e6312d0182c18db0ece35dc5ecaf18778393a6be3390132837f065",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/filter_arrows.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/filter_arrows.png",
+      "sha256": "09ab1af0f928823cd8505da9b9c4372038e8068e2efd96a620446ca2ded8be4e",
+      "width": 22,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/filter_holder.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/filter_holder.png",
+      "sha256": "dab8dd7b21d166704aac93b64da6274e8bc56f0a529811c10fbc89f4b1fb66c0",
+      "width": 156,
+      "height": 58,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/follow.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/follow.png",
+      "sha256": "94cda21494c0865893824e5ba134a9b65424c03c169862ec5bc1250dc3d9f4ce",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/fuzzy.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/fuzzy.png",
+      "sha256": "a9509b298a8e96ec710ac45e323280dea2627b79dc204fbc0844a97de4dd8225",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/home.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/home.png",
+      "sha256": "57b61475ce989258bad972e25752dbcadda7375402451330dbfb3ba977fc03c2",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/inventory.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/inventory.png",
+      "sha256": "2e426319cbe9756b204fa3eda49885f4e9208f9cdd4bb217d22ee48fb1da4f06",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/left.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/left.png",
+      "sha256": "ffcdca8e59401bd80310ee2295e13355c49108262e31c74f93c4b972b4c05bba",
+      "width": 12,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/main.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/main.png",
+      "sha256": "2b8bcce2d173fba9ca4f33533107d971d35b0d7093390b19a4cc98b3e9e3ff61",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/minus.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/minus.png",
+      "sha256": "82985609f835a9c10e4ee9f2c059dcac4fb59d9240c070f2eadb76d88ba41e58",
+      "width": 19,
+      "height": 9,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/pinned.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/pinned.png",
+      "sha256": "64b3065876ba835276c152df64439a7412a7abc9571aaec4abe2a3061f1d9873",
+      "width": 24,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/plus.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/plus.png",
+      "sha256": "86d3db88db258fe03df4524c71d91d29499fd96605381f406589483601ce71b3",
+      "width": 19,
+      "height": 9,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/private.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/private.png",
+      "sha256": "0ce46109a25a709fdd4e364021d944d302e3cadbaca76a21af1c3052f72126a1",
+      "width": 40,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/public.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/public.png",
+      "sha256": "a1900e52709f1c73f714b047a6ff45884954b737b112492c7062eb2490727c5b",
+      "width": 40,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/recipe_viewer_frequency.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/recipe_viewer_frequency.png",
+      "sha256": "848f7c24d62eaabd255a6625acedb6baa0af3c097a950ad5a5f7b6a1240de47c",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/recipe_viewer_inventory.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/recipe_viewer_inventory.png",
+      "sha256": "3e2823a858783e95e8f0b53119943963e2a25b6594c9e6b2b8e4d0ee3699dc88",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/rename.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/rename.png",
+      "sha256": "9609bbe996edfa248aeb42cc84a5b70fd1d9087d05235386ba00a1a24ab9f6d4",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/repair.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/repair.png",
+      "sha256": "7c577c99ea0a20fa3599ff1719692cd8e2b780cd794c248983782939c188ee81",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/reset.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/reset.png",
+      "sha256": "cff7419b83b65a3e196f0792c81da1e337d90b5985657a9c744cd3112be3842b",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/right.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/right.png",
+      "sha256": "878229ea54fa250d964e53a631c7ac7e5a184449ff2228032173fe481314d276",
+      "width": 12,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/round_robin.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/round_robin.png",
+      "sha256": "4421380a9f3455db665ab2fd430c6ac43fb47dc287c5fcb374fa85c82838c053",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/searchbar_autofocus_off.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/searchbar_autofocus_off.png",
+      "sha256": "addbc44a56f63ff9313c8742a50d969e280e54153d95514d953eb0f73961bd37",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/searchbar_autofocus_on.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/searchbar_autofocus_on.png",
+      "sha256": "40347cf3a2eb3f0c7d69efef33a4921893bdae73078617a2bc73f9aaa1284870",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/silk_touch.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/silk_touch.png",
+      "sha256": "bae6f122a256bb8c1723e512df178dcb60ceac4292949b2e4e723e284d3ba2c4",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/single.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/single.png",
+      "sha256": "04be52ca6be9465a7db196c6a328bc465098cf4d022817b9842ea52ad5a93aca",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/skin.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/skin.png",
+      "sha256": "0019767c3dc1935566dc970d918d9b5a9684b9cfc6054f2bacf22b59003cc212",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/smelting.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/smelting.png",
+      "sha256": "edd2bf2337c03485ce3ed355374f5073094aef2365154636be732742e23d2180",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/stock_control.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/stock_control.png",
+      "sha256": "0c64e9c3b642f17bd89ac4f44678c75f05e85ebd34b552824f3412aeb5c353ad",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/toggle.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/toggle.png",
+      "sha256": "93d73410effb7f3464451588774ba2a5bcea2e2ca4d243cdbeeebc00bab3bb21",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/toggle_flipped.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/toggle_flipped.png",
+      "sha256": "270d9293c6049fcd146e41810693acf54c3703c1c1f7412b9639fad7f52ce3d6",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/trusted.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/trusted.png",
+      "sha256": "ae2c27e5c12f1fbb328caafa52f6100f7a9f86c347932324b42ac70dc2430b93",
+      "width": 40,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/unpinned.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/unpinned.png",
+      "sha256": "af2d5c9f6e22d45870bc8b883597bf49f32cc7d014fdc7c84e836dcd837b0418",
+      "width": 24,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button/up.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button/up.png",
+      "sha256": "c96751f70356118684158207c08ac4564fc0fd0cb1f6e9c576d38a6761bcfcf4",
+      "width": 14,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/button_digital.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/button_digital.png",
+      "sha256": "f9c6151610be8153f6d49d11d64b2df6b7ccd55bffe6c697190cbb0c58e056ee",
+      "width": 200,
+      "height": 60,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/chemicals.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/chemicals.png",
+      "sha256": "1e6982731264f64b4aa2ed367084ae3e6cce600fbf9334eee6e5bbcae00d7fc4",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/color_picker.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/color_picker.png",
+      "sha256": "3e1166112a1a5a1ed761486e607fa87087ce12ff94e01db0b575216bced8c904",
+      "width": 12,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/compass.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/compass.png",
+      "sha256": "ab47940fda1f3cc566373c198561680bfa01be67eea2602a88e71c3ba849c36c",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/configuration.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/configuration.png",
+      "sha256": "8309a000e60f9dd046d13a97e7e64c837cc7f7682a32206d0befcf2f39801432",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/container_edit_mode_both.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/container_edit_mode_both.png",
+      "sha256": "182cce8781ed575019ec4b845ba40e1fe7d7f3a5071aa29e6cd833b84ddefa0b",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/container_edit_mode_empty.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/container_edit_mode_empty.png",
+      "sha256": "691b855efe393d5196c51bdd0d9c54a0a5dd692e07aa19841de4660b5847a1e0",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/container_edit_mode_fill.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/container_edit_mode_fill.png",
+      "sha256": "8a277145668d162d610a1904b8ec1edb21335eac2aef3c87199becb38234d14f",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/digital_text_input.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/digital_text_input.png",
+      "sha256": "70227194b699ebf95569c3a61127e3264f65c69cbdbde3f68b1c93c301a05c8e",
+      "width": 4,
+      "height": 7,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/down_arrow.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/down_arrow.png",
+      "sha256": "a6981d3bd2281de27cffcf6064db3ae97b1609113b24f09cbc6692581b5e6133",
+      "width": 8,
+      "height": 9,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/dump.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/dump.png",
+      "sha256": "3c04040046be7faaa815f22f6115a4ec316676492e3ee16c9b044d406334241a",
+      "width": 21,
+      "height": 10,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/element_holder.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/element_holder.png",
+      "sha256": "0528605657a8d73671504b38ee5b10e0bd5cb6139049245dcf103ec0db0b3e6f",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/energy.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/energy.png",
+      "sha256": "4f784becc16e1183c9c8f232e1356bf60ba7d333b366fb6a8566ebe17a948870",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/fluids.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/fluids.png",
+      "sha256": "6b3fa5d0ea82141de416061fea4131d33a4b6ea3a9a8519365b02b35f087e3ba",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/frequency.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/frequency.png",
+      "sha256": "94822d3fdf9795c10f4c983dd345d454d6ce1c855c8c5f936853b58c4a362434",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/gas_mode_dump.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/gas_mode_dump.png",
+      "sha256": "b7b63187ad93f60807e6cee67ce6e7f029b4b2d4fa32907232d4d9b9940505bd",
+      "width": 10,
+      "height": 10,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/gas_mode_excess.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/gas_mode_excess.png",
+      "sha256": "1b0335f177c9ec4d5b885f3d381ed2f5564dc32e924be810cd79f49fdcdf1e73",
+      "width": 10,
+      "height": 10,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/gas_mode_idle.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/gas_mode_idle.png",
+      "sha256": "a505386f3d57daf008c3d76299639b18d2dc9cfb5e9ab256440625182866f04c",
+      "width": 10,
+      "height": 10,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/gauge/aqua.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/gauge/aqua.png",
+      "sha256": "2a1aea60d516d1fd3f422a32163ea48f11466216ad694b28d04bc4812b46da73",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/gauge/blue.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/gauge/blue.png",
+      "sha256": "0cef71f177d0261885c7b7c925e204dca01d2906ed023590cc11804b3caae5ee",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/gauge/medium.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/gauge/medium.png",
+      "sha256": "f44ed82f4fd507cafc08444a62bb894d55db9b1f3fd43b15e2a2d94cad0a3c32",
+      "width": 32,
+      "height": 58,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/gauge/normal.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/gauge/normal.png",
+      "sha256": "a1834639bc02aaa70a58d6b8dc8ae818fe9957f6060f777eb43226e38a242e48",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/gauge/orange.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/gauge/orange.png",
+      "sha256": "902e9666cbdb019f38558991ebb289fbabce6ed015e8158dca5ec43bde6502e7",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/gauge/red.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/gauge/red.png",
+      "sha256": "23d6b28368d6d5dd884642a4c891d74c353496551e819286a951be0185b18704",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/gauge/small.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/gauge/small.png",
+      "sha256": "b1cd16955a852abb6e020dfb4d033b223f12068ebc0ce9118a836b5ba96d4a31",
+      "width": 16,
+      "height": 28,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/gauge/small_med.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/gauge/small_med.png",
+      "sha256": "22f222cb8c3d17a2adbaed4b54da1d2635c10e4bcb559f291707e97f6d4ca8fc",
+      "width": 16,
+      "height": 46,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/gauge/standard.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/gauge/standard.png",
+      "sha256": "4ba9a838362c80a87bd4c1cc776213a60af82daa4b50e3f924953e7fe442dbb6",
+      "width": 16,
+      "height": 58,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/gauge/wide.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/gauge/wide.png",
+      "sha256": "ee56f9845b132699fed5e89d0f14b4a546537c724d81ead728535ce1eddf0757",
+      "width": 64,
+      "height": 48,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/gauge/yellow.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/gauge/yellow.png",
+      "sha256": "4dccc6a32721b333241ce28886175ec9c4c60b6bff261852eb16e16927ff096a",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/graph.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/graph.png",
+      "sha256": "776a9086b598602e0a8714b2bd86b82f6e92d846e0a58473fcdbfdcc7dd3fcc1",
+      "width": 3,
+      "height": 2,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/heat.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/heat.png",
+      "sha256": "2182896a8926bf5ce05f028e7d09924fccc7190842134f5329e0c774bd0b7d5a",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/holder_left.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/holder_left.png",
+      "sha256": "89ba3980d0df641a579caf8963ba56cfcced27aad2ec6b5d7e89f98e4fa914a3",
+      "width": 26,
+      "height": 9,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/holder_right.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/holder_right.png",
+      "sha256": "755ba312e40357ff1ca56d6c45db4be7b12ff0c2e513d8860328d3d097aa6e0f",
+      "width": 26,
+      "height": 9,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/hud/dosimeter.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/hud/dosimeter.png",
+      "sha256": "c7c01328a60d70ee64956edc1432ccb75700b718a3f4351c9d63043a9332a5db",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/hud/geiger_counter.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/hud/geiger_counter.png",
+      "sha256": "40ebf7deb4db3231ed5e807a897b41f6058bb47fd21539d722f021ae1d8f215f",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/hud/gravitational_modulation_unit.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/hud/gravitational_modulation_unit.png",
+      "sha256": "e9c4ae235b45d7cb4802fce0165ed309956389ec9bd8ce48a857e385fb021b91",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/hud/hud_mekasuit_boots.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/hud/hud_mekasuit_boots.png",
+      "sha256": "0db05f8df3baca36c03bb32a3dace9a51912b2a47d8e0244839789c91b87d3c1",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/hud/hud_mekasuit_chest.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/hud/hud_mekasuit_chest.png",
+      "sha256": "e0d49047643cc8a372047e4c252ef49c03c42fc6fb635dbf1a5a18838fc4adb4",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/hud/hud_mekasuit_helmet.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/hud/hud_mekasuit_helmet.png",
+      "sha256": "d9eec3782668c5e63b6c496c255cf333bdbc694d289656d7965508f178b83046",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/hud/hud_mekasuit_leggings.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/hud/hud_mekasuit_leggings.png",
+      "sha256": "228c5b2ca3adea9558497876c869c9c31fb5e5e22d99988c6824487841d5a944",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/hud/hud_mekatool.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/hud/hud_mekatool.png",
+      "sha256": "b261e51777c9250279c56253d7a1cafec937821317f86527cfadddbfcef599c2",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/hud/jetpack_hover.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/hud/jetpack_hover.png",
+      "sha256": "273114122f66810718f240fa9b273d02bda2d2612f81a2253b274d0242ffa1db",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/hud/jetpack_normal.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/hud/jetpack_normal.png",
+      "sha256": "3be1f2d223bf82295e8c87cfdf4040ff162b56cd6d7ef332a01606e26b2a02b9",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/hud/jetpack_off.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/hud/jetpack_off.png",
+      "sha256": "81bbde659e0062b437fd4c56d30729d9d55ef690049fd47892ea74eecaa195e8",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/hud/jetpack_vector.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/hud/jetpack_vector.png",
+      "sha256": "22523fb36b099c897a77e290b45712db9049fd489503a379242cc2fe64bdffb0",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/hud/nutritional_injection_unit.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/hud/nutritional_injection_unit.png",
+      "sha256": "c6e3749098907a68b606b05537ed306027c9eed65f0edab6a92aa06e4f94e312",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/hud/vision_enhancement_unit.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/hud/vision_enhancement_unit.png",
+      "sha256": "5e3f871cbcbead38295de810d3b02fbf8d20fb4a896db2bdbc928856df60d872",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/icons/advanced_pressurized_tube.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/icons/advanced_pressurized_tube.png",
+      "sha256": "691ac36d36994f49e095a245638d1f48179eea5ceb1adbebe4102c3758bc9ce2",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/icons/advanced_thermodynamic_conductor.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/icons/advanced_thermodynamic_conductor.png",
+      "sha256": "6a54ba8dd9869e2042f6f293a3703c4db30979869c86a1e86bd6ca557a6261e5",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/icons/advanced_universal_cable.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/icons/advanced_universal_cable.png",
+      "sha256": "4e6e0be307557e70f5d8660697d91b9c3e7cd8b0af1a79c92d0017b7e473354c",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/icons/basic_pressurized_tube.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/icons/basic_pressurized_tube.png",
+      "sha256": "3e42a5e833996544bebfbfc77a8206c4b82836fad11f025cf7daea9b5406bfe4",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/icons/basic_thermodynamic_conductor.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/icons/basic_thermodynamic_conductor.png",
+      "sha256": "b3c56865cfb60a460e082d4026df51179adac65c3f5af110246b0b11961a1475",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/icons/basic_universal_cable.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/icons/basic_universal_cable.png",
+      "sha256": "dc0a778ab66b012d34657d6d04d970d23eacdab3389a56f511c77c9785cae081",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/icons/elite_pressurized_tube.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/icons/elite_pressurized_tube.png",
+      "sha256": "1dc34e69ae1fc99eb5264ae290ee060ee9ff4787e6d17bb57cec1057822424f2",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/icons/elite_thermodynamic_conductor.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/icons/elite_thermodynamic_conductor.png",
+      "sha256": "30e74f2e7c3d0f9206a70e33d7eb87c8f4f27446324ee3542430ba6a5e925448",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/icons/elite_universal_cable.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/icons/elite_universal_cable.png",
+      "sha256": "4bc4480c7233cd0c2080fa162b07e8e65d4ed81f42ebab983e018be35ff89095",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/icons/ultimate_pressurized_tube.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/icons/ultimate_pressurized_tube.png",
+      "sha256": "f609c0f175671ca581330b63116763feec4dd1265237b2f6e7992112f25c9deb",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/icons/ultimate_thermodynamic_conductor.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/icons/ultimate_thermodynamic_conductor.png",
+      "sha256": "34bd9eaec792b090d128b044729df4bb4508bcb03c9a2fd0bcd4b33a1a5bb666",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/icons/ultimate_universal_cable.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/icons/ultimate_universal_cable.png",
+      "sha256": "d2698bc8a0104ba01b8434eff265f58fa8009fcd7274528a73c8745bb097073e",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/inner_screen.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/inner_screen.png",
+      "sha256": "0e0e2aeb4512785d15b144258746f7a1c681f2b20dc55724dba35dcf3cc35fd6",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/items.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/items.png",
+      "sha256": "7dbe55c4ebd7f253231ebca680b1c0c82e5146b76dd5370c3c778c78562ff465",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/mode/jetpack_hover.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/mode/jetpack_hover.png",
+      "sha256": "498c8c393e4d388e46ab10cfe8a1bccd1f5196ad0ef1583a47876093e9bf96c6",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/mode/jetpack_normal.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/mode/jetpack_normal.png",
+      "sha256": "3965decc916ac6c2839c855f0601a72cc189d561f69634e34bde91870112d0e2",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/mode/jetpack_off.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/mode/jetpack_off.png",
+      "sha256": "8952160939b3cc7a407a945aff5ad208c59231cfc5de636d8ecb7f1d20df5841",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/mode/jetpack_vector.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/mode/jetpack_vector.png",
+      "sha256": "7cce77bac2d8ee2d204824fec34624356a0e5ef8cdf0380ab4f911e2f8c86fac",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/module_selection.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/module_selection.png",
+      "sha256": "4e0e359185bfcf0d415a527f250e4819ab8daae60c7d8f7a1ee743d4cbcc8d71",
+      "width": 112,
+      "height": 36,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/private.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/private.png",
+      "sha256": "e2378a1e37660ccffb0dca0db26c6802e3c56ea869cc638efe2c70041b0b82ce",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/progress/bar.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/progress/bar.png",
+      "sha256": "0c4984843dc3806421fb9f999e524034e558886d2c44bb4887c1aea612d5a02e",
+      "width": 25,
+      "height": 27,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/progress/bidirectional.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/progress/bidirectional.png",
+      "sha256": "cb85291f5d0242dde17f2c07ebdf963c37bfd4d6493e0f452e9ebd4d0209a87c",
+      "width": 16,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/progress/down.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/progress/down.png",
+      "sha256": "e3bcaeac55bb6fcc6f57e02577f4671843119bc2583778924c217841ed760201",
+      "width": 24,
+      "height": 20,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/progress/flame.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/progress/flame.png",
+      "sha256": "ce1a28a7da9ca7feaaf58ab582d4660001e1087fc517aaca6c3638eee9b56026",
+      "width": 26,
+      "height": 13,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/progress/installing.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/progress/installing.png",
+      "sha256": "bf438ce7bc26fb0fb9d7b597815f49d6628cc4a590eb2f32b257e7f2e99f776c",
+      "width": 30,
+      "height": 14,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/progress/large_left.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/progress/large_left.png",
+      "sha256": "b59daa034995dc40389cf48f6c7f5cc801e62d0433706aa6d4a1f3b190289edf",
+      "width": 48,
+      "height": 24,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/progress/large_right.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/progress/large_right.png",
+      "sha256": "23adddccb8444db350703abb64ed3d10ceb086e2713a87c44233b43e0b214afe",
+      "width": 48,
+      "height": 24,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/progress/right.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/progress/right.png",
+      "sha256": "7537237a57c7c9086d8a931a48ca1057d7c72ae5736184cb0b1dff200bcad4ac",
+      "width": 32,
+      "height": 24,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/progress/small_left.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/progress/small_left.png",
+      "sha256": "f730a4809f8040bb5c02a9b679931e42e0e18eb2c85973d80fdc5cb6d185b4d4",
+      "width": 28,
+      "height": 24,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/progress/small_right.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/progress/small_right.png",
+      "sha256": "6c91b02eb1f699a26457edf82b320c6742d9dd4bb367066c5d7951c6a4a2e115",
+      "width": 28,
+      "height": 24,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/progress/tall_right.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/progress/tall_right.png",
+      "sha256": "50dab067fec0aa78e03029fb51dc3dc59a645f86ab05298e8a1568868df67f80",
+      "width": 22,
+      "height": 45,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/progress/uninstalling.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/progress/uninstalling.png",
+      "sha256": "6d81c8e088643de1a313d010dc3d6e4f70961fcbe7a29cf79734626653c82457",
+      "width": 36,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/protected.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/protected.png",
+      "sha256": "a6c50a2cf17a349c962cb17ee2feeb1fd4279d734940ef1cad706a5c6102fcdf",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/public.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/public.png",
+      "sha256": "2e2c333e24c664289c4a7f5e07bdb4c9e480ac96a78e8479a15b907b0a455681",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/radial/back.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/radial/back.png",
+      "sha256": "e09151ee97b1afed36a939e445b552e7d7bcb8971bc5f2e887d8822f8ab2f989",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/radial/blasting_extreme.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/radial/blasting_extreme.png",
+      "sha256": "ed394bc0e29632b5227935d823e9487e5dc1f1c4c3be6e3a3c9efb93f91c90d2",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/radial/blasting_high.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/radial/blasting_high.png",
+      "sha256": "34d980dd22e7ff459c12b15caa6ab28fc00d4801b718c7078b2632be10a50cab",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/radial/blasting_low.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/radial/blasting_low.png",
+      "sha256": "2c9f5a8a508887b6f93da4466a24af471250f6b4b16c2ce75f0e5e5ddcef8371",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/radial/blasting_med.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/radial/blasting_med.png",
+      "sha256": "5a81dfec93ae56362aa48d509683b3266a9a668a1a43969b1e57847f8dc8626d",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/radial/blasting_off.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/radial/blasting_off.png",
+      "sha256": "78808a43246609a0d59e022b1e665c0c5d9fc27be5b602ed405cd1ce3c5cd536",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/radial/empty.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/radial/empty.png",
+      "sha256": "1bf08b89bbe8da5c501451f40e0d5d2f1e61a755911dbe70f029c1c8c66cbe03",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/radial/empty_alt.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/radial/empty_alt.png",
+      "sha256": "e42e20237219bd46a7c761db5b19d4f04163ff2aa8b81b197a4dd46e882d1885",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/radial/rotate.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/radial/rotate.png",
+      "sha256": "5cffa6d6a6d58b241338716ff9bf718b3eabbd7cb6f5882802662f2120f6c55d",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/radial/speed_extreme.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/radial/speed_extreme.png",
+      "sha256": "e671401340789485ca19453c12e6e9ddc0d2802f1dae7e8263a1f9a4ab6e3d61",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/radial/speed_fast.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/radial/speed_fast.png",
+      "sha256": "fe7883dabbc46bc15ad9568c2df49ffe28009c5924b9a5114f9c1b89c325c34d",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/radial/speed_normal.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/radial/speed_normal.png",
+      "sha256": "36070808664bf22195d2e9872a3c63eb2f9f23e1b21db6ba4e712a54bb3bf6ad",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/radial/speed_off.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/radial/speed_off.png",
+      "sha256": "50d49f05f44f4714a19667102b5f402d7910e2ca862ce4f04fb3e3dc00da7bc2",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/radial/speed_slow.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/radial/speed_slow.png",
+      "sha256": "3fb6b19723968e985f5f31db1dc987b0b198dbb910c23c74ba711430605d90d3",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/radial/speed_stop.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/radial/speed_stop.png",
+      "sha256": "1212f5c89c1895bb6cf9ec3827b7cbcf4795d99cf78a0ca9ff29c420240093ab",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/radial/speed_super.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/radial/speed_super.png",
+      "sha256": "20fa3a316db67daac6a67a35adbc65c852cae13a96bc339a03857b84ee7a3710",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/radial/vein_extended.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/radial/vein_extended.png",
+      "sha256": "f30208e180a9a0df17988c1b8fd43ea2d55960f3b68cfd702d72190010942f75",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/radial/vein_normal.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/radial/vein_normal.png",
+      "sha256": "5a2d631e6296e0943a835aa4e6043d7142af582d1f1e37f3cd867a22702fb641",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/radial/wrench.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/radial/wrench.png",
+      "sha256": "b747eb0115ca6830ff7c8e33a30947939da53aa605700e26eb46a4d5b6fcea00",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/radio_button.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/radio_button.png",
+      "sha256": "bbd35ca01e1545719d4c9124d904dcc1fa19baef2a87e78ec5b7c9fd6919fb7c",
+      "width": 16,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/radioactive.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/radioactive.png",
+      "sha256": "aa6103a93eecad3508a746988ca296649352b4713ab6070428db89245fca78e5",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/redstone_control_disabled.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/redstone_control_disabled.png",
+      "sha256": "50b0328668275130c2709eba924243bac72fb85d5c21e58eb2743bee3750c3e1",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/redstone_control_high.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/redstone_control_high.png",
+      "sha256": "06915d58301695e433366a5a105e94dd417efd9bb450dfc310dbc89ce1fd0067",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/redstone_control_low.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/redstone_control_low.png",
+      "sha256": "67d6fb2b6d2eabfd7c9d2c143557140edd75f47135ee6c54101499c77a8061c3",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/right_arrow.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/right_arrow.png",
+      "sha256": "4d178178a25cf877a69a378ae6297faa0b2c1d458e189253af41c5a8e476e48c",
+      "width": 22,
+      "height": 15,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/scroll_bar.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/scroll_bar.png",
+      "sha256": "f4848f26b69b2703612a8b50f16ea753ceb5b87cb2702ba7b76f20e0947d6d75",
+      "width": 24,
+      "height": 15,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/scroll_list.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/scroll_list.png",
+      "sha256": "87cc8d817f44ebe73592d8810a1e99b629a247eb603940ce0af2acce80574b3b",
+      "width": 6,
+      "height": 6,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/security_lights.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/security_lights.png",
+      "sha256": "c9973e25dfa9c6d7e8980155100c50286c2c7ad70f64977378ee91a3429d9161",
+      "width": 18,
+      "height": 6,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/shadow.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/shadow.png",
+      "sha256": "dc5ccc704eb9b21d56beb1c7fb66f49a3787442b5b5a296bfb04378fbfaecb32",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slider.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slider.png",
+      "sha256": "7f89409e854a5e8be795a47459906f90b9bd9a0b9c6f309323bdc84f0494520c",
+      "width": 8,
+      "height": 8,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/digital.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/digital.png",
+      "sha256": "a6ad980353c42965bffc9156fa6fbc4ffb53acacb2b78b94cc8a64215478372a",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/extra.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/extra.png",
+      "sha256": "3a7857beb70dd66adc68eff1d0e2f7bf3412b702862f883b796206117ec670d9",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/inner_holder_slot.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/inner_holder_slot.png",
+      "sha256": "8a18c0d3f88ac6e018373aed916bc852eb2c4b2f17256b00f45e42e8794e6571",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/input.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/input.png",
+      "sha256": "d17124d9e5e0f1b141ba8ad39ab4d5c09bfba9ec6d4d4e83ec35c56be1f7f376",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/input_2.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/input_2.png",
+      "sha256": "1ee83fa120dc6f4905fb2b35c830f04d05e6f92498e78176b48c453f1bcca044",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/normal.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/normal.png",
+      "sha256": "919096b2b9cb1ff03d0ad80d40af8e9ee9ee2c311e922e0b8c511a7c6d003879",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/ore.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/ore.png",
+      "sha256": "d2de4ec3b86441f06dd9506aff85e967cc5d15fc836e1c289c8fcd7c80efdac9",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/output.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/output.png",
+      "sha256": "c597b50e6e327423188a2af729e455bb593d2fd7507ca4a07f24ad3804611814",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/output_2.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/output_2.png",
+      "sha256": "d4d41bed988af7ca500a935558ecf30ed2540857eccdf514c049d940ad7c9c98",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/output_large.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/output_large.png",
+      "sha256": "84b13ee34630bc71804b984eb11ed8b88e4ad52cd2909f105cdc38c3ddc5ec23",
+      "width": 36,
+      "height": 54,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/output_large_warning.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/output_large_warning.png",
+      "sha256": "d151c312d3845c66886489ee4d0692c1d6251b8b4d976a2855581fb8a91bf110",
+      "width": 36,
+      "height": 54,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/output_warning.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/output_warning.png",
+      "sha256": "291b2d291a7065b75b47c0f1b83e4253aa667bdea5e605aa87ed5820686e75c7",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/output_wide.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/output_wide.png",
+      "sha256": "0847d04bf05b6075d1ad44ee9d72116a7e4598ca2ddfdc2fd269294ce4e50517",
+      "width": 42,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/output_wide_warning.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/output_wide_warning.png",
+      "sha256": "b2ce84abee5ecc4b4612eff2e711590170fedc265fc96b382357be5faffd63b7",
+      "width": 42,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/overlay_check.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/overlay_check.png",
+      "sha256": "5830bc7c6a0ce6d7a3deacb4adcda84616541175a98c88d4da9d2690b26434ab",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/overlay_formula.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/overlay_formula.png",
+      "sha256": "7b9814430b23ead41fc24fba33d19ded2cb68c19b118e8e1dfdbee565235f2ab",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/overlay_input.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/overlay_input.png",
+      "sha256": "ec2e69897972cf47f1177a3eb6460265c685866b711bc568ee4edaad3c6a4917",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/overlay_minus.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/overlay_minus.png",
+      "sha256": "426739778b178c3bf60b89e09da290faa40f5d5d5efd99d3fd35d12f6d9bd717",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/overlay_module.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/overlay_module.png",
+      "sha256": "e03005572f0714881f6a11d544caa4ea163b6b2a7af3e3c6454f03b46f70de47",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/overlay_output.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/overlay_output.png",
+      "sha256": "e3e09d499de9412d0237d581e22f51c161596d581e20d23c44784f4b2d4def5e",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/overlay_plus.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/overlay_plus.png",
+      "sha256": "dba3019c18d58efc8a1e8f3bf9dc6d5d31cab6edd7710c8bbfec0796d05aca99",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/overlay_power.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/overlay_power.png",
+      "sha256": "edaa4dc3d58908b4b79c3f7ea502244cbc4f260dd164287e3592d4416c84106d",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/overlay_select.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/overlay_select.png",
+      "sha256": "a6a2839614d91c78f2811b3f855609ac436dd5e3816107d6826c683292688404",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/overlay_upgrade.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/overlay_upgrade.png",
+      "sha256": "68a6d58c4450a0289953a87181fc4ecc0cd1fa10865f479ad7c0fc3db7dcbb6e",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/overlay_x.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/overlay_x.png",
+      "sha256": "71623179884bc2d757f6137147a54ed4c279a288ada75c7761de146dff8ef006",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/power.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/power.png",
+      "sha256": "4ae45092ecf9a2382cfd8130a70904989c1ec3243215010d0084cb7117125dcd",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/slots.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/slots.png",
+      "sha256": "084bb5cc4ce6af0d568086155785adc46e443ea4b6cd5c9624776d00f1efe343",
+      "width": 288,
+      "height": 288,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/slot/slots_dark.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/slot/slots_dark.png",
+      "sha256": "f1c48549f5b7574b2a8f2bd88197ad3bc4377b719fd90119cda295405afa83b3",
+      "width": 288,
+      "height": 288,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/smooth_slider.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/smooth_slider.png",
+      "sha256": "1b7b35997bc065064b9d188985ff92471f9e8b7585d6b991ff6c973d6e6001ec",
+      "width": 12,
+      "height": 12,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/sorting.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/sorting.png",
+      "sha256": "88cad68ea5943205f22f2cc13aeeb79e6649ed36ae3022f540ce4df2164d9c61",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/stats.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/stats.png",
+      "sha256": "25601ca232786b9e9174cda7e69b752a9539615a7e475795bc2717bd28610d30",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/switch/eject.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/switch/eject.png",
+      "sha256": "c7a67dfcdd7f9aa05ad38526e82aebe9166c9d1c49affa45071f4e100d4539d9",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/switch/input.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/switch/input.png",
+      "sha256": "466c2816e31ec360a1e80999010e317ba310e14da3a3b7e62c946ba53c9c7b35",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/switch/inverse.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/switch/inverse.png",
+      "sha256": "1be458726183af9faf5f8ab27e82b5c438f6c0c480c0cbacdbf0a2c22ba3030a",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/switch/silk.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/switch/silk.png",
+      "sha256": "68e7b924ec91a4e08c53a20719bc3213abff2625354cff54b5d7e1bee56ff38e",
+      "width": 5,
+      "height": 5,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/switch/switch.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/switch/switch.png",
+      "sha256": "59a6ef4878469266914c5acbf6e8f81da4d7083639d0ea6ff37d954c852ef3b2",
+      "width": 15,
+      "height": 16,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/tabs/energy_info.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/tabs/energy_info.png",
+      "sha256": "ee3bada7af0e857782445d99b8f4068dc961d16b45f6cbaec72cb75cd10ac579",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/tabs/energy_info_eu.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/tabs/energy_info_eu.png",
+      "sha256": "03aea261f07369d216251fe773f6cbadd2f81d35ea91ede643824aaad2a37e9f",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/tabs/energy_info_fe.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/tabs/energy_info_fe.png",
+      "sha256": "23c9256c81bd2f01855534cdee821cf1b99ef201505707721e7b55b98aadbbe3",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/tabs/energy_info_j.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/tabs/energy_info_j.png",
+      "sha256": "f0caaaf631badcfffa2722e0033fbe9a6aa94dc05c29798dea8ea3cf6eedbff1",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/tabs/energy_info_off.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/tabs/energy_info_off.png",
+      "sha256": "5f7371393b29cefcef6522cfa42a492e4ca526947bbd8f049e5f1cd00b44048f",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/tabs/energy_info_on.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/tabs/energy_info_on.png",
+      "sha256": "aa2009866aad86685485fb950f1e92e0d43d139195b136a64f4ec1b09d64cd19",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/tabs/heat_info.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/tabs/heat_info.png",
+      "sha256": "a3473b9352e03e670d72678018551e8a8c5a6b20b7d9a33ca687b2c1d9c73143",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/tabs/heat_info_c.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/tabs/heat_info_c.png",
+      "sha256": "f908d781b97894c1c6a8f807f61cb5add8ed57937e5a3655ade35431e4a93a6f",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/tabs/heat_info_f.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/tabs/heat_info_f.png",
+      "sha256": "cfeb22e5862b992730878146d9640e703d1c14a12ce02db66733d5e00c9c793a",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/tabs/heat_info_high.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/tabs/heat_info_high.png",
+      "sha256": "bfbecdb2a8772fd6f11d35605be59a5d8d9322a58e09e0ac34369c48cceb9bd1",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/tabs/heat_info_k.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/tabs/heat_info_k.png",
+      "sha256": "103d2bc03291ed0f40f9177b91974164e943fdbafc29d8bf858e69c162e8d59c",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/tabs/heat_info_low.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/tabs/heat_info_low.png",
+      "sha256": "870e8f667df8548b095bf002454dbc8a3ec107a419932e73c94894d143ded1f8",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/tabs/heat_info_null.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/tabs/heat_info_null.png",
+      "sha256": "6203f4d42431136de5f2075dc66802098b10f84acad169260c681a242c66987a",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/tabs/heat_info_r.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/tabs/heat_info_r.png",
+      "sha256": "5417c230eacbe9257cd1fbfa439289ce70c920f4716ade7bd7678dfdfc869513",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/tabs/heat_info_stp.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/tabs/heat_info_stp.png",
+      "sha256": "7eebe28bb159502aae2fa98a7471b4d04b99f17ed2c38cb7259b1452b63379aa",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/tabs/warning_info_left.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/tabs/warning_info_left.png",
+      "sha256": "700247f19ede9cc4d5514374ad0e8e877fc9bf927582b6c914aa5645b0ee40d9",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/tabs/warning_info_right.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/tabs/warning_info_right.png",
+      "sha256": "39b350a944e41c1e024a58c82d2b107e4180dbecd5aff356883d976edce09ded",
+      "width": 26,
+      "height": 26,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/teleporter_needs_energy.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/teleporter_needs_energy.png",
+      "sha256": "c1362049c63bf80a9b638e4be405ae62cb35cbb75ff9b0a488a7f60bbf32faf3",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/teleporter_no_frame.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/teleporter_no_frame.png",
+      "sha256": "94a961f20ed584a1abc216baf684c36a419dec8815cef94c0761474ddbfdab58",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/teleporter_no_frequency.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/teleporter_no_frequency.png",
+      "sha256": "fd93441de6585a6a1a06c5b9cc6add55b4ea0b514a60c224250fe569bda8922b",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/teleporter_no_link.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/teleporter_no_link.png",
+      "sha256": "55bc024fbad01023959691eeee3bf8003880857429f9cf44778f6fd4488bd8e9",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/teleporter_ready.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/teleporter_ready.png",
+      "sha256": "db57d6de39c11b08f7f1236771461af716d3a06a69fb0a9c8f4c0c2ac10d19c0",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/transparency_grid.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/transparency_grid.png",
+      "sha256": "d7d5c335c8259da94636917507a7e63ce268dbb9f72392e36dec1ee6747089da",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/transporter_config.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/transporter_config.png",
+      "sha256": "9f6dc70ecc39c1ca78a0ef0a97dedd97a2577e00150af697c4ca2dc33620cc00",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/up_arrow.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/up_arrow.png",
+      "sha256": "777a923b7c41cc395c44ff6f296c7f0d91c6f11d1eb3a3913bea23cfcc48d79d",
+      "width": 8,
+      "height": 10,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/upgrade.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/upgrade.png",
+      "sha256": "2b7e0da8a7c78ebe7132eb194d235780cb9e05433d524402a3f449a38b3a3b3a",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/upgrade_selection.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/upgrade_selection.png",
+      "sha256": "2a1a5c540c28050ce1e93d2133ea0a2ed187ff426e0f524c568a457827e9dfaf",
+      "width": 100,
+      "height": 36,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/visuals.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/visuals.png",
+      "sha256": "372811f2ea4665ea2ea503184b420d54bdb9343b1b78b9c177a12ab1544445fe",
+      "width": 18,
+      "height": 18,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/warning.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/warning.png",
+      "sha256": "dfafb3c37607df52220cad03acd417ecea3c787acef53f0418997920c1281d87",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    },
+    {
+      "source_entry": "assets/mekanism/gui/warning_background.png",
+      "target_entry": "assets/mekanism_magic/gui_style/mekanism/warning_background.png",
+      "sha256": "84908223a7739e143592f531dd72780e88eba2ee0859db2b4f8fbabb1c159d96",
+      "width": 256,
+      "height": 256,
+      "transformation": "byte-identical-copy"
+    }
+  ]
+}

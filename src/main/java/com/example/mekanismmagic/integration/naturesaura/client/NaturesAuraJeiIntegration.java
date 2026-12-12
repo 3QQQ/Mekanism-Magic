@@ -7,6 +7,10 @@ import com.example.mekanismmagic.integration.naturesaura
         .NatureAuraRecipeScanner;
 import com.example.mekanismmagic.integration.naturesaura
         .NaturesAuraRegistries;
+import com.example.mekanismmagic.integration.universal.UniversalMachineContentModule;
+import com.example.mekanismmagic.integration.universal.UniversalMachineRegistries;
+import com.example.mekanismmagic.integration.universal.UniversalNatureFuel;
+import com.example.mekanismmagic.integration.universal.UniversalProductionRegistries;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
@@ -18,6 +22,9 @@ import net.minecraft.client.Minecraft;
 public final class NaturesAuraJeiIntegration {
     public static final RecipeType<com.example.mekanismmagic.integration.naturesaura.NatureAuraFuelCatalog.Fuel>
             AURA_FUEL_TYPE = RecipeType.create(MekanismMagic.MOD_ID, "aura_fuel",
+            com.example.mekanismmagic.integration.naturesaura.NatureAuraFuelCatalog.Fuel.class);
+    public static final RecipeType<com.example.mekanismmagic.integration.naturesaura.NatureAuraFuelCatalog.Fuel>
+            UNIVERSAL_AURA_FUEL_TYPE = RecipeType.create(MekanismMagic.MOD_ID, NaturesAuraRecipeViewerTypes.UNIVERSAL_AURA_FUEL_PATH,
             com.example.mekanismmagic.integration.naturesaura.NatureAuraFuelCatalog.Fuel.class);
     public static final RecipeType<com.example.mekanismmagic.integration.naturesaura.TreeRitualRecipeBridge.TreeRitualRecipeView>
             TREE_RITUAL_TYPE = RecipeType.create(MekanismMagic.MOD_ID, "tree_ritual",
@@ -41,6 +48,9 @@ public final class NaturesAuraJeiIntegration {
     public static void registerCategories(
             IRecipeCategoryRegistration registration) {
         registration.addRecipeCategories(new AuraFuelJeiCategory(registration.getJeiHelpers().getGuiHelper()));
+        if (UniversalProductionRegistries.isResourceEnabled()) {
+            registration.addRecipeCategories(new AuraFuelJeiCategory(registration.getJeiHelpers().getGuiHelper(), true));
+        }
         registration.addRecipeCategories(new NatureAltarJeiCategory(
                 registration.getJeiHelpers().getGuiHelper()));
         registration.addRecipeCategories(new OfferingJeiCategory(registration.getJeiHelpers().getGuiHelper()));
@@ -60,8 +70,12 @@ public final class NaturesAuraJeiIntegration {
         if (level == null) {
             return;
         }
-        registration.addRecipes(AURA_FUEL_TYPE,
-                com.example.mekanismmagic.integration.naturesaura.NatureAuraFuelCatalog.displayFuels(level.registryAccess()));
+        var fuels = com.example.mekanismmagic.integration.naturesaura.NatureAuraFuelCatalog.displayFuels(level.registryAccess());
+        registration.addRecipes(AURA_FUEL_TYPE, fuels);
+        if (UniversalProductionRegistries.isResourceEnabled()) {
+            registration.addRecipes(UNIVERSAL_AURA_FUEL_TYPE,
+                    fuels.stream().filter(fuel -> UniversalNatureFuel.commonYield(fuel.aura()) > 0).toList());
+        }
         // RecipesUpdatedEvent refreshes the shared catalog after a data-pack
         // reload. Reading the immutable snapshot here deliberately avoids a
         // second full RecipeManager traversal during JEI registration.
@@ -77,9 +91,15 @@ public final class NaturesAuraJeiIntegration {
     public static void registerCatalysts(
             IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(NaturesAuraRegistries.AURA_FUEL_GENERATOR_BLOCK, AURA_FUEL_TYPE);
+        if (UniversalProductionRegistries.isResourceEnabled()) {
+            registration.addRecipeCatalyst(UniversalProductionRegistries.RESOURCE_BLOCK, UNIVERSAL_AURA_FUEL_TYPE);
+        }
         registration.addRecipeCatalyst(NaturesAuraRegistries.TREE_RITUAL_PROCESSOR_BLOCK, TREE_RITUAL_TYPE);
         registration.addRecipeCatalyst(NaturesAuraRegistries.ANIMAL_SPAWNER_PROCESSOR_BLOCK, ANIMAL_SPAWNER_TYPE);
         registration.addRecipeCatalyst(NaturesAuraRegistries.OFFERING_PROCESSOR_BLOCK, OFFERING_TYPE);
+        if (UniversalMachineContentModule.isConversionEnabled()) {
+            registration.addRecipeCatalyst(UniversalMachineRegistries.UNIVERSAL_MAGIC_MACHINE_BLOCK, OFFERING_TYPE);
+        }
         registration.addRecipeCatalyst(
                 NaturesAuraRegistries.NATURE_ALTAR_PROCESSOR_BLOCK.asItem(),
                 NATURE_ALTAR_RECIPE_TYPE);

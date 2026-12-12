@@ -9,6 +9,7 @@ import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.builder.IIngredientConsumer;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.drawable.IDrawableStatic;
+import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotRichTooltipCallback;
 import mezz.jei.api.gui.ingredient.IRecipeSlotView;
 import mezz.jei.api.gui.ingredient.IRecipeSlotDrawable;
@@ -281,7 +282,12 @@ public final class ForbiddenJeiSlotContractSelfTest {
             switch (method.getName()) {
                 case "setPosition" -> { x = (int) args[0]; y = (int) args[1]; }
                 case "setSlotName" -> name = (String) args[0];
-                case "setBackground" -> require(args[0] instanceof IDrawableStatic && (int) args[1] == -1 && (int) args[2] == -1,
+                // Style-aware backgrounds are dynamic IDrawables so a cached
+                // JEI layout can follow a live style change. The slot geometry
+                // contract is the same 18px border and -1px offset.
+                case "setBackground" -> require(args[0] instanceof IDrawable background
+                                && background.getWidth() == 18 && background.getHeight() == 18
+                                && (int) args[1] == -1 && (int) args[2] == -1,
                         "Unexpected themed slot background");
                 case "addIngredients" -> {
                     require(args[0] == VanillaTypes.ITEM_STACK, "Unexpected ingredient type");

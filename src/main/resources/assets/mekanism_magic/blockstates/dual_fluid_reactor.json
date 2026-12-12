@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,active=false": {
+      "y": 0,
+      "model": "mekanism_magic:block/dual_fluid_reactor"
+    },
+    "facing=north,active=true": {
+      "y": 0,
+      "model": "mekanism_magic:block/dual_fluid_reactor"
+    },
+    "facing=east,active=false": {
+      "y": 90,
+      "model": "mekanism_magic:block/dual_fluid_reactor"
+    },
+    "facing=east,active=true": {
+      "y": 90,
+      "model": "mekanism_magic:block/dual_fluid_reactor"
+    },
+    "facing=south,active=false": {
+      "y": 180,
+      "model": "mekanism_magic:block/dual_fluid_reactor"
+    },
+    "facing=south,active=true": {
+      "y": 180,
+      "model": "mekanism_magic:block/dual_fluid_reactor"
+    },
+    "facing=west,active=false": {
+      "y": 270,
+      "model": "mekanism_magic:block/dual_fluid_reactor"
+    },
+    "facing=west,active=true": {
+      "y": 270,
+      "model": "mekanism_magic:block/dual_fluid_reactor"
+    }
+  }
+}

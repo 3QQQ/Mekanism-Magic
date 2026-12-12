@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "mekanism_magic:block/mohist/base",
+    "bottom": "mekanism_magic:block/mohist/formed/ashlar",
+    "side": "mekanism_magic:block/mohist/base_side",
+    "particle": "mekanism_magic:block/mohist/formed/ashlar"
+  }
+}

@@ -59,8 +59,20 @@ public final class ForbiddenArcanusJeiIntegration {
     public static void registerCatalysts(IRecipeCatalystRegistration registration) {
         if (!enabled()) return;
         registration.addRecipeCatalyst(ForbiddenArcanusRegistries.CLIBANO_PROCESSOR_BLOCK.asItem(), CLIBANO_TYPE);
+        if (com.example.mekanismmagic.integration.universal.UniversalMachineContentModule.isConversionEnabled()) {
+            registration.addRecipeCatalyst(
+                    com.example.mekanismmagic.integration.universal.UniversalMachineRegistries.UNIVERSAL_MAGIC_MACHINE_BLOCK.asItem(), CLIBANO_TYPE);
+        }
+        if (com.example.mekanismmagic.integration.universal.UniversalMachineContentModule.isAssemblyEnabled()) {
+            registration.addRecipeCatalyst(
+                    com.example.mekanismmagic.integration.universal.UniversalMachineRegistries.UNIVERSAL_MAGIC_ASSEMBLY_BLOCK.asItem(), CLIBANO_TYPE, HEPHAESTUS_FORGE_TYPE);
+        }
         registration.addRecipeCatalyst(ForbiddenArcanusRegistries.HEPHAESTUS_FORGE_PROCESSOR_BLOCK.asItem(), HEPHAESTUS_FORGE_TYPE);
         registration.addRecipeCatalyst(ForbiddenArcanusRegistries.ESSENCE_CONDENSER_BLOCK.asItem(), ESSENCE_CONDENSER_TYPE);
+        if (com.example.mekanismmagic.integration.universal.UniversalProductionRegistries.isResourceEnabled()) {
+            registration.addRecipeCatalyst(com.example.mekanismmagic.integration.universal.UniversalProductionRegistries.RESOURCE_BLOCK.asItem(),
+                    ESSENCE_CONDENSER_TYPE);
+        }
     }
 
     public static synchronized void registerRecipes(IRecipeRegistration registration) {

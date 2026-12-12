@@ -3,9 +3,11 @@ package com.example.mekanismmagic.client.gui;
 import com.example.mekanismmagic.config.MagicClientConfig;
 import com.example.mekanismmagic.container.DockedPanelLayout;
 import com.example.mekanismmagic.container.MachineFrameLayout;
+import mekanism.client.gui.GuiUtils;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * Shared visual language for Mekanism Magic screens.
@@ -22,6 +24,12 @@ public final class MagicGuiTheme {
     private static final int DARK_SOURCE_DUST = 0xFF3F8291;
     private static final int DARK_RITUAL_DUST = 0xFF6D58A0;
     private static final int DARK_MAGIC_SPARK = 0xFFAFC8DB;
+    private static final ResourceLocation NATIVE_BASE = ResourceLocation.fromNamespaceAndPath(
+            "mekanism_magic", "gui_style/mekanism/base.png");
+    private static final Palette MEKANISM = new Palette(
+            0xFF404040, 0xFF787878, 0xFF404040, 0xFF3CFE9A,
+            0xFF3CFE9A, 0xFFBEBEBE, 0xFF434343, 0xFFBEBEBE, 0xFFBEBEBE, 0xFFBEBEBE,
+            0xFF000000, 0xFFFFFFFF, 0xFF787878);
 
     private static final Palette DARK = new Palette(
             0xFFF7FAFF, 0xFFC3CFDF, 0xFFF1F6FE, 0xFFE7F6FF,
@@ -38,7 +46,9 @@ public final class MagicGuiTheme {
     }
 
     public static boolean isLight() {
-        return MagicClientConfig.isLight();
+        // Native Mek has one appearance. Retain the old dark/light preference
+        // only for styles which actually have two texture sets.
+        return MagicGuiStyle.isMekanism() || MagicClientConfig.isLight();
     }
 
     public static int textPrimary() {
@@ -48,6 +58,12 @@ public final class MagicGuiTheme {
     public static int textMuted() {
         return palette().textMuted();
     }
+
+    public static int headingText() {
+        return MagicGuiStyle.isMekanism() ? 0xFF202020 : textPrimary();
+    }
+
+    public static boolean buttonTextShadow() { return MagicGuiStyle.isMekanism(); }
 
     public static int textPanel() {
         return palette().textPanel();
@@ -60,6 +76,10 @@ public final class MagicGuiTheme {
     public static int readoutTrack() { return palette().frame(); }
 
     public static void renderReadoutFrame(GuiGraphics graphics, int x, int y, int width, int height) {
+        if (MagicGuiStyle.isMekanism()) {
+            renderNativePanel(graphics, x, y, width, height);
+            return;
+        }
         if (MagicGuiStyle.isTerminal()) {
             graphics.fill(x, y, x + width, y + height, palette().frameDetail());
             graphics.fill(x, y, x + width - 1, y + height - 1, palette().frameDetailSoft());
@@ -81,13 +101,15 @@ public final class MagicGuiTheme {
 
     /** Text drawn on the normal enabled button state. */
     public static int activeButtonText() {
-        // The terminal pack uses the same pale normal strip in both themes;
-        // body text follows the theme, but button text must follow that strip.
-        if (MagicGuiStyle.isTerminal()) return 0xFF403E50;
+        if (MagicGuiStyle.isMekanism()) return 0xFFFFFFFF;
+        // The supplied 1.8 has a dark normal strip in dark mode, unlike the
+        // later external Complete-Light pack. Match its actual two surfaces.
+        if (MagicGuiStyle.isTerminal()) return textPrimary();
         return isLight() ? textPrimary() : 0xFFF7FAFF;
     }
 
     public static int inactiveButtonText() {
+        if (MagicGuiStyle.isMekanism()) return 0xFFA0A0A0;
         if (MagicGuiStyle.isTerminal()) return isLight() ? 0xFFE4E4EC : 0xFFC8C8D4;
         // The disabled strip is deliberately darker in both texture sets.
         return isLight() ? 0xFFF0F4FA : textMuted();
@@ -95,6 +117,7 @@ public final class MagicGuiTheme {
 
     /** Both texture sets use a bright cyan hover strip. */
     public static int hoveredButtonText() {
+        if (MagicGuiStyle.isMekanism()) return activeButtonText();
         if (MagicGuiStyle.isTerminal()) return 0xFF292932;
         return isLight() ? 0xFF0B1D2D : 0xFF071821;
     }
@@ -110,6 +133,9 @@ public final class MagicGuiTheme {
                                           int left, int top,
                                           int width, int height,
                                           int inventoryLabelY) {
+        // GuiMekanism has already rendered its native, padded 4px nine-slice.
+        // Do not cover that bevel with a recolored terminal or magic frame.
+        if (MagicGuiStyle.isMekanism()) return;
         var frame = MachineFrameLayout.outerBounds(left, top, width, height);
         int frameLeft = frame.x();
         int frameTop = frame.y();
@@ -160,6 +186,10 @@ public final class MagicGuiTheme {
 
     public static void renderDockedPanel(GuiGraphics graphics, int left, int top,
                                          int width, int height, int headerHeight) {
+        if (MagicGuiStyle.isMekanism()) {
+            renderNativePanel(graphics, left, top, width, height);
+            return;
+        }
         Palette palette = palette();
         var panel = new DockedPanelLayout(left, top, width, height, headerHeight);
         fillPanelRect(graphics, panel.frame(), palette.frame());
@@ -185,6 +215,10 @@ public final class MagicGuiTheme {
     /** Draws the same visual system behind a JEI recipe layout. */
     public static void renderRecipePanel(GuiGraphics graphics,
                                          int width, int height) {
+        if (MagicGuiStyle.isMekanism()) {
+            renderNativePanel(graphics, 0, 0, width, height);
+            return;
+        }
         if (MagicGuiStyle.isTerminal()) {
             renderTerminalCase(graphics, 0, 0, width, height);
             graphics.fill(4, 0, Math.min(12, width - 4), 1, accentRitual());
@@ -257,8 +291,13 @@ public final class MagicGuiTheme {
     public static void renderStatus(GuiGraphics graphics, Font font,
                                     MachineStatus status,
                                     int screenWidth, int y) {
-        Component label = status.label();
-        int textX = statusStart(font, status, screenWidth);
+        renderStatus(graphics, font, status, status.label(), screenWidth, y);
+    }
+
+    public static void renderStatus(GuiGraphics graphics, Font font,
+                                    MachineStatus status, Component label,
+                                    int screenWidth, int y) {
+        int textX = statusStart(screenWidth, font.width(label));
         int nodeY = y + 3;
         graphics.fill(textX - 7, nodeY, textX - 4, nodeY + 3,
                 status.color());
@@ -266,11 +305,6 @@ public final class MagicGuiTheme {
                 status.color());
         graphics.drawString(font, label, textX, y,
                 status.color(), false);
-    }
-
-    private static int statusStart(Font font, MachineStatus status,
-                                   int screenWidth) {
-        return statusStart(screenWidth, font.width(status.label()));
     }
 
     private static void drawFrameRails(GuiGraphics graphics,
@@ -409,7 +443,13 @@ public final class MagicGuiTheme {
         // The lower edge is intentionally plain on every screen width.
     }
 
-    /** Compact terminal shell. This path is enabled only by an external resource pack. */
+    /** Uses Mek's actual panel renderer and native assets, not a hand-drawn approximation. */
+    private static void renderNativePanel(GuiGraphics graphics, int x, int y, int width, int height) {
+        GuiUtils.renderBackgroundTexture(graphics, MagicGuiTextures.resolve(NATIVE_BASE), 4, 4,
+                x, y, width, height, 256, 256);
+    }
+
+    /** Compact terminal shell for the built-in AE style. */
     private static void renderTerminalCase(GuiGraphics graphics, int x, int y, int width, int height) {
         Palette p = palette();
         int right = x + width;
@@ -423,6 +463,7 @@ public final class MagicGuiTheme {
     }
 
     private static Palette palette() {
+        if (MagicGuiStyle.isMekanism()) return MEKANISM;
         return MagicGuiStyle.palette(isLight(), isLight() ? LIGHT : DARK);
     }
 

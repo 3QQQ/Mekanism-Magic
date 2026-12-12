@@ -1,9 +1,13 @@
 package com.example.mekanismmagic.event;
 
 import com.example.mekanismmagic.MekanismMagic;
+import com.example.mekanismmagic.integration.universal.UniversalMagicMachineBlockEntity;
+import com.example.mekanismmagic.integration.universal.UniversalFactoryBlockEntity;
+import com.example.mekanismmagic.integration.universal.UniversalMagicResourceBlockEntity;
 import mekanism.common.tile.base.TileEntityMekanism;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -61,6 +65,17 @@ public final class MachineDropPreserver {
                 // selection) without duplicating Mekanism inventory/energy.
                 machine.saveToItem(statefulMachine,
                         event.getLevel().registryAccess());
+                if (event.getBreaker() instanceof ServerPlayer) {
+                    List<ItemStack> recovery = switch (machine) {
+                        case UniversalFactoryBlockEntity factory -> factory.recoverNormalDrop(statefulMachine);
+                        case UniversalMagicResourceBlockEntity resource -> resource.recoverNormalDrop(statefulMachine);
+                        case UniversalMagicMachineBlockEntity universal when !universal.isMatrix() -> universal.recoverNormalDrop(statefulMachine);
+                        default -> List.of();
+                    };
+                    for (ItemStack recovered : recovery) {
+                        addRecoveryStacks(event, drop, splitDrops, recovered);
+                    }
+                }
                 drop.setItem(statefulMachine);
                 stateAssigned = true;
 
@@ -86,6 +101,17 @@ public final class MachineDropPreserver {
         }
         if (!splitDrops.isEmpty()) {
             event.getDrops().addAll(splitDrops);
+        }
+    }
+
+    private static void addRecoveryStacks(BlockDropsEvent event, ItemEntity at, List<ItemEntity> drops, ItemStack recovered) {
+        int remaining = recovered.getCount();
+        while (remaining > 0) {
+            int count = Math.min(recovered.getMaxStackSize(), remaining);
+            var entity = new ItemEntity(event.getLevel(), at.getX(), at.getY(), at.getZ(), recovered.copyWithCount(count));
+            entity.setDefaultPickUpDelay();
+            drops.add(entity);
+            remaining -= count;
         }
     }
 }

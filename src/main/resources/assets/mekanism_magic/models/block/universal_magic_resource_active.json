@@ -1,0 +1,8 @@
+{
+  "parent": "mekanism_magic:block/universal_magic_resource",
+  "textures": {
+    "signal": "mekanism_magic:block/mohist_workshop/contact_on",
+    "light": "mekanism_magic:block/mohist_workshop/crystal_work",
+    "seal": "mekanism_magic:block/mohist_workshop/seal_work"
+  }
+}

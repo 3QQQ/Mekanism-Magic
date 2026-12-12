@@ -1,0 +1,8 @@
+{
+  "type": "mekanism_magic:universal_process",
+  "profile": "conversion",
+  "items": [{"ingredient": {"item": "minecraft:knowledge_book"}, "count": 1}],
+  "result": {"id": "minecraft:iron_ingot"},
+  "ticks": 20,
+  "magic": 0
+}

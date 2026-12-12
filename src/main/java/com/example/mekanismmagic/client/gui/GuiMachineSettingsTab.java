@@ -13,7 +13,8 @@ import net.minecraft.resources.ResourceLocation;
 
 /** The one native settings entry remains available even when every optional network mod is absent. */
 public final class GuiMachineSettingsTab extends GuiInsetElement<TileEntityMekanism> {
-    private static final ResourceLocation ICON = ResourceLocation.fromNamespaceAndPath("mekanism", "gui/configuration.png");
+    private static final ResourceLocation ICON = ResourceLocation.fromNamespaceAndPath(
+            "mekanism_magic", "gui_style/icons/settings/mekanism.png");
     private final TileEntityMekanism tile;
 
     public GuiMachineSettingsTab(IGuiWrapper gui, TileEntityMekanism tile, Box position) {

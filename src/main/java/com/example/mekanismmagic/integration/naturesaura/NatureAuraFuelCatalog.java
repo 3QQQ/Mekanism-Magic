@@ -106,6 +106,18 @@ public final class NatureAuraFuelCatalog {
                 stack.copyWithCount(1), secondary, remainder, aura, overworldOnly));
     }
 
+    public static long effectiveAura(Fuel fuel, Map<ResourceLocation, Integer> flowerFatigue) {
+        return fuel.kind() == Kind.FLOWER
+                ? Math.max(0, fuel.aura() - 100L * flowerFatigue.getOrDefault(fuel.id(), 0))
+                : fuel.aura();
+    }
+
+    public static void recordFlowerUse(Map<ResourceLocation, Integer> flowerFatigue, ResourceLocation flower) {
+        flowerFatigue.replaceAll((previous, fatigue) -> previous.equals(flower) ? fatigue : Math.max(0, fatigue - 1));
+        flowerFatigue.values().removeIf(fatigue -> fatigue == 0);
+        flowerFatigue.put(flower, Math.min(250, flowerFatigue.getOrDefault(flower, 0) + 5));
+    }
+
     public static long fireworkAura(ItemStack stack) {
         Fireworks fireworks = stack.get(DataComponents.FIREWORKS);
         if (!stack.is(Items.FIREWORK_ROCKET) || fireworks == null

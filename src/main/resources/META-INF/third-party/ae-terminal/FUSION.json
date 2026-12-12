@@ -1,0 +1,498 @@
+{
+  "source_file": "MEK-AE Ui.zip",
+  "source_description": "MEKs Imitatr AE UI",
+  "source_sha256": "598fd8dd32cf2ffea5cde0edbd2e2a6e2862423e5cb5adb7915d0415edc458c3",
+  "source_pack_format": 34,
+  "assets": {
+    "amplifier_contents.png": {
+      "sha256": "30ad1c5f3e201d4c6856d43a0894f80b2f167285fc96c911bc85046aa6a7f72f",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "amplifier_entity.png": {
+      "sha256": "9730e8e5fbfcdb76a4cb2e1413b24aa4bb89d8ae577b24c279439166d2742551",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "amplifier_off.png": {
+      "sha256": "cc7bd91f98228132bf2eaa9e63ee19a09748ac88e3d9147cf6326ec5b21f9e13",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "arrow_down.png": {
+      "sha256": "3ba53d2b1b35e4dface1110c5240174da54927201d77cb717944ee78b853e763",
+      "size": [
+        6,
+        6
+      ]
+    },
+    "arrow_selection.png": {
+      "sha256": "def03127fbe43a348fc00cc53e8b3dc6a362051a626a01cf8b8de2909ceed0ce",
+      "size": [
+        33,
+        19
+      ]
+    },
+    "arrow_up.png": {
+      "sha256": "60e75c697748b68f7ed5b11c98e03471e63f7bc6c86438dc3f80feeeb6efd7be",
+      "size": [
+        6,
+        6
+      ]
+    },
+    "base.png": {
+      "sha256": "7d9d71bb83cbcbd62006da1691efc2519a16675ac74a678a785675eb19452776",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "button.png": {
+      "sha256": "ba7cd985d9023344e108db2da7339c45ac116e9219a83a9c7113880eb8045242",
+      "size": [
+        200,
+        60
+      ]
+    },
+    "button/checkmark_digital.png": {
+      "sha256": "079617b21b8cc1ed265e8c336137b06cbd8972065ab2116edd3ea203346b90e4",
+      "size": [
+        12,
+        12
+      ]
+    },
+    "chemicals.png": {
+      "sha256": "3fbd8813a5ff1da38210927411e1ec8de6a000d5cf8100769cb8b15f15f48e12",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "color_picker.png": {
+      "sha256": "e5847c1a1c81fd0e85ff75dfe790ce93d2e4a0a06db58069dd7ce8d0eface151",
+      "size": [
+        12,
+        12
+      ]
+    },
+    "configuration.png": {
+      "sha256": "08398beb6f2f0e00f6fed0f1ed577c917fc0a0399b6c87396c2560b5e428e140",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "container_edit_mode_both.png": {
+      "sha256": "e4575e11b3365811b21beffbbdf9276e788e1fc9f9338e653cbf80656612ac30",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "container_edit_mode_empty.png": {
+      "sha256": "d599d8e6f7c71f4ab527d70f63250413ca73a23c9ff3553d06ef58978b07ffe9",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "container_edit_mode_fill.png": {
+      "sha256": "61cefda8e3cef5131685bf5cdbb95e7af8486d86b666cdb46337605360277ca9",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "digital_text_input.png": {
+      "sha256": "f34b11aa93e5c5a243596e6c975f86e1d6395f17ced11ceca36744cd6566e253",
+      "size": [
+        4,
+        7
+      ]
+    },
+    "dump.png": {
+      "sha256": "fa3a95656e75d5f58f3abd972544328b51d97bc93c4411e0eb9a002e71e90011",
+      "size": [
+        21,
+        10
+      ]
+    },
+    "element_holder.png": {
+      "sha256": "e2aa29771ce57185c01e8ba161717260feb1014a475126d0bc5c8a83ea512fbf",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "energy.png": {
+      "sha256": "1bed6f64f93ab09d67bdd8e508fb9b0aa25d3d3987d76bdd544cd7f137d12c50",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "fluids.png": {
+      "sha256": "dde9dee24e3d21c7e6b622d9bbc941b4abebbb16226046903967c95f70fd3911",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "frequency.png": {
+      "sha256": "0ed367bc4a7ced94b1ff4cf90c2b63e4e5069bca0b4d2a28cfa99d0cea645d36",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "heat.png": {
+      "sha256": "9b66074f711ab9bcdb68983631ea0df0236909d01d5aee5c6dd25d91274b6240",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "holder_left.png": {
+      "sha256": "e5e03eba0b10fb60c5f224e46175cb0872c7cb634fd9c343f3448fdcd021b3b9",
+      "size": [
+        26,
+        9
+      ]
+    },
+    "holder_right.png": {
+      "sha256": "7d308f5157e48605242e0418115fbaf651c0c9fd8f9bce37c29e61b8a4912a6d",
+      "size": [
+        26,
+        9
+      ]
+    },
+    "inner_screen.png": {
+      "sha256": "ccecee3347f331a9bab9359eaed31398084e99795daadef3eee2ba96ed6aeb87",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "items.png": {
+      "sha256": "605e831b5247f5557739c3582cf9ec95591c1673a57ab164d7a75fd3104d82a5",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "private.png": {
+      "sha256": "442647b5a9b1e4eadb15c055f8633aee59d3b881117b7406e11dc41c6e5b8d8e",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "protected.png": {
+      "sha256": "1a7eaeee6ce2044bc15af6df66b612a3c65d42ede9c8308899757ea4392ad15b",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "public.png": {
+      "sha256": "24d1b2e9adbc099b4a0011d9d7327bb60696d0adfa6155aeb4c73871e64ed5c3",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "redstone_control_disabled.png": {
+      "sha256": "4b68d6875791c3bbcd84f67214914eb49ba48a64da8d061b1c88b77a141fce54",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "redstone_control_high.png": {
+      "sha256": "8f1a268f2252969f0bd8bb1d2dc77c371c0e307c4b7092b4dcab3704c5447236",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "redstone_control_low.png": {
+      "sha256": "726048a23a6faeade254cef5da86b82ba77542ee3fdf4ce6f1f32cde78bb14e4",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "scroll_bar.png": {
+      "sha256": "a24799d9feceb0deae0be78debad7dbd53bf2cb83a21ab57e1c95ba95201a439",
+      "size": [
+        24,
+        15
+      ]
+    },
+    "slot/digital.png": {
+      "sha256": "a6ad980353c42965bffc9156fa6fbc4ffb53acacb2b78b94cc8a64215478372a",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "slot/extra.png": {
+      "sha256": "7255776ddbaa02425ebb939358c2f53e3d2104bcc4a682356a57ab14f27bb652",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "slot/inner_holder_slot.png": {
+      "sha256": "1d9aff7f566affbd3b46b2a2b75aab6e2701ebc8009cad8d5a173531a4ddece5",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "slot/input.png": {
+      "sha256": "fc12ba1ff7e02f2b4b34e47be2de0ed6daac7f313306f96ad24ab890f5848f58",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "slot/input_2.png": {
+      "sha256": "a396dd9aab46da87822b206373beec08097048a8bce9f85a6b3e38c3a421d9d4",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "slot/normal.png": {
+      "sha256": "48f323c53ec6f87101e6f0b40f34067c4c6b0355ba767a42b649e311e0f14cfe",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "slot/ore.png": {
+      "sha256": "48f323c53ec6f87101e6f0b40f34067c4c6b0355ba767a42b649e311e0f14cfe",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "slot/output.png": {
+      "sha256": "b07a477b7fda562c1e49987f35a77f86127fb691f741d5168ebb4f3b747a412d",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "slot/output_2.png": {
+      "sha256": "6b3648c1e52973c00a5ecd003d35ad7fe05ac2152aef28cf01ca678c55ea56eb",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "slot/output_large.png": {
+      "sha256": "e099ed1d9b17068eea289aa75b1763a7bda70f7d87fc82b490c812a193b584c3",
+      "size": [
+        36,
+        54
+      ]
+    },
+    "slot/output_wide.png": {
+      "sha256": "fa054b72e5a8dda2d004f0c4531a4d0e61b5d908ee7d9f0842a23593ecab2443",
+      "size": [
+        42,
+        26
+      ]
+    },
+    "slot/power.png": {
+      "sha256": "ab9e13bba212034681dd7667278682463d67319079e99d68538603aa43faecdc",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "slot/slots.png": {
+      "sha256": "6f267570f38dc5fcfc93ec3f63ee40de1260f47dedecba4bafee19410d3ca8e5",
+      "size": [
+        288,
+        288
+      ]
+    },
+    "slot/slots_dark.png": {
+      "sha256": "5b7031b843bb8423ed1207706cbb7f853379da4b3136def1199ee13d94d4e1ef",
+      "size": [
+        288,
+        288
+      ]
+    },
+    "smooth_slider.png": {
+      "sha256": "f9bcc2a02e7d23ad4921b250d634c83af799fe736a67071374da9b284afbbad4",
+      "size": [
+        12,
+        12
+      ]
+    },
+    "sorting.png": {
+      "sha256": "71c7708b36212463ff0e41d61635e282dd38bf68f4c87e11cb4fed9d6718bfcc",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "stats.png": {
+      "sha256": "784a31d787614d64a7dcdb1467dee1a10809b47e9378c0d6cb808e49e0e2e948",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "tabs/energy_info.png": {
+      "sha256": "5175eeb7efc38f3b11999954d04f24db9c01c1bc22097b1a6810587903f32a1f",
+      "size": [
+        26,
+        26
+      ]
+    },
+    "tabs/energy_info_eu.png": {
+      "sha256": "c8041d7c9b7a1e05aefe8ae314381cecc6234f662ea0ac648c1fec5c18795233",
+      "size": [
+        26,
+        26
+      ]
+    },
+    "tabs/energy_info_fe.png": {
+      "sha256": "c6ae4923808e008f5c4cd6d74899c13e868cc9ef5c9511bdd475c46f508b0760",
+      "size": [
+        26,
+        26
+      ]
+    },
+    "tabs/energy_info_j.png": {
+      "sha256": "d80bb6369d0a02a3c647113484aaa1980461a24be1ecff2934f9a66f068dc192",
+      "size": [
+        26,
+        26
+      ]
+    },
+    "tabs/energy_info_off.png": {
+      "sha256": "14deffd357c20359538990daf6e0a46adcd746c49941745e14c2d35451ff8143",
+      "size": [
+        26,
+        26
+      ]
+    },
+    "tabs/energy_info_on.png": {
+      "sha256": "3b96fedc2b5734d1c628806d277a463fa7e92d9f827423cca392e36b94a40246",
+      "size": [
+        26,
+        26
+      ]
+    },
+    "tabs/heat_info.png": {
+      "sha256": "17d1347de7f165f21f7a680276233637b4d26478e1dbca8d7fffaaeaa57c8a5f",
+      "size": [
+        26,
+        26
+      ]
+    },
+    "tabs/heat_info_c.png": {
+      "sha256": "812e8ba25d58c5ce8f28a93218682054aa41354a7b7dc601028fbe29463ffbc9",
+      "size": [
+        26,
+        26
+      ]
+    },
+    "tabs/heat_info_f.png": {
+      "sha256": "d94b03cfba22d273c85575685b4696af1fcc22dedbc692965e6af4657af98386",
+      "size": [
+        26,
+        26
+      ]
+    },
+    "tabs/heat_info_high.png": {
+      "sha256": "9a838fe1218488029b0b365db3599847bd4d8b6aa0eb3f37498f6788f1556ae9",
+      "size": [
+        26,
+        26
+      ]
+    },
+    "tabs/heat_info_k.png": {
+      "sha256": "e326b6193c1fd5660685befc8d2d8afdcb911ffe6fae8e29961caa1f22c51cd7",
+      "size": [
+        26,
+        26
+      ]
+    },
+    "tabs/heat_info_low.png": {
+      "sha256": "bfd163e99ada87c06b651c598f014a8fbcd6f3cce495935ffde7705a39810b5d",
+      "size": [
+        26,
+        26
+      ]
+    },
+    "tabs/heat_info_null.png": {
+      "sha256": "f523818f5815f17c66c656744b634514fed1e6ad5155e2c3910874412fb9b115",
+      "size": [
+        26,
+        26
+      ]
+    },
+    "tabs/heat_info_r.png": {
+      "sha256": "84c5c289aca49b4142c4be4f8a685c06ef1da8340f2292042c4e696e4de28fe2",
+      "size": [
+        26,
+        26
+      ]
+    },
+    "tabs/heat_info_stp.png": {
+      "sha256": "cdab6a0bf23d47916da52786415810658a26afc656e21f0193a15345bc61f363",
+      "size": [
+        26,
+        26
+      ]
+    },
+    "tabs/warning_info_left.png": {
+      "sha256": "716e35d2ae19693a3057624e8f0fb780d39b7f55cd9592258aa76ecc70f98211",
+      "size": [
+        26,
+        26
+      ]
+    },
+    "tabs/warning_info_right.png": {
+      "sha256": "c9b46e4b61229be0ef9aaa961fd80ee4582aa9c2afe66f84133e922be2717b88",
+      "size": [
+        26,
+        26
+      ]
+    },
+    "transporter_config.png": {
+      "sha256": "28138696276cdc44f70655ef045916a841d79166573c63d83b5b91d565c2d276",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "upgrade.png": {
+      "sha256": "e1e1c105605a97d5dcd6f3d686bdf3afde980dfc6151e703a0de2d7e2ea2456a",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "visuals.png": {
+      "sha256": "1246d85093e84bd92b0c14a3fbf72e8bf8e952eeffd4cd2440ba1b1a6d52cafc",
+      "size": [
+        18,
+        18
+      ]
+    }
+  }
+}

@@ -60,10 +60,12 @@ public final class OfferingRecipeBridge {
                 || startItem == null || startItem.isEmpty()) {
             return Optional.empty();
         }
-        // The original table chooses by the offered input first, then
-        // validates the thrown start item against that selected recipe.
-        return NatureAuraRecipeScanner.scanOfferings(level.getRecipeManager())
-                .stream().filter(recipe -> recipe.input().test(input))
+        return findInCatalog(NatureAuraRecipeScanner.scanOfferings(level.getRecipeManager()), input, startItem);
+    }
+
+    public static Optional<OfferingRecipeView> findInCatalog(List<OfferingRecipeView> recipes, ItemStack input, ItemStack startItem) {
+        // The original table chooses by offered input before checking the trigger.
+        return recipes.stream().filter(recipe -> recipe.input().test(input))
                 .findFirst().filter(recipe -> recipe.matches(input, startItem));
     }
 
@@ -84,7 +86,7 @@ public final class OfferingRecipeBridge {
      * activation item is consumed exactly once even for a 64-item offering.
      * Twenty ticks is the original trigger interval, not a recipe duration.
      */
-    static Optional<MachineRecipeResult> toMachineRecipe(
+    public static Optional<MachineRecipeResult> toMachineRecipe(
             OfferingRecipeView recipe, int inputCount,
             int inputSlot, int startItemSlot) {
         if (recipe == null || inputSlot == startItemSlot) {

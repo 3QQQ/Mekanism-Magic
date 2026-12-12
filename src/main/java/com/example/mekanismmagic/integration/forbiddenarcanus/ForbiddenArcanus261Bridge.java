@@ -16,7 +16,10 @@ import com.example.mekanismmagic.integration.forbiddenarcanus.ForbiddenArcanusRe
 import com.example.mekanismmagic.integration.forbiddenarcanus.ForbiddenArcanusRecipeCatalog.Snapshot;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoFireType;
 import com.stal111.forbidden_arcanus.common.block.entity.clibano.ClibanoMainBlockEntity;
+import com.stal111.forbidden_arcanus.common.block.entity.forge.essence.EssenceType;
 import com.stal111.forbidden_arcanus.common.block.entity.forge.ritual.Ritual;
+import com.stal111.forbidden_arcanus.common.essence.EssenceHelper;
+import com.stal111.forbidden_arcanus.common.essence.EssenceValue;
 import com.stal111.forbidden_arcanus.common.item.crafting.ApplyModifierRecipe;
 import com.stal111.forbidden_arcanus.common.item.crafting.ClibanoRecipe;
 import com.stal111.forbidden_arcanus.common.item.crafting.ClibanoRecipeInput;
@@ -24,6 +27,7 @@ import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerDefinition;
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerHelper;
 import com.stal111.forbidden_arcanus.common.item.enhancer.EnhancerTarget;
 import com.stal111.forbidden_arcanus.common.item.enhancer.effect.MultiplySoulDurationEffect;
+import com.stal111.forbidden_arcanus.core.init.ModDataComponents;
 import com.stal111.forbidden_arcanus.core.init.ModRecipeTypes;
 import com.stal111.forbidden_arcanus.core.registry.FARegistries;
 import net.minecraft.core.Holder;
@@ -55,6 +59,24 @@ import java.util.Optional;
  * never consumes inputs, creates essence storage, executes rituals, or rolls residues.
  */
 public final class ForbiddenArcanus261Bridge {
+    /** Use the native orb's exact XP component, with its default amount as the per-item limit. */
+    public static List<ItemStack> packageClibanoExperience(int points) {
+        if (points <= 0) return List.of();
+        var item = BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("forbidden_arcanus:xpetrified_orb")).orElse(null);
+        if (item == null) return List.of();
+        var sample = item.getDefaultInstance();
+        int perOrb = EssenceHelper.getEssenceAmount(sample, EssenceType.EXPERIENCE);
+        if (perOrb <= 0) return List.of();
+        var outputs = new ArrayList<ItemStack>(2);
+        if (points >= perOrb) outputs.add(sample.copyWithCount(points / perOrb));
+        int remainder = points % perOrb;
+        if (remainder > 0) {
+            sample.set(ModDataComponents.ESSENCE_VALUE, EssenceValue.of(EssenceType.EXPERIENCE, remainder));
+            outputs.add(sample);
+        }
+        return List.copyOf(outputs);
+    }
+
     private ForbiddenArcanus261Bridge() {
     }
 
@@ -127,6 +149,12 @@ public final class ForbiddenArcanus261Bridge {
         if (!recipe.matches(input, level, enhancers(registries, enhancer))) return Optional.empty();
         ItemStack result = recipe.assemble(input, registries);
         return result.isEmpty() ? Optional.empty() : Optional.of(result.copy());
+    }
+
+    public static List<Ingredient> clibanoIngredients(RecipeManager manager, ResourceLocation id) {
+        var holder = manager.byKey(id).orElse(null);
+        return holder == null || holder.value().getClass() != ClibanoRecipe.class ? List.of()
+                : List.copyOf(((ClibanoRecipe) holder.value()).getIngredients());
     }
 
     private static ClibanoRecipeView clibanoView(RecipeHolder<ClibanoRecipe> holder, RegistryAccess registries) {

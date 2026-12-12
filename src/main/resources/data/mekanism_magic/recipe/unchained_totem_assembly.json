@@ -1,0 +1,21 @@
+{
+  "type": "mekanism:combining",
+  "neoforge:conditions": [
+    {
+      "type": "mekanism_magic:integration_enabled",
+      "mod_id": "malum"
+    }
+  ],
+  "main_input": {
+    "count": 5,
+    "item": "malum:arcane_spirit"
+  },
+  "extra_input": {
+    "count": 5,
+    "item": "malum:soulwood_log"
+  },
+  "output": {
+    "count": 1,
+    "id": "mekanism_magic:unchained_totem_assembly"
+  }
+}

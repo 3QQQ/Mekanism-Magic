@@ -16,6 +16,12 @@ abstract class MekEnergisticsPatternTabFrameMixin {
     @ModifyArgs(method = "buttonBounds", at = @At(value = "INVOKE", target =
             "Lcom/beipuo/mekenergistics/client/overlay/MePatternWindowOverlay$ButtonBounds;<init>(II)V"))
     private static void mekanismMagic$alignPatternTab(Args args, GuiMekanism<?> gui) {
+        var port = com.example.mekanismmagic.integration.universal.client.WorkshopSidebars.networkPort(gui, (Integer) args.get(0), (Integer) args.get(1));
+        if (port != null) {
+            args.set(0, port.getX());
+            args.set(1, port.getY());
+            return;
+        }
         if (gui instanceof MagicThemedScreen) {
             args.set(0, (Integer) args.get(0) + MachineFrameLayout.CASE_PADDING);
         }

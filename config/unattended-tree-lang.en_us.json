@@ -1,0 +1,11 @@
+{
+  "gui.mekanism_magic.astral_advanced.stop": "Stop future batches",
+  "gui.mekanism_magic.astral_advanced.stop_description": "Stop new batches while allowing the current paid operation and settlement to finish.",
+  "gui.mekanism_magic.astral_advanced.mode": "Switch processing mode",
+  "gui.mekanism_magic.astral_advanced.mode_description": "Switch between internal and world processing only while idle. Finish growing saplings and paid settlements first.",
+  "gui.mekanism_magic.astral_advanced.mode.internal": "Internal",
+  "gui.mekanism_magic.astral_advanced.mode.world": "World",
+  "gui.mekanism_magic.astral_advanced.nursery_seed": "Internal nursery: consumes real ordinary saplings, four for dark oak. Uses the sapling's native trunk and foliage generation. Use world mode for unsupported trees.",
+  "gui.mekanism_magic.astral_advanced.nursery_fertilizer": "Optional bone meal: consumes one per second during growth, retaining vanilla's success chance to accelerate growth. Powered slow growth also works without fertilizer.",
+  "gui.mekanism_magic.astral_advanced.internal_block_input": "Each internal batch consumes one real ordinary block. Special components, block entities and world predicates that cannot be represented exactly require world mode."
+}

@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ACA",
+    "IMJ",
+    "ASA"
+  ],
+  "key": {
+    "A": {
+      "tag": "mekanism_extras:alloys/spectrum"
+    },
+    "C": {
+      "tag": "c:circuits/infinite"
+    },
+    "I": {
+      "tag": "c:pellets/plutonium"
+    },
+    "M": {
+      "item": "minecraft:amethyst_block"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    },
+    "J": {
+      "tag": "c:pellets/polonium"
+    }
+  },
+  "result": {
+    "id": "mekanism_magic:infinite_universal_conversion_factory",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "mekanism_magic:universal_magic_enabled",
+      "profile": "conversion_factory_extras"
+    }
+  ]
+}

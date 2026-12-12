@@ -1,0 +1,7 @@
+{
+  "parent": "mekanism_magic:block/universal_factory/assembly_2",
+  "textures": {
+    "rank": "mekanism_magic:block/mohist_workshop/rank_elite",
+    "tier": "mekanism_magic:block/mohist_workshop/trim_elite"
+  }
+}

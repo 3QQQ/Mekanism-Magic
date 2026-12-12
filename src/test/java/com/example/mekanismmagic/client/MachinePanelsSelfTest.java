@@ -2,12 +2,16 @@ package com.example.mekanismmagic.client;
 
 import com.example.mekanismmagic.client.gui.GuiMachineReadout;
 import com.example.mekanismmagic.client.gui.GuiMachineInstrument;
+import com.example.mekanismmagic.client.gui.GuiMachineSummary;
 import com.example.mekanismmagic.client.gui.GuiMachineProgress;
 import com.example.mekanismmagic.client.gui.MagicGuiTextures;
+import com.example.mekanismmagic.client.gui.MagicGuiStyle;
 import com.example.mekanismmagic.client.gui.MagicThemedScreen;
 import com.example.mekanismmagic.client.gui.MagicGuiTheme;
 import com.example.mekanismmagic.config.MagicClientConfig;
 import com.example.mekanismmagic.container.MachinePanelLayout;
+import com.example.mekanismmagic.integration.universal.UniversalFactoryLayout;
+import com.example.mekanismmagic.integration.universal.UniversalMachineProfile;
 import com.example.mekanismmagic.container.MachineFrameLayout;
 import com.example.mekanismmagic.container.MachineArrowLayout;
 import com.example.mekanismmagic.integration.arsnouveau.ImbuementFactoryLayout;
@@ -69,16 +73,36 @@ public final class MachinePanelsSelfTest {
             "com/example/mekanismmagic/integration/naturesaura/client/FeAuraConverterScreen",
             "com/example/mekanismmagic/integration/forbiddenarcanus/client/ClibanoProcessorScreen",
             "com/example/mekanismmagic/integration/forbiddenarcanus/client/EssenceCondenserScreen",
-            "com/example/mekanismmagic/integration/forbiddenarcanus/client/HephaestusForgeProcessorScreen");
+            "com/example/mekanismmagic/integration/forbiddenarcanus/client/HephaestusForgeProcessorScreen",
+            "com/example/mekanismmagic/integration/astralsorcery/client/StarlightCondenserScreen",
+            "com/example/mekanismmagic/integration/astralsorcery/client/StarlightImmersionVatScreen",
+            "com/example/mekanismmagic/integration/astralsorcery/client/AstralAdvancedMachineScreen",
+            "com/example/mekanismmagic/integration/malum/client/SoulbindingFurnaceScreen",
+            "com/example/mekanismmagic/integration/malum/client/UnchainedTransmuterScreen",
+            "com/example/mekanismmagic/integration/malum/client/MiniatureWeepingWellScreen",
+            "com/example/mekanismmagic/integration/malum/client/SpiritRiteEngineScreen",
+            "com/example/mekanismmagic/integration/malum/client/SpiritCollectorScreen",
+            "com/example/mekanismmagic/integration/goety/client/SoulAbsorptionChamberScreen",
+            "com/example/mekanismmagic/integration/goety/client/SoulMendingChamberScreen",
+            "com/example/mekanismmagic/integration/goety/client/WitchBrewingVatScreen",
+            "com/example/mekanismmagic/integration/universal/client/UniversalMachineScreen",
+            "com/example/mekanismmagic/integration/universal/client/UniversalResourceScreen");
     private MachinePanelsSelfTest() { }
     public static void main(String[] args) throws Exception {
         net.neoforged.fml.loading.LoadingModList.of(List.of(), List.of(), List.of(), List.of(), Map.of());
         SharedConstants.tryDetectVersion();
         Bootstrap.bootStrap();
-        wiring();
-        fullScreenGeometry();
-        compactArrowRendering();
+        AppearancePreferences original = AppearancePreferences.capture();
         try {
+            // Existing geometry and pixel-glyph assertions describe the magic
+            // skins, not the newly selected native-Mek default.
+            memoryPreferences(new AppearancePreferences(true, MagicClientConfig.GuiStyle.MAGIC, "DARK", false,
+                    original.animations(), original.forcedAnimations()));
+            wiring();
+            fullScreenGeometry();
+            compactArrowRendering();
+            appearanceStyleContract();
+            MagicClientConfig.setGuiStyle(MagicClientConfig.GuiStyle.MAGIC);
             Map<String, List<Integer>> instrumentRenders = new java.util.LinkedHashMap<>();
             for (String theme : List.of("DARK", "LIGHT")) {
                 memoryTheme(theme);
@@ -86,8 +110,9 @@ public final class MachinePanelsSelfTest {
                 defaultSettingsButtonContrast(theme);
                 instrumentRenders.put("default-" + theme, instrumentReadouts());
             }
-            com.example.mekanismmagic.client.gui.GuiResourcePackSelfTest.reload(
-                    Files.readString(Path.of("resourcepacks/ae-terminal/style.json")));
+            // AE is now selectable without any external resource pack. Its
+            // actual imported 1.8 textures, not old Pack 2.4 goldens, are used.
+            MagicClientConfig.setGuiStyle(MagicClientConfig.GuiStyle.AE);
             for (String theme : List.of("DARK", "LIGHT")) {
                 memoryTheme(theme);
                 render(theme);
@@ -100,15 +125,17 @@ public final class MachinePanelsSelfTest {
                             && !instrumentRenders.get("default-LIGHT").equals(instrumentRenders.get("terminal-LIGHT")),
                     "Machine instruments stopped following the active light/dark or resource-pack palette");
         } finally {
-            com.example.mekanismmagic.client.gui.GuiResourcePackSelfTest.reload(null);
-            MagicClientConfig.SPEC.acceptConfig(null);
+            if (original.loaded()) memoryPreferences(original);
+            else MagicClientConfig.SPEC.acceptConfig(null);
         }
-        System.out.println("MachinePanelsSelfTest: unified Nature/Forbidden screens and grouped bounds, shared settings route, bilingual labels/values/tooltips and default/terminal two-theme drawing passed");
+        System.out.println("MachinePanelsSelfTest: unified Nature/Forbidden geometry, native-Mek single-style contract, compact appearance controls, bilingual readouts and built-in magic/AE two-theme drawing passed");
     }
 
     /** Tests complete screen decks with real Mekanism widget sizes and menu-slot coordinates. */
     private static void fullScreenGeometry() {
         paddedMachineCase();
+        earlyMagicDecks();
+        universalFactoryDecks();
         inventoryDeck("tree ritual", 176, MachinePanelLayout.TREE_HEIGHT, 8,
                 MachinePanelLayout.inventoryY(MachinePanelLayout.TREE_HEIGHT),
                 MachinePanelLayout.inventoryLabelY(MachinePanelLayout.TREE_HEIGHT));
@@ -187,7 +214,123 @@ public final class MachinePanelsSelfTest {
         }
     }
 
+    private static void universalFactoryDecks() {
+        var panel = com.example.mekanismmagic.integration.universal.UniversalPanelLayout.FACTORY;
+        require(panel.workerPicker().bottom() < panel.power(UniversalMachineProfile.CONVERSION).y(),
+                "Worker details cover factory energy controls");
+        for (var profile : List.of(UniversalMachineProfile.CONVERSION, UniversalMachineProfile.ASSEMBLY)) {
+            for (int lanes : new int[]{3, 5, 7, 9, 11, 13, 15, 17}) {
+                var layout = new UniversalFactoryLayout(profile, lanes);
+                int presented = 0;
+                for (int page = 0; page < layout.pageCount(); page++) {
+                    int visible = layout.visibleLanes(page);
+                    presented += visible;
+                    for (int column = 0; column < UniversalFactoryLayout.PAGE_SIZE; column++) {
+                        int expected = column < visible ? layout.firstLane(page) + column : -1;
+                        require(layout.laneAt(page, column) == expected, "Worker cell mapping after page change: " + layout);
+                    }
+                    var boxes = universalBase(panel, profile, true, panel.selector());
+                    boxes.add(panel.workerSummary());
+                    boxes.add(panel.arrow());
+                    if (profile == UniversalMachineProfile.ASSEMBLY) boxes.add(panel.ritualMedium(0));
+                    assertUniversalDeck(panel, boxes);
+                }
+                require(presented == lanes, "Worker pagination lost a tier's lanes");
+                require(layout.laneAt(-1, 0) == -1 && layout.laneAt(layout.pageCount(), 0) == -1
+                                && layout.laneAt(0, -1) == -1 && layout.laneAt(0, UniversalFactoryLayout.PAGE_SIZE) == -1,
+                        "Out-of-range pages or columns select a worker");
+                if (lanes == 9) require(layout.pageCount() == 1, "Nine-worker factory requires paging");
+            }
+        }
+    }
+
+    private static void earlyMagicDecks() {
+        for (var profile : List.of(UniversalMachineProfile.CONVERSION, UniversalMachineProfile.ASSEMBLY, UniversalMachineProfile.RITUAL)) {
+            var panel = profile.panel();
+            var boxes = universalBase(panel, profile, true, panel.selector());
+            require(panel.inputColumns * panel.inputRows == profile.stockSize(),
+                    "Every material slot must be visible on the main " + profile + " panel");
+            boxes.add(panel.arrow());
+            boxes.add(panel.cancel());
+            if (profile == UniversalMachineProfile.ASSEMBLY) boxes.add(panel.ritualMedium(0));
+            if (profile == UniversalMachineProfile.RITUAL) {
+                require(panel.inputColumns * panel.inputRows == profile.inputCount(),
+                        "Ritual deck must expose every ingredient slot on one page");
+                for (int i = 0; i < 3; i++) boxes.add(panel.ritualMedium(i));
+            }
+            assertUniversalDeck(panel, boxes);
+            require(panel.selector().width() <= 16, "Recipe entry is no longer an icon");
+        }
+        var collector = com.example.mekanismmagic.integration.universal.UniversalPanelLayout.A1;
+        var sampleBoxes = universalBase(collector, UniversalMachineProfile.CONVERSION, false, collector.collectorBanner());
+        sampleBoxes.add(collector.arrow());
+        assertUniversalDeck(collector, sampleBoxes);
+
+        var resource = com.example.mekanismmagic.integration.universal.UniversalPanelLayout.RESOURCE;
+        assertUniversalDeck(resource, List.of(resource.magic(UniversalMachineProfile.CONVERSION),
+                resource.power(UniversalMachineProfile.CONVERSION), resource.liquid(2), resource.settings(), resource.selector(),
+                new MachinePanelLayout.Box(92, 19, 36, 14),
+                resource.resourceInput(), resource.resourceOutput(), resource.resourceArrow(), factorySlot(54, 73),
+                factorySlot(76, 73), factorySlot(124, 73), resource.charger(UniversalMachineProfile.CONVERSION)));
+        var picker = resource.resourcePicker();
+        require(picker.x() > 0 && picker.right() < resource.width
+                        && picker.bottom() < resource.power(UniversalMachineProfile.CONVERSION).y(),
+                "Resource picker covers native side tabs or energy controls");
+        require(com.example.mekanismmagic.integration.universal.UniversalPanelLayout.RESOURCE_PICKER_PAGE_SIZE >= 12,
+                "Resource picker lost the expanded route list");
+        for (int i = 0; i < com.example.mekanismmagic.integration.universal.UniversalPanelLayout.RESOURCE_PICKER_PAGE_SIZE; i++) {
+            var choice = resource.resourcePickerChoice(i);
+            require(choice.x() >= 3 && choice.right() <= picker.width() - 3 && choice.y() >= 17
+                            && choice.bottom() <= picker.height() - 3, "Resource choice outside the picker");
+            for (int j = 0; j < i; j++) {
+                require(!choice.overlaps(resource.resourcePickerChoice(j)), "Resource picker choices overlap");
+            }
+        }
+    }
+
+    private static List<MachinePanelLayout.Box> universalBase(com.example.mekanismmagic.integration.universal.UniversalPanelLayout panel,
+            UniversalMachineProfile profile, boolean liquids, MachinePanelLayout.Box selector) {
+        List<MachinePanelLayout.Box> boxes = new java.util.ArrayList<>(List.of(selector, panel.settings(),
+                panel.magic(profile), panel.power(profile), panel.charger(profile)));
+        for (int i = 0; i < panel.inputColumns * panel.inputRows; i++) boxes.add(panel.input(i));
+        for (int i = 0; i < panel.outputColumns * panel.outputRows; i++) boxes.add(panel.output(i));
+        for (int i = 0; i < 4; i++) boxes.add(panel.medium(i));
+        if (liquids) for (int i = 0; i < 3; i++) boxes.add(panel.liquid(i));
+        return boxes;
+    }
+
+    private static void assertUniversalDeck(com.example.mekanismmagic.integration.universal.UniversalPanelLayout panel,
+            List<MachinePanelLayout.Box> boxes) {
+        int caption = MachinePanelLayout.inventoryLabelY(panel.height);
+        int inventoryX = MachinePanelLayout.inventoryX(panel.width);
+        inventoryDeck(panel.name(), panel.width, panel.height, inventoryX, MachinePanelLayout.inventoryY(panel.height), caption);
+        require(inventoryX == (panel.width - 162) / 2 + 1, "Player inventory is not centered");
+        for (int i = 0; i < boxes.size(); i++) {
+            var box = boxes.get(i);
+            var rect = new net.minecraft.client.renderer.Rect2i(box.x(), box.y(), box.width(), box.height());
+            require(rect.getX() >= 0 && rect.getX() + rect.getWidth() <= panel.width, "Work UI extends into native tabs");
+            if (box.equals(panel.settings())) {
+                require(box.x() == panel.width - 34 && box.y() == 2 && box.width() == 13 && box.height() == 13,
+                        panel.name() + " settings must occupy the shared upper-right title slot");
+            } else {
+                workWidgetInside(panel.name(), box, panel.width, caption);
+            }
+            for (int j = 0; j < i; j++) require(!box.overlaps(boxes.get(j)), panel.name() + " overlaps: " + box + " / " + boxes.get(j));
+        }
+    }
+
+    private static MachinePanelLayout.Box factorySlot(int x, int y) {
+        return new MachinePanelLayout.Box(x - 1, y - 1, 18, 18);
+    }
+
     private static void paddedMachineCase() {
+        for (int height : new int[]{206, 208, 224}) {
+            require(MachineFrameLayout.workbenchTop(240, height) == (240 - height) / 2,
+                    "Compact workbench moved away from the vanilla center");
+            int centered = (509 - height) / 2;
+            require(MachineFrameLayout.workbenchTop(509, height) == centered - 14,
+                    "Roomy workbench did not move up by the bounded amount");
+        }
         require(MachineFrameLayout.CASE_PADDING == 3 && MachineFrameLayout.WORK_INVENTORY_GAP == 3,
                 "Shared machine breathing room lost its explicit physical geometry contract");
         for (int width : new int[]{176, 194, 210, 256, 370, 608}) {
@@ -953,8 +1096,9 @@ public final class MachinePanelsSelfTest {
                                                                   String descriptor, boolean isInterface) {
                                 require(!retired.contains(owner) && !called.equals("drawIndustrialMachineHeader"),
                                         "A compiled screen still calls the retired native skin/header");
-                                if (owner.equals(root + "client/gui/GuiMachineInstrument")
-                                        && (called.equals("line") || called.equals("stacked"))) {
+                                if ((owner.equals(root + "client/gui/GuiMachineInstrument")
+                                        && (called.equals("line") || called.equals("stacked")))
+                                        || (owner.equals(root + "client/gui/GuiMachineSummary") && called.equals("fullText"))) {
                                     instrumentScreens.add(reader.getClassName());
                                 }
                             }
@@ -1077,7 +1221,7 @@ public final class MachinePanelsSelfTest {
                     .accept(new ClassVisitor(Opcodes.ASM9) {
                         @Override public MethodVisitor visitMethod(int access, String name, String descriptor,
                                                                    String signature, String[] exceptions) {
-                            if (!Set.of("mekanismMagic$themeSlicedTexture", "mekanismMagic$flatButtonLabel", "resolve").contains(name)) return null;
+                            if (!Set.of("mekanismMagic$themeSlicedTexture", "mekanismMagic$flatButtonLabel", "resolve", "forOwnGui").contains(name)) return null;
                             var methods = calls.computeIfAbsent(name, ignored -> new java.util.HashSet<>());
                             return new MethodVisitor(Opcodes.ASM9) {
                                 @Override public void visitMethodInsn(int opcode, String owner, String name,
@@ -1092,15 +1236,21 @@ public final class MachinePanelsSelfTest {
                         && calls.getOrDefault("mekanismMagic$themeSlicedTexture", Set.of()).stream().noneMatch(call -> call.endsWith("MagicGuiStyle.isTerminal")),
                 "Default no-pack buttons keep a native dark texture under the addon's light text palette");
         require(calls.getOrDefault("mekanismMagic$flatButtonLabel", Set.of()).contains(root + "client/gui/MagicGuiTextures.isThemeActive")
+                        && calls.getOrDefault("mekanismMagic$flatButtonLabel", Set.of()).contains(root + "client/gui/MagicGuiTheme.buttonTextShadow")
                         && calls.getOrDefault("mekanismMagic$flatButtonLabel", Set.of()).stream().noneMatch(call -> call.endsWith("MagicGuiStyle.isTerminal")),
-                "No-pack themed button labels retain an incompatible native text shadow");
-        require(calls.getOrDefault("resolve", Set.of()).stream().anyMatch(call -> call.endsWith(".getResource"))
+                "Button text shadow is not selected per style inside the addon's isolated screen boundary");
+        require(calls.getOrDefault("resolve", Set.of()).contains(root + "client/gui/MagicGuiTextures.isThemeActive")
+                        && calls.getOrDefault("resolve", Set.of()).contains(root + "client/gui/MagicGuiTextures.forOwnGui")
+                        && calls.getOrDefault("forOwnGui", Set.of()).stream().anyMatch(call -> call.endsWith(".getResource"))
+                        && calls.getOrDefault("forOwnGui", Set.of()).stream().noneMatch(call -> call.endsWith("MagicGuiStyle.isTerminal"))
                         && calls.getOrDefault("resolve", Set.of()).stream().noneMatch(call -> call.endsWith("MagicGuiStyle.isTerminal")),
                 "Unknown addon glyphs only fall back safely with the external resource pack installed");
     }
 
     private static void defaultSettingsButtonContrast(String theme) throws Exception {
-        String path = "/assets/mekanism_magic/" + (theme.equals("LIGHT") ? "gui_theme_light" : "gui_theme") + "/button.png";
+        require(MagicGuiStyle.effectiveStyle() == MagicClientConfig.GuiStyle.MAGIC && !MagicGuiTheme.buttonTextShadow(),
+                "Magic contrast checks are not running against their isolated, flat-label style");
+        String path = "/assets/mekanism_magic/gui_style/magic/" + (theme.equals("LIGHT") ? "light" : "dark") + "/button.png";
         try (var input = MachinePanelsSelfTest.class.getResourceAsStream(path)) {
             require(input != null, "Missing bundled no-pack settings button texture: " + path);
             var texture = ImageIO.read(input);
@@ -1113,26 +1263,22 @@ public final class MachinePanelsSelfTest {
         }
     }
 
-    /** Pack 2.4 uses the same three strips in both themed button PNGs; keep mod checks independent of its ZIP build. */
+    /** Verify the exact imported 1.8 button strips used by the built-in AE style. */
     private static void terminalSettingsButtonContrast(String theme) throws Exception {
-        require(com.example.mekanismmagic.client.gui.MagicGuiStyle.isTerminal(),
-                "Terminal contrast guard did not load the actual source style contract");
-        // Golden center pixels verified against both assets/mekanism_magic/gui_theme{,_light}/button.png entries
-        // in AE-Terminal-Complete-Light-2.4.zip. The current source pack has style.json but no corresponding source PNGs.
-        int disabled = 0xFF5C5E70, normal = 0xFFB0B2C4, hover = 0xFF9CD3FF;
-        Path source = Path.of("resourcepacks/ae-terminal/assets/mekanism_magic",
-                theme.equals("LIGHT") ? "gui_theme_light" : "gui_theme", "button.png");
-        if (Files.isRegularFile(source)) {
-            var texture = ImageIO.read(source.toFile());
-            require(texture != null && texture.getWidth() == 200 && texture.getHeight() == 60
-                            && texture.getRGB(100, 10) == disabled && texture.getRGB(100, 30) == normal && texture.getRGB(100, 50) == hover,
-                    "Terminal source button PNG diverged from the independently verified Pack 2.4 strip contract");
-            disabled = texture.getRGB(100, 10); normal = texture.getRGB(100, 30); hover = texture.getRGB(100, 50);
+        require(MagicGuiStyle.isTerminal() && !MagicGuiTheme.buttonTextShadow(),
+                "Built-in AE contrast guard lost its actual style or flat labels");
+        String source = "/assets/mekanism_magic/gui_style/ae/"
+                + (theme.equals("LIGHT") ? "light" : "dark") + "/button.png";
+        try (var input = MachinePanelsSelfTest.class.getResourceAsStream(source)) {
+            require(input != null, "Imported AE 1.8 button texture is missing: " + source);
+            var texture = ImageIO.read(input);
+            require(texture != null && texture.getWidth() == 200 && texture.getHeight() == 60,
+                    "Imported AE button lost the native three-state sliced structure");
+            require(contrast(MagicGuiTheme.activeButtonText(), texture.getRGB(100, 30)) >= 4.5
+                            && contrast(MagicGuiTheme.hoveredButtonText(), texture.getRGB(100, 50)) >= 4.5
+                            && contrast(MagicGuiTheme.inactiveButtonText(), texture.getRGB(100, 10)) >= 3,
+                    "Built-in AE " + theme + " normal/hover/disabled settings labels lack readable contrast against the imported 1.8 strips");
         }
-        require(contrast(MagicGuiTheme.activeButtonText(), normal) >= 4.5
-                        && contrast(MagicGuiTheme.hoveredButtonText(), hover) >= 4.5
-                        && contrast(MagicGuiTheme.inactiveButtonText(), disabled) >= 3,
-                "Terminal " + theme + " normal/hover/disabled settings labels lack readable contrast against the actual Pack 2.4 strips");
     }
 
     private static void natureCatalystScreenWiring(String root)
@@ -1325,20 +1471,75 @@ public final class MachinePanelsSelfTest {
         }
     }
 
+    /** Native Mek is single-style; preserve its real buttons rather than applying magic readability rules to it. */
+    private static void appearanceStyleContract() throws Exception {
+        var appearance = com.example.mekanismmagic.client.gui.MachineSettingsSections.registered().stream()
+                .filter(section -> section.id().equals("theme")).findFirst().orElseThrow();
+        for (MagicClientConfig.GuiStyle style : MagicClientConfig.GuiStyle.values()) {
+            MagicClientConfig.setGuiStyle(style);
+            int expectedHeight = style == MagicClientConfig.GuiStyle.MEKANISM ? 38 : 56;
+            require(appearance.preferredHeight(null) == expectedHeight,
+                    "Appearance page no longer reserves two/three compact rows for " + style);
+        }
+        MagicClientConfig.setGuiStyle(MagicClientConfig.GuiStyle.MEKANISM);
+        for (String retainedTheme : List.of("DARK", "LIGHT")) {
+            memoryTheme(retainedTheme);
+            require(MagicGuiStyle.isMekanism() && MagicGuiTheme.isLight()
+                            && MagicGuiTheme.textPrimary() == 0xFF404040 && MagicGuiTheme.headingText() == 0xFF202020
+                            && MagicGuiTheme.textMuted() == 0xFF787878 && MagicGuiTheme.textScreen() == 0xFF3CFE9A
+                            && MagicGuiTheme.activeButtonText() == 0xFFFFFFFF && MagicGuiTheme.hoveredButtonText() == 0xFFFFFFFF
+                            && MagicGuiTheme.inactiveButtonText() == 0xFFA0A0A0 && MagicGuiTheme.buttonTextShadow(),
+                    "Native Mek no longer keeps its original colors, white labels, shadow, or single appearance");
+            var unsafeField = sun.misc.Unsafe.class.getDeclaredField("theUnsafe");
+            unsafeField.setAccessible(true);
+            Probe probe = (Probe) ((sun.misc.Unsafe) unsafeField.get(null)).allocateInstance(Probe.class);
+            var outer = MachineFrameLayout.outerBounds(0, 0, 176, MachinePanelLayout.FORGE_HEIGHT);
+            probe.image = new BufferedImage(outer.width(), outer.height(), BufferedImage.TYPE_INT_ARGB);
+            probe.canvas = probe.image.createGraphics();
+            probe.bounds = outer;
+            probe.offsetX = probe.offsetY = MachineFrameLayout.CASE_PADDING;
+            int sentinel = 0xFFB74CA1;
+            try {
+                probe.canvas.setColor(new Color(sentinel, true));
+                probe.canvas.fillRect(0, 0, probe.image.getWidth(), probe.image.getHeight());
+                MagicGuiTheme.renderMachineFrame(probe, 0, 0, 176, MachinePanelLayout.FORGE_HEIGHT,
+                        MachinePanelLayout.inventoryLabelY(MachinePanelLayout.FORGE_HEIGHT));
+                require(Arrays.stream(probe.image.getRGB(0, 0, probe.image.getWidth(), probe.image.getHeight(), null,
+                                0, probe.image.getWidth())).allMatch(pixel -> pixel == sentinel),
+                        "Custom frame painting covered the already-rendered native Mek case");
+            } finally { probe.canvas.dispose(); }
+        }
+    }
+
+    private record AppearancePreferences(boolean loaded, MagicClientConfig.GuiStyle style, String theme,
+                                         boolean autoAe, boolean animations, boolean forcedAnimations) {
+        private static AppearancePreferences capture() {
+            return new AppearancePreferences(MagicClientConfig.SPEC.isLoaded(), MagicClientConfig.guiStyle(),
+                    MagicClientConfig.guiTheme().name(), MagicClientConfig.autoAeStyle(),
+                    MagicClientConfig.animationsEnabled(), MagicClientConfig.forceWorkingAnimations());
+        }
+    }
+
     private static void memoryTheme(String theme) throws Exception {
+        AppearancePreferences current = AppearancePreferences.capture();
+        memoryPreferences(new AppearancePreferences(true, current.style(), theme, current.autoAe(),
+                current.animations(), current.forcedAnimations()));
+    }
+
+    private static void memoryPreferences(AppearancePreferences preferences) throws Exception {
         CommentedConfig config = CommentedConfig.inMemory();
-        config.set("guiTheme", theme);
-        MagicClientConfig.SPEC.correct(config);
-        var accept = Arrays.stream(MagicClientConfig.SPEC.getClass().getMethods()).filter(method -> method.getName().equals("acceptConfig")).findFirst().orElseThrow();
-        Class<?> loaded = accept.getParameterTypes()[0];
-        Class<?> implementation = loaded.getPermittedSubclasses()[0];
-        var constructor = implementation.getDeclaredConstructors()[0];
-        constructor.setAccessible(true);
-        Object[] arguments = Arrays.stream(constructor.getParameterTypes())
-                .map(type -> CommentedConfig.class.isAssignableFrom(type) ? config : null).toArray();
-        Object memory = constructor.newInstance(arguments);
-        accept.invoke(MagicClientConfig.SPEC, memory);
-        require(MagicClientConfig.isLight() == theme.equals("LIGHT"), "In-memory theme did not refresh");
+        config.set("guiTheme", preferences.theme());
+        config.set("guiStyle", preferences.style().name());
+        config.set("autoAeStyle", preferences.autoAe());
+        config.set("animationsEnabled", preferences.animations());
+        config.set("forceWorkingAnimations", preferences.forcedAnimations());
+        com.example.mekanismmagic.config.GuiStyleConfigSelfTest.loadInMemory(config);
+        require(MagicClientConfig.isLight() == preferences.theme().equals("LIGHT")
+                        && MagicClientConfig.guiStyle() == preferences.style()
+                        && MagicClientConfig.autoAeStyle() == preferences.autoAe()
+                        && MagicClientConfig.animationsEnabled() == preferences.animations()
+                        && MagicClientConfig.forceWorkingAnimations() == preferences.forcedAnimations(),
+                "In-memory appearance refresh lost a style, theme, auto-link, or independent animation preference");
     }
 
     /** Themed instruments keep labels/units visible while long localized values stay inside their original rectangles. */
@@ -1376,6 +1577,7 @@ public final class MachinePanelsSelfTest {
                 cases.add(new InstrumentCase(MachinePanelLayout.CONVERSION_RATE, efficiency, "200", false, true));
                 cases.add(new InstrumentCase(MachinePanelLayout.FIELD_AMOUNT, generated, "1.0k", false, true));
                 boolean chinese = locale.equals("zh_cn");
+                summaryReadout(probe, gui, chinese);
                 String aura = chinese ? "灵气" : "Aura", mode = chinese ? "类型" : "Mode";
                 cases.add(new InstrumentCase(MachinePanelLayout.AURA_AMOUNT, aura, "1.0k", false, true));
                 cases.add(new InstrumentCase(MachinePanelLayout.NATURE_COMPACT_FOOTER, mode, chinese ? "自动" : "Auto", false, true));
@@ -1440,6 +1642,36 @@ public final class MachinePanelsSelfTest {
 
     private record InstrumentCase(MachinePanelLayout.Box box, String label, String value,
                                   boolean stacked, boolean requireFullLabel) { }
+
+    private static void summaryReadout(Probe probe, IGuiWrapper gui, boolean chinese) throws Exception {
+        var box = new MachinePanelLayout.Box(28, 66, 128, 12);
+        var originalBounds = probe.bounds;
+        probe.bounds = box;
+        var value = new java.util.concurrent.atomic.AtomicReference<>(text(chinese ? "等待目标" : "Awaiting target"));
+        var widget = GuiMachineSummary.fullText(gui, box.x(), box.y(), box.width(), box.height(),
+                MagicGuiTheme::accentSource, value::get, () -> List.of(value.get(), text("Exact retained state")));
+        try {
+            for (boolean longText : List.of(false, true)) {
+                if (longText) value.set(text("完整状态说明 / Waiting for a valid target with all retained resources available"));
+                probe.textCalls.clear(); probe.textBounds.clear();
+                widget.drawBackground(probe, -1, -1, 0);
+                widget.renderForeground(probe, -1, -1);
+                widget.updateTooltip(0, 0);
+                require(probe.textCalls.size() == 1, "A compact full-width status restored split columns or a fake progress value");
+                if (!longText) require(probe.textCalls.getFirst().equals(value.get().getString()),
+                        "A normal localized summary was unnecessarily truncated");
+                var tooltip = GuiMachineSummary.class.getDeclaredField("previousTooltip");
+                tooltip.setAccessible(true);
+                var lines = (List<?>) tooltip.get(widget);
+                require(lines.size() == 2 && ((Component) lines.getFirst()).getString().equals(value.get().getString()),
+                        "The compact summary lost its full state or duplicated tooltip entries");
+            }
+            require(!widget.active && !widget.mouseClicked(widget.getX() + 1, widget.getY() + 1, 0),
+                    "The summary intercepted an inventory/control click");
+            widget.visible = false;
+            require(!widget.isMouseOver(widget.getX() + 1, widget.getY() + 1), "A hidden summary retained its hover area");
+        } finally { probe.bounds = originalBounds; }
+    }
 
     private static void instrumentCard(Probe probe, GuiMachineInstrument widget, MachinePanelLayout.Box bounds,
                                 boolean requireFullValue, boolean requireFullLabel) {

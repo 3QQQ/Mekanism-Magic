@@ -1,0 +1,10 @@
+{
+  "gui.mekanism_magic.pulverization.mode": "加工模式",
+  "gui.mekanism_magic.pulverization.mode_value": "模式：%s",
+  "gui.mekanism_magic.pulverization.mode.internal": "机内加工",
+  "gui.mekanism_magic.pulverization.mode.world": "世界加工",
+  "gui.mekanism_magic.pulverization.mode_details": "空闲时切换。机内模式每次消耗一个普通方块物品，保留原生变后方块与副产；世界模式作用正前一格。已有旧机器保留世界模式。",
+  "gui.mekanism_magic.pulverization.internal_input": "机内输入：普通方块物品，每次消耗一个；特殊组件、方块实体或不可等价转换不执行。",
+  "gui.mekanism_magic.pulverization.block_output": "变后方块产物；原生结果为空气时不产生方块物品。",
+  "gui.mekanism_magic.pulverization.status.unsupported_input": "输入无法安全等价为机内加工"
+}

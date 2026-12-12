@@ -308,7 +308,7 @@ public final class HephaestusForge261Bridge {
         return fingerprint(data);
     }
 
-    static Optional<Selection> select(ServerLevel level, RitualRecipeView view, ItemStack main,
+    public static Optional<Selection> select(ServerLevel level, RitualRecipeView view, ItemStack main,
                                        List<ItemStack> auxiliary, int tier, List<ItemStack> enhancers,
                                        boolean creativeMagic) {
         NativeRituals nativeRituals = ForbiddenArcanusRecipeCatalog.forgeRituals(level.getServer());

@@ -30,7 +30,7 @@ import java.util.UUID;
 
 /** Exact AE-stock conversion: one native empty bottle + 20k typed Aura. */
 public final class Ae2AuraBottlingService {
-    public static final long AURA_PER_BOTTLE = 20_000L;
+    public static final long AURA_PER_BOTTLE = com.example.mekanismmagic.integration.universal.UniversalAuraBottles.CAPACITY;
     public static final int MAX_BOTTLES_PER_REQUEST = 64;
     private Ae2AuraBottlingService() { }
 

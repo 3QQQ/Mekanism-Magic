@@ -31,6 +31,7 @@ public final class Ae2DirectOutputCompat {
         MachineDirectOutputHooks.register(Ae2DirectOutputProvider.HOOK);
         MachineAeResourceHooks.register(Ae2MachineResourceAccess.INSTANCE);
         Ae2AppliedFluxEnergySource.register();
+        com.example.mekanismmagic.integration.ae2.mohist.MohistContent.register(modBus);
         MagicSourceExternalEndpointHooks.register(
                 (level, pos, side) -> level.getCapability(
                         AECapabilities.GENERIC_INTERNAL_INV,
@@ -38,6 +39,7 @@ public final class Ae2DirectOutputCompat {
         modBus.addListener(Ae2DirectOutputCompat::registerCapabilities);
         modBus.addListener(Ae2MachineResourceProvider::registerCapabilities);
         modBus.addListener(Ae2ExternalPatternMachine::registerCapabilities);
+        modBus.addListener(Ae2UniversalPatternRequest::register);
     }
 
     private static void registerCapabilities(

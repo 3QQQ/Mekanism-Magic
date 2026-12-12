@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ACA",
+    "BPB",
+    "ACA"
+  ],
+  "key": {
+    "A": {
+      "item": "ae2:engineering_processor"
+    },
+    "C": {
+      "item": "ae2:blank_pattern"
+    },
+    "B": {
+      "item": "mekanism_magic:mohist_base"
+    },
+    "P": {
+      "item": "ae2:pattern_provider"
+    }
+  },
+  "result": {
+    "id": "mekanism_magic:mohist_pattern_vault",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ]
+}

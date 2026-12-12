@@ -25,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Adds the creative-magic plugin as a real Mekanism upgrade type. */
+/** Registers the addon's plugins in Mekanism's native upgrade list. */
 @Mixin(value = Upgrade.class, remap = false)
 public abstract class UpgradeMixin {
     @Shadow
@@ -57,13 +57,18 @@ public abstract class UpgradeMixin {
     }
 
     @Inject(method = "<clinit>", at = @At("TAIL"))
-    private static void mekanismMagic$addCreativeMagicUpgrade(
+    private static void mekanismMagic$addMagicUpgrades(
             CallbackInfo callback) {
         MagicUpgrades.CREATIVE_MAGIC = mekanismMagic$addVariant(
                 "CREATIVE_MAGIC", "creative_magic",
                 MagicLang.UPGRADE_CREATIVE_MAGIC,
                 MagicLang.UPGRADE_CREATIVE_MAGIC_DESCRIPTION,
                 1, EnumColor.PURPLE);
+        MagicUpgrades.ENVIRONMENT = mekanismMagic$addVariant(
+                "ENVIRONMENT", "magic_environment",
+                MagicLang.UPGRADE_ENVIRONMENT,
+                MagicLang.UPGRADE_ENVIRONMENT_DESCRIPTION,
+                1, EnumColor.AQUA);
         mekanismMagic$rebuildSerialization();
     }
 

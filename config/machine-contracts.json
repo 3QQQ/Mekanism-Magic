@@ -6,6 +6,41 @@
     "requireAutomationAwareBasicSlots": true,
     "requireMachineTitles": true,
     "persistentPendingState": [
+      "spirit_infusion_chamber",
+      "cursed_infusion_chamber",
+      "grim_infusion_chamber",
+      "spirit_focusing_crucible",
+      "starlight_immersion_vat",
+      "witch_brewing_vat",
+      "soulbinding_furnace",
+      "unchained_transmuter",
+      "miniature_weeping_well",
+      "spirit_rite_engine",
+      "spirit_collector",
+      "necrotic_fabricator",
+      "pulverization_actuator",
+      "dark_ritual_matrix",
+      "illumination_altar_assembler",
+      "resonance_altar_assembler",
+      "luminance_altar_assembler",
+      "radiance_altar_assembler",
+      "focal_transmuter",
+      "focal_combiner",
+      "lumen_generator",
+      "lumen_alchemy_furnace",
+      "lumen_crystallization_chamber",
+      "celestial_crystal_cultivator",
+      "dynamism_gem_cultivator",
+      "item_attunement_station",
+      "starmetal_chiseling_workbench",
+      "tree_beacon_harvester",
+      "starlight_condenser",
+      "soul_absorption_chamber",
+      "starlight_infusion_chamber",
+      "runic_inscriber",
+      "spirit_repair_chamber",
+      "soul_mending_chamber",
+      "dual_fluid_reactor",
       "spirit_processor",
       "dimension_miner",
       "basic_spirit_factory",
@@ -51,6 +86,22 @@
       "imbuement_processor"
     ],
     "customUpgradeState": [
+      "basic_universal_conversion_factory",
+      "advanced_universal_conversion_factory",
+      "elite_universal_conversion_factory",
+      "ultimate_universal_conversion_factory",
+      "absolute_universal_conversion_factory",
+      "supreme_universal_conversion_factory",
+      "cosmic_universal_conversion_factory",
+      "infinite_universal_conversion_factory",
+      "basic_universal_assembly_factory",
+      "advanced_universal_assembly_factory",
+      "elite_universal_assembly_factory",
+      "ultimate_universal_assembly_factory",
+      "absolute_universal_assembly_factory",
+      "supreme_universal_assembly_factory",
+      "cosmic_universal_assembly_factory",
+      "infinite_universal_assembly_factory",
       "basic_spirit_factory",
       "advanced_spirit_factory",
       "elite_spirit_factory",
@@ -111,30 +162,192 @@
     ]
   },
   "entries": [
+    {"id": "mohist_core", "profile": "machine", "backend": "ae2", "requiredMods": ["ae2"], "rendering": "blockstate"},
+    {"id":"basic_universal_conversion_factory","profile":"machine","requiredMods":[],"anyRequiredMods":["ars_nouveau","naturesaura","forbidden_arcanus","occultism","goety","malum","astralsorcery"],"rendering":"blockstate"},
+    {"id":"advanced_universal_conversion_factory","profile":"machine","requiredMods":[],"anyRequiredMods":["ars_nouveau","naturesaura","forbidden_arcanus","occultism","goety","malum","astralsorcery"],"rendering":"blockstate"},
+    {"id":"elite_universal_conversion_factory","profile":"machine","requiredMods":[],"anyRequiredMods":["ars_nouveau","naturesaura","forbidden_arcanus","occultism","goety","malum","astralsorcery"],"rendering":"blockstate"},
+    {"id":"ultimate_universal_conversion_factory","profile":"machine","requiredMods":[],"anyRequiredMods":["ars_nouveau","naturesaura","forbidden_arcanus","occultism","goety","malum","astralsorcery"],"rendering":"blockstate"},
+    {"id":"absolute_universal_conversion_factory","profile":"machine","requiredMods":["mekanism_extras"],"anyRequiredMods":["ars_nouveau","naturesaura","forbidden_arcanus","occultism","goety","malum","astralsorcery"],"rendering":"blockstate"},
+    {"id":"supreme_universal_conversion_factory","profile":"machine","requiredMods":["mekanism_extras"],"anyRequiredMods":["ars_nouveau","naturesaura","forbidden_arcanus","occultism","goety","malum","astralsorcery"],"rendering":"blockstate"},
+    {"id":"cosmic_universal_conversion_factory","profile":"machine","requiredMods":["mekanism_extras"],"anyRequiredMods":["ars_nouveau","naturesaura","forbidden_arcanus","occultism","goety","malum","astralsorcery"],"rendering":"blockstate"},
+    {"id":"infinite_universal_conversion_factory","profile":"machine","requiredMods":["mekanism_extras"],"anyRequiredMods":["ars_nouveau","naturesaura","forbidden_arcanus","occultism","goety","malum","astralsorcery"],"rendering":"blockstate"},
+    {"id":"basic_universal_assembly_factory","profile":"machine","requiredMods":[],"anyRequiredMods":["ars_nouveau","forbidden_arcanus","malum","goety","astralsorcery"],"rendering":"blockstate"},
+    {"id":"advanced_universal_assembly_factory","profile":"machine","requiredMods":[],"anyRequiredMods":["ars_nouveau","forbidden_arcanus","malum","goety","astralsorcery"],"rendering":"blockstate"},
+    {"id":"elite_universal_assembly_factory","profile":"machine","requiredMods":[],"anyRequiredMods":["ars_nouveau","forbidden_arcanus","malum","goety","astralsorcery"],"rendering":"blockstate"},
+    {"id":"ultimate_universal_assembly_factory","profile":"machine","requiredMods":[],"anyRequiredMods":["ars_nouveau","forbidden_arcanus","malum","goety","astralsorcery"],"rendering":"blockstate"},
+    {"id":"absolute_universal_assembly_factory","profile":"machine","requiredMods":["mekanism_extras"],"anyRequiredMods":["ars_nouveau","forbidden_arcanus","malum","goety","astralsorcery"],"rendering":"blockstate"},
+    {"id":"supreme_universal_assembly_factory","profile":"machine","requiredMods":["mekanism_extras"],"anyRequiredMods":["ars_nouveau","forbidden_arcanus","malum","goety","astralsorcery"],"rendering":"blockstate"},
+    {"id":"cosmic_universal_assembly_factory","profile":"machine","requiredMods":["mekanism_extras"],"anyRequiredMods":["ars_nouveau","forbidden_arcanus","malum","goety","astralsorcery"],"rendering":"blockstate"},
+    {"id":"infinite_universal_assembly_factory","profile":"machine","requiredMods":["mekanism_extras"],"anyRequiredMods":["ars_nouveau","forbidden_arcanus","malum","goety","astralsorcery"],"rendering":"blockstate"},
+    {"id":"soulbinding_furnace","profile":"machine","requiredMods":["malum"],"rendering":"blockstate"},
+    {"id":"unchained_transmuter","profile":"machine","requiredMods":["malum"],"rendering":"blockstate"},
+    {"id":"miniature_weeping_well","profile":"machine","requiredMods":["malum"],"rendering":"blockstate"},
+    {"id":"spirit_rite_engine","profile":"machine","requiredMods":["malum"],"rendering":"blockstate"},
+    {"id":"spirit_collector","profile":"machine","requiredMods":["malum"],"rendering":"blockstate"},
+    {"id":"necrotic_fabricator","profile":"machine","requiredMods":["goety"],"rendering":"blockstate"},
+    {"id":"pulverization_actuator","profile":"machine","requiredMods":["goety"],"rendering":"blockstate"},
+    {"id":"dark_ritual_matrix","profile":"machine","requiredMods":["goety"],"rendering":"blockstate"},
+    {"id":"illumination_altar_assembler","profile":"machine","requiredMods":["astralsorcery"],"rendering":"blockstate"},
+    {"id":"resonance_altar_assembler","profile":"machine","requiredMods":["astralsorcery"],"rendering":"blockstate"},
+    {"id":"luminance_altar_assembler","profile":"machine","requiredMods":["astralsorcery"],"rendering":"blockstate"},
+    {"id":"radiance_altar_assembler","profile":"machine","requiredMods":["astralsorcery"],"rendering":"blockstate"},
+    {"id":"focal_transmuter","profile":"machine","requiredMods":["astralsorcery"],"rendering":"blockstate"},
+    {"id":"focal_combiner","profile":"machine","requiredMods":["astralsorcery"],"rendering":"blockstate"},
+    {"id":"lumen_generator","profile":"machine","requiredMods":["astralsorcery"],"rendering":"blockstate"},
+    {"id":"lumen_alchemy_furnace","profile":"machine","requiredMods":["astralsorcery"],"rendering":"blockstate"},
+    {"id":"lumen_crystallization_chamber","profile":"machine","requiredMods":["astralsorcery"],"rendering":"blockstate"},
+    {"id":"celestial_crystal_cultivator","profile":"machine","requiredMods":["astralsorcery"],"rendering":"blockstate"},
+    {"id":"dynamism_gem_cultivator","profile":"machine","requiredMods":["astralsorcery"],"rendering":"blockstate"},
+    {"id":"item_attunement_station","profile":"machine","requiredMods":["astralsorcery"],"rendering":"blockstate"},
+    {"id":"starmetal_chiseling_workbench","profile":"machine","requiredMods":["astralsorcery"],"rendering":"blockstate"},
+    {"id":"tree_beacon_harvester","profile":"machine","requiredMods":["astralsorcery"],"rendering":"blockstate"},
     {
-      "id": "essence_condenser",
+      "id": "universal_magic_machine",
+      "profile": "machine",
+      "requiredMods": [],
+      "anyRequiredMods": ["ars_nouveau", "naturesaura", "forbidden_arcanus", "occultism", "goety", "malum", "astralsorcery"],
+      "rendering": "blockstate"
+    },
+    {
+      "id": "universal_magic_assembly",
+      "profile": "machine",
+      "requiredMods": [],
+      "anyRequiredMods": ["ars_nouveau", "forbidden_arcanus", "malum", "goety", "astralsorcery"],
+      "rendering": "blockstate"
+    },
+    {
+      "id": "universal_magic_ritual",
+      "profile": "machine",
+      "requiredMods": [],
+      "anyRequiredMods": ["occultism", "naturesaura", "malum", "goety", "astralsorcery"],
+      "rendering": "blockstate"
+    },
+    {
+      "id": "universal_magic_matrix",
+      "profile": "machine",
+      "requiredMods": [],
+      "anyRequiredMods": ["ars_nouveau", "naturesaura", "forbidden_arcanus", "occultism"],
+      "rendering": "blockstate"
+    },
+    {
+      "id": "universal_magic_resource",
+      "profile": "machine",
+      "requiredMods": [],
+      "rendering": "blockstate"
+    },
+    {
+      "id": "universal_magic_collector",
+      "profile": "machine",
+      "requiredMods": [],
+      "anyRequiredMods": ["occultism", "ars_nouveau", "astralsorcery", "malum"],
+      "rendering": "blockstate"
+    },
+    {
+      "rendering": "blockstate",
+      "id": "spirit_infusion_chamber",
       "profile": "machine",
       "requiredMods": [
-        "forbidden_arcanus",
-        "valhelsia_core"
+        "malum"
+      ]
+    },
+    {
+      "rendering": "blockstate",
+      "id": "cursed_infusion_chamber",
+      "profile": "machine",
+      "requiredMods": [
+        "goety"
+      ]
+    },
+    {
+      "rendering": "blockstate",
+      "id": "grim_infusion_chamber",
+      "profile": "machine",
+      "requiredMods": ["goety"]
+    },
+    {
+      "rendering": "blockstate",
+      "id": "witch_brewing_vat",
+      "profile": "machine",
+      "requiredMods": ["goety"]
+    },
+    {
+      "rendering": "blockstate",
+      "id": "spirit_focusing_crucible",
+      "profile": "machine",
+      "requiredMods": ["malum"]
+    },
+    {
+      "rendering": "blockstate",
+      "id": "starlight_immersion_vat",
+      "profile": "machine",
+      "requiredMods": ["astralsorcery"]
+    },
+    {
+      "rendering": "blockstate",
+      "id": "starlight_condenser",
+      "profile": "machine",
+      "requiredMods": [
+        "astralsorcery"
+      ]
+    },
+    {
+      "id": "soul_absorption_chamber",
+      "rendering": "blockstate",
+      "profile": "machine",
+      "requiredMods": [
+        "goety"
+      ]
+    },
+    {
+      "id": "starlight_infusion_chamber",
+      "rendering": "blockstate",
+      "profile": "machine",
+      "requiredMods": [
+        "astralsorcery"
+      ]
+    },
+    {
+      "profile": "machine",
+      "id": "runic_inscriber",
+      "requiredMods": [
+        "malum"
       ],
       "rendering": "blockstate"
     },
     {
+      "profile": "machine",
+      "id": "spirit_repair_chamber",
+      "requiredMods": [
+        "malum"
+      ],
+      "rendering": "blockstate"
+    },
+    {
+      "profile": "machine",
+      "id": "soul_mending_chamber",
+      "requiredMods": [
+        "goety"
+      ],
+      "rendering": "blockstate"
+    },
+    {
+      "profile": "machine",
+      "id": "dual_fluid_reactor",
+      "requiredMods": [
+        "astralsorcery"
+      ],
+      "rendering": "blockstate"
+    },
+    {"id":"essence_condenser","profile":"machine","requiredMods":["forbidden_arcanus","valhelsia_core"],"rendering":"blockstate"},
+    {
       "id": "hephaestus_forge_processor",
       "profile": "machine",
-      "requiredMods": [
-        "forbidden_arcanus",
-        "valhelsia_core"
-      ]
+      "requiredMods": ["forbidden_arcanus", "valhelsia_core"]
     },
     {
       "id": "clibano_processor",
       "profile": "machine",
-      "requiredMods": [
-        "forbidden_arcanus",
-        "valhelsia_core"
-      ],
+      "requiredMods": ["forbidden_arcanus", "valhelsia_core"],
       "rendering": "blockstate"
     },
     {
@@ -322,82 +535,42 @@
     {
       "id": "magic_source_pipe",
       "profile": "pipe",
-      "requiredMods": [],
-      "anyRequiredMods": [
-        "ars_nouveau",
-        "naturesaura",
-        "forbidden_arcanus"
-      ]
+      "requiredMods": []
     },
     {
       "id": "advanced_magic_source_pipe",
       "profile": "pipe",
-      "requiredMods": [],
-      "anyRequiredMods": [
-        "ars_nouveau",
-        "naturesaura",
-        "forbidden_arcanus"
-      ]
+      "requiredMods": []
     },
     {
       "id": "elite_magic_source_pipe",
       "profile": "pipe",
-      "requiredMods": [],
-      "anyRequiredMods": [
-        "ars_nouveau",
-        "naturesaura",
-        "forbidden_arcanus"
-      ]
+      "requiredMods": []
     },
     {
       "id": "ultimate_magic_source_pipe",
       "profile": "pipe",
-      "requiredMods": [],
-      "anyRequiredMods": [
-        "ars_nouveau",
-        "naturesaura",
-        "forbidden_arcanus"
-      ]
+      "requiredMods": []
     },
     {
       "id": "absolute_magic_source_pipe",
       "profile": "pipe",
-      "requiredMods": [],
-      "anyRequiredMods": [
-        "ars_nouveau",
-        "naturesaura",
-        "forbidden_arcanus"
-      ]
+      "requiredMods": []
     },
     {
       "id": "supreme_magic_source_pipe",
       "profile": "pipe",
-      "requiredMods": [],
-      "anyRequiredMods": [
-        "ars_nouveau",
-        "naturesaura",
-        "forbidden_arcanus"
-      ]
+      "requiredMods": []
     },
     {
       "id": "cosmic_magic_source_pipe",
       "profile": "pipe",
-      "requiredMods": [],
-      "anyRequiredMods": [
-        "ars_nouveau",
-        "naturesaura",
-        "forbidden_arcanus"
-      ]
+      "requiredMods": []
     },
     {
       "id": "infinite_magic_source_pipe",
       "profile": "pipe",
-      "requiredMods": [],
-      "anyRequiredMods": [
-        "ars_nouveau",
-        "naturesaura",
-        "forbidden_arcanus"
-      ]
+      "requiredMods": []
     },
     {
       "id": "aura_field_interface",
@@ -410,17 +583,13 @@
     {
       "id": "fe_aura_converter",
       "profile": "machine",
-      "requiredMods": [
-        "naturesaura"
-      ],
+      "requiredMods": ["naturesaura"],
       "rendering": "blockstate"
     },
     {
       "id": "aura_fuel_generator",
       "profile": "machine",
-      "requiredMods": [
-        "naturesaura"
-      ],
+      "requiredMods": ["naturesaura"],
       "rendering": "blockstate"
     },
     {

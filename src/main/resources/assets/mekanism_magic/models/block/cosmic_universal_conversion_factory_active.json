@@ -1,0 +1,7 @@
+{
+  "parent": "mekanism_magic:block/universal_factory/conversion_4_working",
+  "textures": {
+    "rank": "mekanism_magic:block/mohist_workshop/rank_cosmic",
+    "tier": "mekanism_magic:block/mohist_workshop/trim_cosmic"
+  }
+}

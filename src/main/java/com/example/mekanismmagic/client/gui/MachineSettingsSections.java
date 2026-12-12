@@ -65,16 +65,79 @@ public final class MachineSettingsSections {
             return Component.translatable("gui.mekanism_magic.settings.section.theme");
         }
         @Override public boolean supports(TileEntityMekanism tile) { return tile != null; }
-        @Override public int preferredHeight(TileEntityMekanism tile) { return 22; }
+        @Override public int preferredHeight(TileEntityMekanism tile) {
+            return MagicGuiStyle.effectiveStyle() == MagicClientConfig.GuiStyle.MEKANISM ? 38 : 56;
+        }
 
         @Override public void build(Context context) {
-            context.add(new ThemeToggle(context));
+            context.add(new StyleToggle(context));
+            context.add(new AutoAeStyleToggle(context));
+            if (MagicGuiStyle.effectiveStyle() != MagicClientConfig.GuiStyle.MEKANISM) {
+                context.add(new ThemeToggle(context));
+            }
         }
+    }
+
+    private static final class StyleToggle extends MekanismButton {
+        private StyleToggle(Context context) {
+            super(context.gui(), context.x(), context.y() + 2, context.width(), 14, Component.empty(),
+                    (element, mouseX, mouseY) -> {
+                        MagicClientConfig.cycleStyle();
+                        ((StyleToggle) element).refresh();
+                        return true;
+                    }, null);
+            refresh();
+        }
+
+        private void refresh() {
+            Component name = Component.translatable(switch (MagicGuiStyle.effectiveStyle()) {
+                case MEKANISM -> "gui.mekanism_magic.style.mekanism";
+                case MAGIC -> "gui.mekanism_magic.style.magic";
+                case AE -> "gui.mekanism_magic.style.ae";
+            });
+            boolean automatic = MagicGuiStyle.isAutoAeStyleActive();
+            active = !automatic;
+            Component label = Component.translatable(automatic
+                    ? "gui.mekanism_magic.settings.style.automatic"
+                    : "gui.mekanism_magic.settings.style.value", name);
+            setMessage(label);
+            setTooltip(Tooltip.create(label.copy().append("\n").append(Component.translatable(automatic
+                    ? "gui.mekanism_magic.settings.style.automatic.description"
+                    : "gui.mekanism_magic.settings.style.description"))));
+        }
+
+        @Override public void tick() { super.tick(); refresh(); }
+    }
+
+    private static final class AutoAeStyleToggle extends MekanismButton {
+        private AutoAeStyleToggle(Context context) {
+            super(context.gui(), context.x(), context.y() + 20, context.width(), 14, Component.empty(),
+                    (element, mouseX, mouseY) -> {
+                        MagicClientConfig.toggleAutoAeStyle();
+                        ((AutoAeStyleToggle) element).refresh();
+                        return true;
+                    }, null);
+            refresh();
+        }
+
+        private void refresh() {
+            Component enabled = Component.translatable(MagicClientConfig.autoAeStyle()
+                    ? "gui.mekanism_magic.settings.on" : "gui.mekanism_magic.settings.off");
+            Component label = Component.translatable("gui.mekanism_magic.settings.style.auto_ae", enabled);
+            setMessage(label);
+            Component detection = Component.translatable(MagicGuiStyle.isAePackLoaded()
+                    ? "gui.mekanism_magic.settings.style.pack.loaded"
+                    : "gui.mekanism_magic.settings.style.pack.absent");
+            setTooltip(Tooltip.create(label.copy().append("\n").append(Component.translatable(
+                    "gui.mekanism_magic.settings.style.auto_ae.description")).append("\n").append(detection)));
+        }
+
+        @Override public void tick() { super.tick(); refresh(); }
     }
 
     private static final class ThemeToggle extends MekanismButton {
         private ThemeToggle(Context context) {
-            super(context.gui(), context.x(), context.y() + 2, context.width(), 14, Component.empty(),
+            super(context.gui(), context.x(), context.y() + 38, context.width(), 14, Component.empty(),
                     (element, mouseX, mouseY) -> {
                         MagicClientConfig.toggleTheme();
                         ((ThemeToggle) element).refresh();

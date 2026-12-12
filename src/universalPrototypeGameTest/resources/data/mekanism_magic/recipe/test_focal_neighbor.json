@@ -1,0 +1,28 @@
+{
+  "type": "astralsorcery:focal_transmutation",
+  "color": -1,
+  "duration": 60,
+  "input_display_stacks": {
+    "item": "minecraft:basalt"
+  },
+  "input_predicates": [
+    {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:basalt",
+      "offset": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "output_states": [
+    {
+      "data": {
+        "Name": "minecraft:lapis_ore"
+      },
+      "weight": 1
+    }
+  ],
+  "requires_focused_starlight": false
+}

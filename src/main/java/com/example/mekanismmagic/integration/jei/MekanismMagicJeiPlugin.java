@@ -20,6 +20,7 @@ import mezz.jei.api.registration.IRecipeTransferRegistration;
 import mezz.jei.api.recipe.IRecipeManager;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -120,6 +121,7 @@ public final class MekanismMagicJeiPlugin implements IModPlugin {
 
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
+        invokeVerifiedJei("registerCategories", IRecipeCategoryRegistration.class, registration);
         if (ModCompatibility.occultismLoaded()) {
             registration.addRecipeCategories(new MiniRitualJeiCategory(
                             registration.getJeiHelpers().getGuiHelper()),
@@ -144,6 +146,7 @@ public final class MekanismMagicJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
+        invokeVerifiedJei("registerRecipes", IRecipeRegistration.class, registration);
         if (ModCompatibility.arsNouveauMachineContentEnabled()) {
             invokeOptionalJeiRecipeRegistration(registration);
         }
@@ -221,6 +224,7 @@ public final class MekanismMagicJeiPlugin implements IModPlugin {
 
     @Override
     public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
+        invokeVerifiedJei("onRuntimeAvailable", IJeiRuntime.class, jeiRuntime);
         runtime = jeiRuntime;
         displayedRecipeRevision = OccultismRecipeBridge.recipeRevision();
         displayedSpiritRevision =
@@ -232,6 +236,7 @@ public final class MekanismMagicJeiPlugin implements IModPlugin {
 
     @Override
     public void onRuntimeUnavailable() {
+        invokeVerifiedJei("onRuntimeUnavailable", null, null);
         runtime = null;
         RUNTIME_REFRESH_QUEUED.set(false);
         registeredPentacles = List.of();
@@ -521,6 +526,7 @@ public final class MekanismMagicJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        invokeVerifiedJei("registerCatalysts", IRecipeCatalystRegistration.class, registration);
         if (ModCompatibility.occultismLoaded()) {
             registerOccultismCatalysts(registration);
         }
@@ -540,6 +546,8 @@ public final class MekanismMagicJeiPlugin implements IModPlugin {
     @Override
     public void registerRecipeTransferHandlers(
             IRecipeTransferRegistration registration) {
+        invokeVerifiedJei("registerTransfers", IRecipeTransferRegistration.class, registration);
+        if (ModCompatibility.loaded("ae2")) registerExactTransfer(registration, "Ae2UniversalJeiTransfer");
         if (ModCompatibility.loaded("ae2")) {
             if (ModCompatibility.occultismLoaded()) {
                 registerExactTransfer(registration, "Ae2RitualJeiTransfer");
@@ -661,6 +669,15 @@ public final class MekanismMagicJeiPlugin implements IModPlugin {
         registration.addRecipeCatalyst(
                 NativeMekanismRegistries.SPIRIT_BLOCK.asItem(),
                 SpiritJeiRecipeTypes.all());
+        if (com.example.mekanismmagic.integration.universal.UniversalMachineContentModule.isConversionEnabled()) {
+            registration.addRecipeCatalyst(
+                    com.example.mekanismmagic.integration.universal.UniversalMachineRegistries.UNIVERSAL_MAGIC_MACHINE_BLOCK.asItem(),
+                    SpiritJeiRecipeTypes.all());
+            for (String tier : List.of("basic", "advanced", "elite", "ultimate", "absolute", "supreme", "cosmic", "infinite")) {
+                BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath(MekanismMagic.MOD_ID,
+                        tier + "_universal_conversion_factory")).ifPresent(item -> registration.addRecipeCatalyst(item, SpiritJeiRecipeTypes.all()));
+            }
+        }
         registration.addRecipeCatalyst(
                 NativeMekanismRegistries.BASIC_SPIRIT_FACTORY_BLOCK.asItem(),
                 SpiritJeiRecipeTypes.all());
@@ -697,6 +714,23 @@ public final class MekanismMagicJeiPlugin implements IModPlugin {
         } catch (ReflectiveOperationException | LinkageError failure) {
             throw new IllegalStateException(
                     "Failed to register optional JEI catalysts", failure);
+        }
+    }
+
+    /** Optional callbacks remain unlinked until their installed target passes the ABI gate. */
+    private static void invokeVerifiedJei(String method, Class<?> parameterType, Object argument) {
+        for (String[] target : List.of(
+                new String[]{ModCompatibility.MALUM, "malum.client.MalumJeiIntegration"},
+                new String[]{ModCompatibility.GOETY, "goety.client.GoetyJeiIntegration"},
+                new String[]{ModCompatibility.ASTRAL_SORCERY, "astralsorcery.client.AstralSorceryJeiRegistration"})) {
+            if (!ModCompatibility.verifiedIntegrationEnabled(target[0])) continue;
+            try {
+                Class<?> callback = Class.forName("com.example.mekanismmagic.integration." + target[1]);
+                if (parameterType == null) callback.getMethod(method).invoke(null);
+                else callback.getMethod(method, parameterType).invoke(null, argument);
+            } catch (ReflectiveOperationException | LinkageError failure) {
+                throw new IllegalStateException("Optional " + target[0] + " JEI callback failed: " + method, failure);
+            }
         }
     }
 

@@ -528,10 +528,7 @@ public final class NatureAltarExtrasGameTests {
                 machineCoordinates[4 + lane * 2] = new int[]{x, 57};
             }
             NatureAuraIntegrationGameTests.verifyCompactMenuLayout(helper,
-                    menu, player, widths[index], NatureAuraScreenLayout.COMPACT_HEIGHT,
-                    inventoryXs[index], NatureAuraScreenLayout.COMPACT_INVENTORY_Y,
-                    NatureAuraScreenLayout.COMPACT_LABEL_Y,
-                    NatureAuraScreenLayout.COMPACT_WARNING_Y, 1, machineCoordinates);
+                    menu, player, widths[index], inventoryXs[index], machineCoordinates);
         }
         helper.succeed();
     }

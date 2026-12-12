@@ -7,7 +7,29 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="Mekanism Magic contributors"
-description='''Mekanism-style automation for Occultism, Ars Nouveau, and Nature's Aura, with optional storage-network integration.'''
+description='''Mekanism-style automation for Occultism, Ars Nouveau, Nature's Aura, Forbidden & Arcanus, Malum, Goety, and Astral Sorcery, with optional storage-network integration.'''
+
+# Compile/test baselines are pinned in Gradle; installed targets are checked by actual ABI.
+[[dependencies.${mod_id}]]
+modId="malum"
+type="optional"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="goety"
+type="optional"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="astralsorcery"
+type="optional"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
 
 [[dependencies.${mod_id}]]
 modId="neoforge"
@@ -59,7 +81,7 @@ ordering="AFTER"
 side="CLIENT"
 
 # Missing optional mods remain supported. If F&A is installed, ModCompatibility
-# fails fast on an unverified pair rather than omitting saved machine block IDs.
+# checks actual symbols before registration rather than omitting saved machine block IDs.
 [[dependencies.${mod_id}]]
 modId="forbidden_arcanus"
 type="optional"

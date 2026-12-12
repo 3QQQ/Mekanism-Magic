@@ -22,11 +22,12 @@ public final class MachineAeSettingsSection implements MachineSettingsSections.S
     private static final int[] INPUTS = {MachineAeResourceHooks.ENERGY, MachineAeResourceHooks.SOURCE,
             MachineAeResourceHooks.AURA, MachineAeResourceHooks.ESSENCE_AUREAL,
             MachineAeResourceHooks.ESSENCE_SOULS, MachineAeResourceHooks.ESSENCE_BLOOD,
-            MachineAeResourceHooks.ESSENCE_EXPERIENCE};
+            MachineAeResourceHooks.ESSENCE_EXPERIENCE, MachineAeResourceHooks.LUMEN,
+            MachineAeResourceHooks.INPUT_FLUIDS, MachineAeResourceHooks.COMMON_MAGIC};
     private static final int[] OUTPUTS = {MachineAeResourceHooks.OUTPUT_ITEMS, MachineAeResourceHooks.OUTPUT_FLUIDS,
             MachineAeResourceHooks.SOURCE, MachineAeResourceHooks.AURA, MachineAeResourceHooks.ESSENCE_AUREAL,
             MachineAeResourceHooks.ESSENCE_SOULS, MachineAeResourceHooks.ESSENCE_BLOOD,
-            MachineAeResourceHooks.ESSENCE_EXPERIENCE};
+            MachineAeResourceHooks.ESSENCE_EXPERIENCE, MachineAeResourceHooks.LUMEN, MachineAeResourceHooks.COMMON_MAGIC};
 
     @Override public String id() { return "ae"; }
     @Override public Component title() { return Component.translatable("gui.mekanism_magic.settings.section.ae"); }
@@ -176,8 +177,10 @@ public final class MachineAeSettingsSection implements MachineSettingsSections.S
             case MachineAeResourceHooks.ESSENCE_SOULS -> "souls";
             case MachineAeResourceHooks.ESSENCE_BLOOD -> "blood";
             case MachineAeResourceHooks.ESSENCE_EXPERIENCE -> "experience";
+            case MachineAeResourceHooks.COMMON_MAGIC -> "common_magic";
             case MachineAeResourceHooks.OUTPUT_ITEMS -> "items";
-            case MachineAeResourceHooks.OUTPUT_FLUIDS -> "fluids";
+            case MachineAeResourceHooks.OUTPUT_FLUIDS, MachineAeResourceHooks.INPUT_FLUIDS -> "fluids";
+            case MachineAeResourceHooks.LUMEN -> "lumen";
             default -> throw new IllegalArgumentException("Unknown AE function " + kind);
         };
     }

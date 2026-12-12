@@ -1,0 +1,20 @@
+{
+  "type":"minecraft:block",
+  "neoforge:conditions":[{"type":"mekanism_magic:integration_enabled","mod_id":"astralsorcery"}],
+  "pools":[{
+    "rolls":1,
+    "conditions":[{"condition":"minecraft:survives_explosion"}],
+    "entries":[{
+      "type":"minecraft:item",
+      "name":"mekanism_magic:focal_transmuter",
+      "functions":[
+        {"function":"minecraft:copy_name","source":"block_entity"},
+        {"function":"minecraft:copy_components","source":"block_entity","include":[
+          "mekanism:ejector","mekanism:owner","mekanism:redstone_control","mekanism:security",
+          "mekanism:side_config","mekanism:sorting","mekanism:upgrades","mekanism:energy",
+          "mekanism:items","mekanism:fluids"
+        ]}
+      ]
+    }]
+  }]
+}

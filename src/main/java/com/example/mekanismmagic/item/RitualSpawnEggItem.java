@@ -34,6 +34,7 @@ import java.util.List;
  */
 public final class RitualSpawnEggItem extends Item {
     public static final String ENTITY_TAG = "ritual_entity_tag";
+    public static final String GOETY_RITUAL = "mekanism_magic:goety_ritual";
     private static final String DEFERRED_ENTITY_DATA =
             "mekanism_magic:deferred_entity_data";
     private static final String LEGACY_ASSIGN_OWNER =
@@ -246,6 +247,13 @@ public final class RitualSpawnEggItem extends Item {
             return InteractionResult.SUCCESS;
         }
         ItemStack held = context.getItemInHand();
+        var custom = held.get(DataComponents.CUSTOM_DATA);
+        if (custom != null && custom.contains(GOETY_RITUAL)) {
+            return com.example.mekanismmagic.integration.ModCompatibility.goetyIntegrationEnabled()
+                    ? com.example.mekanismmagic.integration.goety.GoetyRitualRelease.release(level, context,
+                            custom.copyTag().getString(GOETY_RITUAL))
+                    : InteractionResult.FAIL;
+        }
         EntityType<?> type = resolveEntity(held, level);
         if (type == null) {
             return InteractionResult.FAIL;

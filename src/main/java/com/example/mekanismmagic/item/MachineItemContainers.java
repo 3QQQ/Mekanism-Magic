@@ -24,7 +24,9 @@ public final class MachineItemContainers {
             for (var item : BuiltInRegistries.ITEM) {
                 if (MekanismMagic.MOD_ID.equals(BuiltInRegistries.ITEM.getKey(item).getNamespace())
                         && item instanceof BlockItem blockItem
-                        && blockItem.getBlock() instanceof NativeMachineBlock<?>
+                        && (blockItem.getBlock() instanceof NativeMachineBlock<?>
+                            || BuiltInRegistries.ITEM.getKey(item).getPath().equals("witch_brewing_vat")
+                            || BuiltInRegistries.ITEM.getKey(item).getPath().equals("dark_ritual_matrix"))
                         && !ContainerType.ITEM.supports(new ItemStack(item))) {
                     // A null event bus registers attachments without an item capability.
                     ContainerType.ITEM.addDefaultCreators(null, item, SavedInventoryCreator::new);

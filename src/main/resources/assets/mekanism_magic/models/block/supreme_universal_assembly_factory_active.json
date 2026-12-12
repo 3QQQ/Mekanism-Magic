@@ -1,0 +1,7 @@
+{
+  "parent": "mekanism_magic:block/universal_factory/assembly_3_working",
+  "textures": {
+    "rank": "mekanism_magic:block/mohist_workshop/rank_supreme",
+    "tier": "mekanism_magic:block/mohist_workshop/trim_supreme"
+  }
+}

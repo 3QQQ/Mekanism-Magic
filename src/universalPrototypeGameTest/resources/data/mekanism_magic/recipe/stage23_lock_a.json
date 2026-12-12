@@ -1,0 +1,17 @@
+{
+  "type": "mekanism_magic:universal_process",
+  "profile": "conversion",
+  "items": [
+    {
+      "ingredient": {
+        "item": "minecraft:chain_command_block"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "minecraft:prismarine_shard"
+  },
+  "ticks": 35,
+  "magic": 0
+}
