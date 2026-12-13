@@ -1,6 +1,6 @@
 # 附属模组兼容性记录
 
-**2.0 开发线**的设备和配方边界见[迁移台账](UNIVERSAL_MACHINE_MIGRATION.md)，构建与验收见[发布检查](RELEASE_BUILD_2.0.md)。旧版资料见 [1.0.7 正式更新日志](RELEASE_NOTES_1.0.7.md)和 [1.0.7fix 兼容修复](RELEASE_NOTES_1.0.7fix.md)。
+**2.0.0 正式版**的设备和配方边界见[迁移台账](UNIVERSAL_MACHINE_MIGRATION.md)，构建与验收见[发布检查](RELEASE_BUILD_2.0.md)。旧版资料见 [1.0.7 正式更新日志](RELEASE_NOTES_1.0.7.md)和 [1.0.7fix 兼容修复](RELEASE_NOTES_1.0.7fix.md)。
 
 ## Malum、Goety 与 Astral Sorcery
 

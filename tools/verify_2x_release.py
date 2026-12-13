@@ -133,7 +133,7 @@ def verify_jar(path, version, entries):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jar", type=Path, help="Built or downloaded archive, default is the current Gradle archive")
-    parser.add_argument("--notes", type=Path, default=ROOT / "docs/RELEASE_NOTES_2.0_CF_DRAFT.md")
+    parser.add_argument("--notes", type=Path, default=ROOT / "docs/RELEASE_NOTES_2.0.0_CF.md")
     parser.add_argument("--tag", help="Enforce a published tag. Omit only for local development checks.")
     args = parser.parse_args()
     try:

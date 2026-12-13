@@ -30,7 +30,7 @@ class ReleaseChecks(unittest.TestCase):
 
     def test_archive_and_notes(self):
         self.assertEqual((26, 80), release.verify_jar(self.jar, self.version, self.entries))
-        release.verify_notes((release.ROOT / "docs/RELEASE_NOTES_2.0_CF_DRAFT.md").read_text(encoding="utf-8"))
+        release.verify_notes((release.ROOT / "docs/RELEASE_NOTES_2.0.0_CF.md").read_text(encoding="utf-8"))
 
     def test_versions(self):
         for version in ("2.0", "2.0.1", "2.10.12"):

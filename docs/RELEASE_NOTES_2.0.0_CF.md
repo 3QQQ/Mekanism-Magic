@@ -1,4 +1,4 @@
-# Mekanism Magic 2.0
+# Mekanism Magic 2.0.0
 
 ## English
 
@@ -6,9 +6,11 @@ For Minecraft 1.21.1, NeoForge 21.1.228 or later, Mekanism 10.7.19 or later and 
 
 ### Upgrading an existing world
 
-1. Back up the world, update the client and server together, and keep the magic mods used by the save installed.
+1. Back up your world and update the client and server together. Replace the previous Mekanism Magic JAR and keep the magic mods used by your world installed.
 2. The 79 legacy machine types and the prototype Universal Magic Matrix keep their block and item IDs, inventories and normal drops. They continue to work in existing worlds. Their built-in crafting recipes and creative-tab entries have been retired.
 3. Build new lines with the five shared machines. Check the inputs and returned items in JEI before moving a processing pattern to a different machine.
+
+When a Malum repair recipe fails to load, the shared machines can use a built-in fallback for supported materials. The original recipe error may still appear in the log.
 
 ### Shared machines and factories
 
@@ -30,9 +32,11 @@ For Minecraft 1.21.1, NeoForge 21.1.228 or later, Mekanism 10.7.19 or later and 
 
 ### 旧存档升级
 
-1. 先备份世界，再同步更新客户端和服务端，保留存档中使用的魔法模组。
+1. 先备份世界，再同步更新客户端和服务端。用新版替换旧版 Mekanism Magic，保留存档中使用的魔法模组。
 2. 已放置的旧机可以继续运行。79 种旧设备和原型通用魔法矩阵保留方块和物品 ID、库存及正常拆机掉落，内置制作配方与创造栏入口已关闭。
 3. 新产线使用五台通用机器。把加工样板移到新机器前，在 JEI 核对投料和返还物。
+
+部分 Malum 修复配方加载失败时，通用机器会为支持的材料使用内置备用配方。日志中仍可能出现原配方的报错。
 
 ### 通用机器与工厂
 

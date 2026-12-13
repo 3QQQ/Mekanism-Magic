@@ -1,10 +1,12 @@
 # Mekanism Magic
 
-Mekanism Magic 将不同魔法模组的加工流程接入 Mekanism 的供电、升级和物流接口。2.0 开发线按工序统一操作，支持 JEI、Jade 和 AE2。
+Mekanism Magic 将不同魔法模组的加工流程接入 Mekanism 的供电、升级和物流接口。2.0.0 按工序统一操作，支持 JEI、Jade 和 AE2。
+
+[2.0.0 更新说明](docs/RELEASE_NOTES_2.0.0_CF.md) · [旧档迁移](docs/UNIVERSAL_MACHINE_MIGRATION.md)
 
 ## 双版本支持
 
-**NeoForge 1.21.1 的 2.0 开发线**按工序整合魔法模组。安装对应模组后，配方会出现在铜轮转化仪、榫卯合成台、八方仪式台、聚灵换能塔或循迹采集仪中。转化和合成各有四阶基础工厂，安装 Mekanism Extras 后各扩展到八阶。
+**NeoForge 1.21.1 的 2.0.0 版**按工序整合魔法模组。安装对应模组后，配方会出现在铜轮转化仪、榫卯合成台、八方仪式台、聚灵换能塔或循迹采集仪中。转化和合成各有四阶基础工厂，安装 Mekanism Extras 后各扩展到八阶。
 
 - 手动投料遇到多种产物时，从配方图标确认本次加工。连续生产可锁定配方，也可在空机上从 JEI 锁定。铜轮转化仪提供六个输入格，支持 Malum 修复材料分批进料。
 - 在 AE2 样板编码终端，对需要修复或加工的实物查看 JEI 用途（默认按 `U`），再点 `+`。终端会按实际组件填入样板，确认成品和返还物后编码。配方中的可复用工作液应先注入机器。
@@ -14,7 +16,7 @@ Mekanism Magic 将不同魔法模组的加工流程接入 Mekanism 的供电、�
 
 | Minecraft | Mod Loader | 分支 | 核心依赖 |
 | --- | --- | --- | --- |
-| 1.21.1 | NeoForge | `main` | NeoForge 21.1.228+、Mekanism 10.7.19+ |
+| 1.21.1 | NeoForge | `codex/release-2.0.0` | NeoForge 21.1.228+、Mekanism 10.7.19+ |
 | 1.20.1 | Forge | `codex/1.20.1` | Forge 47.4.x、Mekanism 10.4.16.80、Occultism 1.158.0 |
 
 两个版本共用相同的功能目标，但注册、配方、NBT、GUI 和 Mekanism API 分别使用对应加载器与游戏版本的实现，不能混用构建产物或依赖 JAR。
@@ -114,7 +116,7 @@ Mekanism Magic 将不同魔法模组的加工流程接入 Mekanism 的供电、�
 
 ## 1.21.1 NeoForge
 
-默认分支为 `main`。
+2.0.0 正式版对应标签 `v2.0.0-neoforge-1.21.1`。
 
 推荐环境：
 
